@@ -81,3 +81,6 @@ Install the following on your PC:
 ```bash
 git clone https://github.com/amila-sandaruwan-git/FreshyHarvest.git
 cd FreshyHarvest
+npm install
+Create a .env.local file
+
