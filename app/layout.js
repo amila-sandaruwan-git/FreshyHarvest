@@ -11,14 +11,15 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body className="antialiased">
-        {/* Apply theme before the page paints — prevents white flash */}
+        {/* Apply theme BEFORE paint — light by default, dark only if user chose it */}
         <Script id="theme-init" strategy="beforeInteractive">
           {`
             (function() {
               try {
                 var saved = localStorage.getItem('theme');
-                var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                if (saved === 'dark' || (!saved && prefersDark)) {
+                // Only apply dark if the user EXPLICITLY chose it.
+                // System preference is ignored — light is always default.
+                if (saved === 'dark') {
                   document.documentElement.classList.add('dark');
                 } else {
                   document.documentElement.classList.remove('dark');
