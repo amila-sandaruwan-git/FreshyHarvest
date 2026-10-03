@@ -238,7 +238,6 @@ export default function Home() {
               },
               {
                 name: "Herbs & Spices",
-                icon: "🌿",
                 color: "bg-emerald-100 dark:bg-emerald-900/40",
               },
             ].map((cat, i) => (
@@ -307,7 +306,6 @@ export default function Home() {
           <div className="grid md:grid-cols-4 gap-8 mb-8">
             <div className="md:col-span-2">
               <div className="flex items-center gap-2 mb-4">
-                <span className="text-2xl">🌿</span>
                 <span className="text-xl font-bold text-white">
                   FreshyHarvest
                 </span>
