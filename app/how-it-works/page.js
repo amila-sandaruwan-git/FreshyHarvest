@@ -10,56 +10,7 @@ export const metadata = {
 export default function HowItWorksPage() {
   return (
     <main className="min-h-screen bg-white dark:bg-gray-900 transition-colors">
-      {/* ================= NAVBAR ================= */}
-      <nav className="sticky top-0 z-50 bg-white/90 dark:bg-gray-900/90 backdrop-blur border-b border-gray-100 dark:border-gray-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <Link href="/" className="flex items-center gap-2">
-              <span className="text-2xl">🌿</span>
-              <span className="text-xl font-bold text-green-700 dark:text-green-400">
-                FreshyHarvest
-              </span>
-            </Link>
-
-            <div className="hidden md:flex items-center gap-8">
-              <Link
-                href="/marketplace"
-                className="text-gray-700 dark:text-gray-300 hover:text-green-700 dark:hover:text-green-400 font-medium transition"
-              >
-                Marketplace
-              </Link>
-              <Link
-                href="/how-it-works"
-                className="text-green-700 dark:text-green-400 font-semibold"
-              >
-                How It Works
-              </Link>
-              <Link
-                href="/for-farmers"
-                className="text-gray-700 dark:text-gray-300 hover:text-green-700 dark:hover:text-green-400 font-medium transition"
-              >
-                For Farmers
-              </Link>
-            </div>
-
-            <div className="flex items-center gap-2 sm:gap-3">
-              <ThemeToggle />
-              <Link
-                href="/login"
-                className="hidden sm:inline-block px-4 py-2 text-green-700 dark:text-green-400 font-medium hover:bg-green-50 dark:hover:bg-gray-800 rounded-lg transition"
-              >
-                Login
-              </Link>
-              <Link
-                href="/register"
-                className="px-4 py-2 bg-green-600 text-white font-medium rounded-lg hover:bg-green-700 transition shadow-sm"
-              >
-                Sign Up
-              </Link>
-            </div>
-          </div>
-        </div>
-      </nav>
+      
 
       {/* ================= HERO ================= */}
       <section className="bg-gradient-to-br from-green-50 via-white to-emerald-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800 py-16 lg:py-24">
@@ -230,10 +181,10 @@ export default function HowItWorksPage() {
           <div className="text-center mb-16">
             
             <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-              Your Order's Journey
+              Your Orders Journey
             </h2>
             <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-              Every order moves through four clear stages — you'll always know
+              Every order moves through four clear stages — youll always know
               exactly where it is.
             </p>
           </div>
@@ -377,60 +328,7 @@ export default function HowItWorksPage() {
         </div>
       </section>
 
-      {/* ================= FOOTER ================= */}
-      <footer className="bg-gray-900 dark:bg-black text-gray-300 py-12 border-t border-gray-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-4 gap-8 mb-8">
-            <div className="md:col-span-2">
-              <div className="flex items-center gap-2 mb-4">
-                
-                <span className="text-xl font-bold text-white">FreshyHarvest</span>
-              </div>
-              <p className="text-gray-400 max-w-md">
-                Connecting Sri Lankan farmers directly with consumers. Fresh
-                produce, fair prices, no middlemen.
-              </p>
-            </div>
-            <div>
-              <h4 className="text-white font-semibold mb-4">Quick Links</h4>
-              <ul className="space-y-2 text-sm">
-                <li>
-                  <Link href="/marketplace" className="hover:text-green-400">
-                    Marketplace
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/how-it-works" className="hover:text-green-400">
-                    How It Works
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/for-farmers" className="hover:text-green-400">
-                    For Farmers
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/register" className="hover:text-green-400">
-                    Sign Up
-                  </Link>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="text-white font-semibold mb-4">Contact</h4>
-              <ul className="space-y-2 text-sm">
-                <li>📍 Imaduwa, Galle, Sri Lanka</li>
-                <li>✉️ support@freshyharvest.lk</li>
-                <li>📞 +94 XX XXX XXXX</li>
-              </ul>
-            </div>
-          </div>
-          <div className="border-t border-gray-800 pt-6 text-center text-sm text-gray-500">
-            © 2026 FreshyHarvest · EEY4189 Software Design Project · The Open
-            University of Sri Lanka
-          </div>
-        </div>
-      </footer>
+      
     </main>
   );
 }
