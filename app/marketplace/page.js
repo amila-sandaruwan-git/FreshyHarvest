@@ -49,66 +49,7 @@ export default function MarketplacePage() {
 
   return (
     <main className="min-h-screen bg-white dark:bg-gray-900 transition-colors">
-      {/* ================= NAVBAR ================= */}
-      <nav className="sticky top-0 z-50 bg-white/90 dark:bg-gray-900/90 backdrop-blur border-b border-gray-100 dark:border-gray-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <Link href="/" className="flex items-center gap-2">
-              
-              <span className="text-xl font-bold text-green-700 dark:text-green-400">
-                FreshyHarvest
-              </span>
-            </Link>
-
-            <div className="hidden md:flex items-center gap-8">
-              <Link
-                href="/marketplace"
-                className="text-green-700 dark:text-green-400 font-semibold"
-              >
-                Marketplace
-              </Link>
-              <Link
-                href="/how-it-works"
-                className="text-gray-700 dark:text-gray-300 hover:text-green-700 dark:hover:text-green-400 font-medium transition"
-              >
-                How It Works
-              </Link>
-              <Link
-                href="/for-farmers"
-                className="text-gray-700 dark:text-gray-300 hover:text-green-700 dark:hover:text-green-400 font-medium transition"
-              >
-                For Farmers
-              </Link>
-            </div>
-
-            <div className="flex items-center gap-2 sm:gap-3">
-              <ThemeToggle />
-              <Link
-                href="/cart"
-                className="relative w-10 h-10 flex items-center justify-center rounded-lg bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 transition"
-                aria-label="Cart"
-              >
-                <span className="text-lg">🛒</span>
-                <span className="absolute -top-1 -right-1 w-5 h-5 bg-green-600 text-white text-xs rounded-full flex items-center justify-center font-semibold">
-                  0
-                </span>
-              </Link>
-              <Link
-                href="/login"
-                className="hidden sm:inline-block px-4 py-2 text-green-700 dark:text-green-400 font-medium hover:bg-green-50 dark:hover:bg-gray-800 rounded-lg transition"
-              >
-                Login
-              </Link>
-              <Link
-                href="/register"
-                className="px-4 py-2 bg-green-600 text-white font-medium rounded-lg hover:bg-green-700 transition shadow-sm"
-              >
-                Sign Up
-              </Link>
-            </div>
-          </div>
-        </div>
-      </nav>
+      
 
       {/* ================= HEADER ================= */}
       <section className="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-gray-800 dark:to-gray-900 py-12">
@@ -268,59 +209,7 @@ export default function MarketplacePage() {
         </div>
       </section>
 
-      {/* ================= FOOTER ================= */}
-      <footer className="bg-gray-900 dark:bg-black text-gray-300 py-12 border-t border-gray-800 mt-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-4 gap-8 mb-8">
-            <div className="md:col-span-2">
-              <div className="flex items-center gap-2 mb-4">
-               
-                <span className="text-xl font-bold text-white">FreshyHarvest</span>
-              </div>
-              <p className="text-gray-400 max-w-md">
-                Connecting Sri Lankan farmers directly with consumers. Fresh
-                produce, fair prices, no middlemen.
-              </p>
-            </div>
-            <div>
-              <h4 className="text-white font-semibold mb-4">Quick Links</h4>
-              <ul className="space-y-2 text-sm">
-                <li>
-                  <Link href="/marketplace" className="hover:text-green-400">
-                    Marketplace
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/how-it-works" className="hover:text-green-400">
-                    How It Works
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/for-farmers" className="hover:text-green-400">
-                    For Farmers
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/register" className="hover:text-green-400">
-                    Sign Up
-                  </Link>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="text-white font-semibold mb-4">Contact</h4>
-              <ul className="space-y-2 text-sm">
-                <li>📍 Welikada Prison, Dr Danister De Silva Mawatha, Colombo 08, Sri Lanka</li>
-                <li>✉️ support@freshyharvest.lk</li>
-                <li>📞 +94 11 222 3333</li>
-              </ul>
-            </div>
-          </div>
-          <div className="border-t border-gray-800 pt-6 text-center text-sm text-gray-500">
-            © 2026 FreshyHarves
-          </div>
-        </div>
-      </footer>
+      
     </main>
   );
 }
