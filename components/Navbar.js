@@ -98,7 +98,6 @@ export default function Navbar() {
             })}
           </div>
 
-          {/* Right side */}
           <div className="flex items-center gap-1 sm:gap-2">
             {/* Cart — mobile: shown inside menu only; desktop: shown inline on marketplace */}
             {showCart && (
@@ -187,7 +186,6 @@ export default function Navbar() {
             Menu
           </p>
 
-          {/* Nav links — big touch targets */}
           {links.map((link, i) => {
             const active = isActive(link.href);
             return (
