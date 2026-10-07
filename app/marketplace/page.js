@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import ThemeToggle from "@/components/ThemeToggle";
 import ProductCard from "@/components/ProductCard";
 import { mockProducts, categories } from "@/lib/mockProducts";
 
@@ -15,9 +14,7 @@ export default function MarketplacePage() {
 
   const filtered = useMemo(() => {
     let list = mockProducts.filter((p) => {
-      const matchesSearch = p.name
-        .toLowerCase()
-        .includes(search.toLowerCase());
+      const matchesSearch = p.name.toLowerCase().includes(search.toLowerCase());
       const matchesCategory = category === "All" || p.category === category;
       const matchesPrice = p.price <= maxPrice;
       return matchesSearch && matchesCategory && matchesPrice;
@@ -36,7 +33,6 @@ export default function MarketplacePage() {
       default:
         list = [...list].sort((a, b) => b.reviews - a.reviews);
     }
-
     return list;
   }, [search, category, maxPrice, sortBy]);
 
@@ -48,23 +44,39 @@ export default function MarketplacePage() {
   };
 
   return (
-    <main className="min-h-screen bg-white dark:bg-gray-900 transition-colors">
-      
-
+    <>
       {/* ================= HEADER ================= */}
-      <section className="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-gray-800 dark:to-gray-900 py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-2">
-            Fresh Produce Marketplace
+      <section className="relative overflow-hidden bg-gradient-to-br from-green-50 to-emerald-50 dark:from-[#0a0f0d] dark:via-[#0d1712] dark:to-[#0a0f0d] py-12">
+        <div
+          aria-hidden="true"
+          className="hidden dark:block absolute inset-0 opacity-[0.03] pointer-events-none"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(74,222,128,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(74,222,128,0.5) 1px, transparent 1px)",
+            backgroundSize: "48px 48px",
+          }}
+        />
+        <div className="absolute top-0 -left-20 w-72 h-72 bg-green-200/40 dark:bg-green-500/20 rounded-full blur-3xl pointer-events-none animate-glow" />
+        <div className="absolute bottom-0 -right-20 w-96 h-96 bg-emerald-200/40 dark:bg-emerald-500/20 rounded-full blur-3xl pointer-events-none animate-glow animation-delay-300" />
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span className="inline-block text-xs font-bold tracking-widest text-green-700 dark:text-green-400 uppercase mb-3">
+            Marketplace
+          </span>
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white mb-2 tracking-tight">
+            Fresh Produce{" "}
+            <span className="bg-gradient-to-r from-green-600 to-emerald-500 dark:from-green-400 dark:to-emerald-300 bg-clip-text text-transparent">
+              Marketplace
+            </span>
           </h1>
-          <p className="text-gray-600 dark:text-gray-400">
+          <p className="text-gray-600 dark:text-gray-300">
             Browse fresh vegetables and fruits directly from local farmers.
           </p>
         </div>
       </section>
 
       {/* ================= MAIN ================= */}
-      <section className="py-8">
+      <section className="py-8 bg-white dark:bg-[#0d1210]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-[280px_1fr] gap-8">
             {/* ============ FILTERS SIDEBAR ============ */}
@@ -73,7 +85,7 @@ export default function MarketplacePage() {
                 showFilters ? "block" : "hidden"
               } lg:block space-y-6`}
             >
-              <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-100 dark:border-gray-700 sticky top-24">
+              <div className="bg-white dark:bg-transparent card-premium rounded-2xl p-6 border border-gray-100 dark:border-transparent lg:sticky lg:top-24">
                 <div className="flex items-center justify-between mb-6">
                   <h2 className="font-bold text-gray-900 dark:text-white text-lg">
                     Filters
@@ -96,7 +108,7 @@ export default function MarketplacePage() {
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search vegetables..."
-                    className="w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500"
+                    className="w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-green-500/20 bg-white dark:bg-white/5 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 dark:focus:ring-green-400 transition"
                   />
                 </div>
 
@@ -112,8 +124,8 @@ export default function MarketplacePage() {
                         onClick={() => setCategory(cat)}
                         className={`w-full text-left px-3 py-2 rounded-lg text-sm transition ${
                           category === cat
-                            ? "bg-green-600 text-white font-medium"
-                            : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
+                            ? "bg-gradient-to-r from-green-600 to-emerald-600 text-white font-medium shadow-sm shadow-green-600/25"
+                            : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5"
                         }`}
                       >
                         {cat}
@@ -134,7 +146,7 @@ export default function MarketplacePage() {
                     step="10"
                     value={maxPrice}
                     onChange={(e) => setMaxPrice(Number(e.target.value))}
-                    className="w-full accent-green-600"
+                    className="w-full accent-green-600 dark:accent-green-400"
                   />
                   <div className="flex justify-between text-xs text-gray-500 dark:text-gray-400 mt-1">
                     <span>Rs. 50</span>
@@ -150,7 +162,7 @@ export default function MarketplacePage() {
                   <select
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-green-500"
+                    className="w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-green-500/20 bg-white dark:bg-white/5 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-green-500 dark:focus:ring-green-400 transition"
                   >
                     <option value="popular">Most Popular</option>
                     <option value="rating">Highest Rated</option>
@@ -163,7 +175,6 @@ export default function MarketplacePage() {
 
             {/* ============ PRODUCTS GRID ============ */}
             <div>
-              {/* Toolbar */}
               <div className="flex items-center justify-between mb-6">
                 <p className="text-sm text-gray-600 dark:text-gray-400">
                   Showing{" "}
@@ -174,13 +185,12 @@ export default function MarketplacePage() {
                 </p>
                 <button
                   onClick={() => setShowFilters(!showFilters)}
-                  className="lg:hidden px-4 py-2 bg-green-600 text-white text-sm font-medium rounded-lg hover:bg-green-700 transition"
+                  className="lg:hidden px-4 py-2 bg-gradient-to-r from-green-600 to-emerald-600 text-white text-sm font-medium rounded-lg shadow-sm"
                 >
                   {showFilters ? "Hide" : "Show"} Filters
                 </button>
               </div>
 
-              {/* Grid */}
               {filtered.length > 0 ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
                   {filtered.map((product) => (
@@ -188,7 +198,7 @@ export default function MarketplacePage() {
                   ))}
                 </div>
               ) : (
-                <div className="text-center py-20 bg-gray-50 dark:bg-gray-800 rounded-2xl">
+                <div className="text-center py-20 bg-gray-50 dark:bg-transparent card-premium rounded-2xl border border-gray-100 dark:border-transparent">
                   <div className="text-6xl mb-4">🔍</div>
                   <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
                     No products found
@@ -198,7 +208,7 @@ export default function MarketplacePage() {
                   </p>
                   <button
                     onClick={resetFilters}
-                    className="px-6 py-3 bg-green-600 text-white font-medium rounded-lg hover:bg-green-700 transition"
+                    className="px-6 py-3 bg-gradient-to-r from-green-600 to-emerald-600 text-white font-medium rounded-lg shadow-sm"
                   >
                     Reset Filters
                   </button>
@@ -208,8 +218,6 @@ export default function MarketplacePage() {
           </div>
         </div>
       </section>
-
-      
-    </main>
+    </>
   );
 }

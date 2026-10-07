@@ -1,5 +1,4 @@
 import Link from "next/link";
-import ThemeToggle from "@/components/ThemeToggle";
 
 export const metadata = {
   title: "How It Works — FreshyHarvest",
@@ -9,17 +8,36 @@ export const metadata = {
 
 export default function HowItWorksPage() {
   return (
-    <main className="min-h-screen bg-white dark:bg-gray-900 transition-colors">
-      
-
+    <>
       {/* ================= HERO ================= */}
-      <section className="bg-gradient-to-br from-green-50 via-white to-emerald-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800 py-16 lg:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 dark:text-white mb-6">
-            How <span className="text-green-600 dark:text-green-400">FreshyHarvest</span> Works
+      <section className="relative overflow-hidden bg-gradient-to-br from-green-50 via-white to-emerald-50 dark:from-[#0a0f0d] dark:via-[#0d1712] dark:to-[#0a0f0d] py-16 lg:py-24">
+        {/* Grid pattern (dark only) */}
+        <div
+          aria-hidden="true"
+          className="hidden dark:block absolute inset-0 opacity-[0.03] pointer-events-none"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(74,222,128,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(74,222,128,0.5) 1px, transparent 1px)",
+            backgroundSize: "48px 48px",
+          }}
+        />
+
+        {/* Glowing blobs */}
+        <div className="absolute top-0 -left-20 w-72 h-72 bg-green-200/40 dark:bg-green-500/20 rounded-full blur-3xl pointer-events-none animate-glow" />
+        <div className="absolute bottom-0 -right-20 w-96 h-96 bg-emerald-200/40 dark:bg-emerald-500/20 rounded-full blur-3xl pointer-events-none animate-glow animation-delay-300" />
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 bg-white dark:bg-green-500/10 border border-green-200 dark:border-green-500/30 text-green-800 dark:text-green-300 text-sm font-medium rounded-full mb-4 shadow-sm backdrop-blur-sm">
+            📖 Simple • Transparent • Direct
+          </span>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 dark:text-white mb-6 tracking-tight">
+            How{" "}
+            <span className="bg-gradient-to-r from-green-600 to-emerald-500 dark:from-green-400 dark:to-emerald-300 dark:text-glow bg-clip-text text-transparent">
+              FreshyHarvest
+            </span>{" "}
+            Works
           </h1>
-          <p className="text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
             From the farm to your kitchen — three simple steps for consumers,
             three simple steps for farmers. No middlemen, no markup.
           </p>
@@ -27,11 +45,15 @@ export default function HowItWorksPage() {
       </section>
 
       {/* ================= FOR CONSUMERS ================= */}
-      <section className="py-20 bg-white dark:bg-gray-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative py-20 bg-white dark:bg-[#0d1210]">
+        <div className="hidden dark:block absolute inset-x-0 top-0 h-96 glow-green pointer-events-none" />
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <span className="text-6xl">🛒</span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mt-4 mb-4">
+            <span className="inline-block text-xs font-bold tracking-widest text-green-700 dark:text-green-400 uppercase mb-3">
+              For Consumers
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mt-2 mb-4">
               For Consumers
             </h2>
             <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
@@ -83,14 +105,14 @@ export default function HowItWorksPage() {
               >
                 <div className={i % 2 === 1 ? "md:col-start-2" : ""}>
                   <div className="flex items-center gap-4 mb-4">
-                    <div className="w-12 h-12 bg-green-600 text-white rounded-full flex items-center justify-center font-bold text-xl shadow-lg">
+                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-green-500 to-emerald-600 text-white flex items-center justify-center font-bold text-xl shadow-lg shadow-green-600/30 dark:shadow-green-500/40">
                       {item.step}
                     </div>
                     <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
                       {item.title}
                     </h3>
                   </div>
-                  <p className="text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">
+                  <p className="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
                     {item.desc}
                   </p>
                   <ul className="space-y-3">
@@ -108,11 +130,14 @@ export default function HowItWorksPage() {
                   </ul>
                 </div>
                 <div
-                  className={`bg-gradient-to-br from-green-100 to-emerald-100 dark:from-gray-800 dark:to-gray-700 rounded-3xl p-12 aspect-square flex items-center justify-center ${
+                  className={`relative rounded-3xl p-12 aspect-square flex items-center justify-center overflow-hidden ${
                     i % 2 === 1 ? "md:col-start-1 md:row-start-1" : ""
-                  }`}
+                  } bg-gradient-to-br from-green-100 to-emerald-100 dark:from-green-900/30 dark:to-emerald-900/20 dark:ring-1 dark:ring-green-500/20`}
                 >
-                  <span className="text-[8rem]">{item.icon}</span>
+                  <div className="absolute inset-0 dark:bg-gradient-to-br dark:from-white/5 dark:via-transparent dark:to-transparent" />
+                  <span className="relative text-[8rem] drop-shadow-2xl">
+                    {item.icon}
+                  </span>
                 </div>
               </div>
             ))}
@@ -121,11 +146,13 @@ export default function HowItWorksPage() {
       </section>
 
       {/* ================= FOR FARMERS ================= */}
-      <section className="py-20 bg-gray-50 dark:bg-gray-800/50">
+      <section className="relative py-20 bg-gray-50 dark:bg-[#0a0f0d]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <span className="text-6xl">🧑‍🌾</span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mt-4 mb-4">
+            <span className="inline-block text-xs font-bold tracking-widest text-green-700 dark:text-green-400 uppercase mb-3">
+              For Farmers
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mt-2 mb-4">
               For Farmers
             </h2>
             <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
@@ -156,16 +183,18 @@ export default function HowItWorksPage() {
             ].map((item, i) => (
               <div
                 key={i}
-                className="relative bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-sm hover:shadow-lg transition border border-gray-100 dark:border-gray-700"
+                className="group relative bg-white dark:bg-transparent card-premium rounded-2xl p-8 border border-gray-100 dark:border-transparent shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
               >
-                <div className="absolute -top-4 left-8 w-10 h-10 bg-green-600 text-white rounded-full flex items-center justify-center font-bold shadow-lg">
+                <div className="absolute -top-4 left-8 w-10 h-10 rounded-full bg-gradient-to-br from-green-500 to-emerald-600 text-white flex items-center justify-center font-bold shadow-lg shadow-green-600/30">
                   {item.step}
                 </div>
-                <div className="text-5xl mb-4 mt-2">{item.icon}</div>
+                <div className="w-16 h-16 rounded-2xl bg-gray-50 dark:bg-green-500/10 flex items-center justify-center text-4xl mb-5 mt-2 border border-gray-100 dark:border-green-500/20">
+                  {item.icon}
+                </div>
                 <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">
                   {item.title}
                 </h3>
-                <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+                <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
                   {item.desc}
                 </p>
               </div>
@@ -174,47 +203,50 @@ export default function HowItWorksPage() {
         </div>
       </section>
 
-      {/* ================= ORDER LIFECYCLE (REDESIGNED) ================= */}
-      <section className="py-20 bg-gradient-to-b from-white via-green-50/40 to-white dark:from-gray-900 dark:via-gray-800/40 dark:to-gray-900">
+      {/* ================= ORDER LIFECYCLE ================= */}
+      <section className="relative py-20 bg-gradient-to-b from-white via-green-50/40 to-white dark:from-[#0d1210] dark:via-[#0a0f0d] dark:to-[#0d1210]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Heading */}
           <div className="text-center mb-16">
-            
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 bg-white dark:bg-green-500/10 border border-green-200 dark:border-green-500/30 text-green-800 dark:text-green-300 text-sm font-medium rounded-full mb-4 shadow-sm backdrop-blur-sm">
+              📍 Live Order Tracking
+            </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-              Your Orders Journey
+              Your Order s Journey
             </h2>
             <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-              Every order moves through four clear stages — youll always know
+              Every order moves through four clear stages — you ll always know
               exactly where it is.
             </p>
           </div>
 
-          {/* Timeline */}
           <div className="relative">
             {/* Connecting line (desktop) */}
             <div
               aria-hidden="true"
-              className="hidden md:block absolute top-12 left-[12.5%] right-[12.5%] h-1 bg-gradient-to-r from-green-200 via-green-400 to-emerald-500 dark:from-gray-700 dark:via-green-800 dark:to-emerald-800 rounded-full"
+              className="hidden md:block absolute top-12 left-[12.5%] right-[12.5%] h-1 bg-gradient-to-r from-green-200 via-green-400 to-emerald-500 dark:from-green-900 dark:via-green-700 dark:to-emerald-700 rounded-full"
             />
 
             {/* Mobile vertical line */}
             <div
               aria-hidden="true"
-              className="md:hidden absolute top-0 bottom-0 left-6 w-1 bg-gradient-to-b from-green-200 via-green-400 to-emerald-500 dark:from-gray-700 dark:via-green-800 dark:to-emerald-800 rounded-full"
+              className="md:hidden absolute top-0 bottom-0 left-6 w-1 bg-gradient-to-b from-green-200 via-green-400 to-emerald-500 dark:from-green-900 dark:via-green-700 dark:to-emerald-700 rounded-full"
             />
 
             <div className="grid md:grid-cols-4 gap-8 md:gap-6 relative">
               {[
                 {
                   icon: "✅",
-                  emojiBg: "from-green-400 to-green-600",
+                  emojiBg:
+                    "from-green-400 to-green-600 dark:from-green-500 dark:to-green-700",
                   label: "Confirmed",
                   tagline: "Order received",
+                  time: "Instantly",
                   desc: "We've got your order and notified the farmer.",
                 },
                 {
                   icon: "📦",
-                  emojiBg: "from-amber-400 to-orange-500",
+                  emojiBg:
+                    "from-amber-400 to-orange-500 dark:from-amber-500 dark:to-orange-600",
                   label: "Packed",
                   tagline: "Freshly packed",
                   time: "Within 2 hrs",
@@ -222,7 +254,8 @@ export default function HowItWorksPage() {
                 },
                 {
                   icon: "🚚",
-                  emojiBg: "from-blue-400 to-indigo-500",
+                  emojiBg:
+                    "from-blue-400 to-indigo-500 dark:from-blue-500 dark:to-indigo-600",
                   label: "Out for Delivery",
                   tagline: "On the way",
                   time: "Same day",
@@ -230,36 +263,31 @@ export default function HowItWorksPage() {
                 },
                 {
                   icon: "🎉",
-                  emojiBg: "from-emerald-400 to-green-600",
+                  emojiBg:
+                    "from-emerald-400 to-green-600 dark:from-emerald-500 dark:to-green-700",
                   label: "Delivered",
                   tagline: "Enjoy fresh!",
                   time: "Within 24 hrs",
                   desc: "Fresh from the farm — ready for your kitchen.",
                 },
               ].map((stage, i) => (
-                <div
-                  key={i}
-                  className="relative md:text-center group"
-                >
-                  {/* Mobile: horizontal layout */}
+                <div key={i} className="relative md:text-center group">
                   <div className="flex md:flex-col items-start md:items-center gap-4 md:gap-0">
-                    {/* Icon circle */}
                     <div className="relative flex-shrink-0 z-10">
                       <div
-                        className={`w-24 h-24 rounded-full bg-gradient-to-br ${stage.emojiBg} shadow-lg ring-4 ring-white dark:ring-gray-900 flex items-center justify-center text-4xl group-hover:scale-105 transition-transform duration-300`}
+                        className={`w-24 h-24 rounded-full bg-gradient-to-br ${stage.emojiBg} shadow-lg ring-4 ring-white dark:ring-[#0a0f0d] flex items-center justify-center text-4xl group-hover:scale-105 transition-transform duration-300`}
                       >
                         {stage.icon}
                       </div>
-                      {/* Step badge */}
-                      <span className="absolute -top-1 -right-1 w-8 h-8 bg-white dark:bg-gray-800 text-green-700 dark:text-green-400 text-sm font-bold rounded-full border-2 border-green-500 flex items-center justify-center shadow">
+                      <span className="absolute -top-1 -right-1 w-8 h-8 bg-white dark:bg-gray-800 text-green-700 dark:text-green-400 text-sm font-bold rounded-full border-2 border-green-500 dark:border-green-400 flex items-center justify-center shadow">
                         {i + 1}
                       </span>
                     </div>
 
-                    {/* Text content */}
                     <div className="md:mt-6 flex-1">
-                      {/* Time pill */}
-                      
+                      <span className="inline-block px-2.5 py-1 bg-green-100 dark:bg-green-500/15 text-green-800 dark:text-green-300 text-xs font-semibold rounded-full mb-2 border border-green-200 dark:border-green-500/20">
+                        ⏱ {stage.time}
+                      </span>
 
                       <h3 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white">
                         {stage.label}
@@ -278,9 +306,9 @@ export default function HowItWorksPage() {
           </div>
 
           {/* Info strip */}
-          <div className="mt-16 bg-white dark:bg-gray-800 border border-green-100 dark:border-gray-700 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm">
+          <div className="mt-16 bg-white dark:bg-transparent card-premium rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm border border-green-100 dark:border-transparent">
             <div className="flex items-center gap-4">
-              <div className="w-14 h-14 bg-green-100 dark:bg-green-900/40 rounded-2xl flex items-center justify-center text-2xl flex-shrink-0">
+              <div className="w-14 h-14 bg-green-100 dark:bg-green-500/15 rounded-2xl flex items-center justify-center text-2xl flex-shrink-0 border border-green-200 dark:border-green-500/20">
                 🔔
               </div>
               <div>
@@ -294,7 +322,7 @@ export default function HowItWorksPage() {
             </div>
             <Link
               href="/register"
-              className="px-6 py-3 bg-green-600 text-white font-semibold rounded-xl hover:bg-green-700 transition shadow-sm whitespace-nowrap"
+              className="px-6 py-3 bg-gradient-to-r from-green-600 to-emerald-600 dark:from-green-500 dark:to-emerald-500 text-white font-semibold rounded-xl hover:from-green-700 hover:to-emerald-700 shadow-sm whitespace-nowrap transition-all"
             >
               Start Shopping →
             </Link>
@@ -303,32 +331,33 @@ export default function HowItWorksPage() {
       </section>
 
       {/* ================= CTA ================= */}
-      <section className="py-20 bg-gradient-to-r from-green-600 to-emerald-600">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+      <section className="relative py-20 bg-gradient-to-r from-green-600 to-emerald-600 dark:from-green-800 dark:via-emerald-900 dark:to-green-900 overflow-hidden">
+        <div className="absolute -top-24 -right-24 w-96 h-96 bg-emerald-400/30 dark:bg-emerald-400/20 rounded-full blur-3xl pointer-events-none animate-glow" />
+        <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-green-400/20 dark:bg-green-400/10 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
           <h2 className="text-3xl sm:text-4xl font-bold mb-6">
             Ready to Get Started?
           </h2>
-          <p className="text-lg text-green-50 mb-8">
+          <p className="text-lg text-green-50 dark:text-green-100/90 mb-8">
             Join FreshyHarvest today — as a consumer or a farmer.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/marketplace"
-              className="px-8 py-4 bg-white text-green-700 font-semibold rounded-xl hover:bg-green-50 transition shadow-lg"
+              className="px-8 py-4 bg-white text-green-700 font-semibold rounded-xl hover:bg-green-50 dark:bg-green-400 dark:text-green-950 dark:hover:bg-green-300 transition shadow-lg"
             >
               🛒 Shop Fresh Produce
             </Link>
             <Link
               href="/register?role=farmer"
-              className="px-8 py-4 bg-green-700 text-white font-semibold rounded-xl border-2 border-white/40 hover:bg-green-800 transition"
+              className="px-8 py-4 bg-green-700 text-white font-semibold rounded-xl border-2 border-white/40 hover:bg-green-800 dark:bg-transparent dark:border-white/40 dark:hover:bg-white/10 transition"
             >
               🚜 Register as Farmer
             </Link>
           </div>
         </div>
       </section>
-
-      
-    </main>
+    </>
   );
 }
