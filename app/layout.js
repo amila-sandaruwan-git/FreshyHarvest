@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
 
+
 export const metadata = {
   title: "FreshyHarvest — Fresh Vegetables, Straight from the Farm",
   description:
@@ -29,10 +30,7 @@ export default function RootLayout({ children }) {
           `}
         </Script>
 
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
-        <ScrollToTop />
+
       </body>
     </html>
   );
