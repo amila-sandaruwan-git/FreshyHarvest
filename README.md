@@ -54,12 +54,17 @@ This project is developed in collaboration with a real small-scale farmer, **Mr.
 
 | Layer | Technology |
 | :--- | :--- |
-| Frontend | Next.js (React), Tailwind CSS |
-| Backend | Next.js API Routes / Node.js |
+| Frontend | Next.js 15 (React 19) with Tailwind CSS v4, responsive mobile-first UI; hosted on Vercel |
+| Language | JavaScript |
+| Backend | Next.js Server Actions + API Routes |
 | Database | Supabase (PostgreSQL) |
-| Auth | Supabase Auth |
+| Storage | Supabase Storage (for produce images) |
+| Auth | Supabase Auth — email/password + Google OAuth |
 | Payments | PayHere (Sandbox) |
 | Deployment | Vercel |
+| UI/UX Design | Figma |
+| Project Management | JIRA (Scrum) |
+| Generative AI | Claude, Claude Code, GitHub Copilot |
 
 ---
 
