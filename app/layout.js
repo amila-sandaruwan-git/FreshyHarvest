@@ -2,6 +2,8 @@ import "./globals.css";
 import Script from "next/script";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ScrollToTop from "@/components/ScrollToTop";
+import { AuthProvider } from "@/lib/auth-context";
 
 export const metadata = {
   title: "FreshyHarvest — Fresh Vegetables, Straight from the Farm",
@@ -28,9 +30,12 @@ export default function RootLayout({ children }) {
           `}
         </Script>
 
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <AuthProvider>
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <Footer />
+          <ScrollToTop />
+        </AuthProvider>
       </body>
     </html>
   );
