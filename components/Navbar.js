@@ -5,39 +5,28 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import ThemeToggle from "./ThemeToggle";
+import { CartIcon, CloseIcon, LeafIcon, MenuIcon } from "./Icons";
+
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/marketplace", label: "Marketplace" },
+  { href: "/how-it-works", label: "How it works" },
+  { href: "/for-farmers", label: "For farmers" },
+];
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
 
-  const links = [
-    { href: "/", label: "Home" },
-    { href: "/marketplace", label: "Marketplace" },
-    { href: "/how-it-works", label: "How It Works" },
-    { href: "/for-farmers", label: "For Farmers" },
-  ];
-
-  // Home should only be "active" when exactly on "/"
-  const isActive = (href) => {
-    if (href === "/") return pathname === "/";
-    return pathname === href;
-  };
+  // Home is only active on exactly "/"
+  const isActive = (href) => pathname === href;
 
   const showCart =
     pathname === "/marketplace" || pathname.startsWith("/marketplace/");
 
   const closeMenu = () => setMenuOpen(false);
 
-  // Shadow on scroll
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  // Lock body scroll while menu is open
+  // Lock body scroll while the menu is open
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
     return () => {
@@ -45,7 +34,7 @@ export default function Navbar() {
     };
   }, [menuOpen]);
 
-  // Close on Escape key
+  // Close on Escape
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (e) => e.key === "Escape" && setMenuOpen(false);
@@ -54,224 +43,169 @@ export default function Navbar() {
   }, [menuOpen]);
 
   return (
-    <nav
-      className={`sticky top-0 z-50 transition-all duration-300 border-b ${
-        scrolled || menuOpen
-          ? "bg-white/95 dark:bg-[#0a0f0d]/90 backdrop-blur-xl border-gray-200 dark:border-green-500/15 shadow-sm dark:shadow-green-500/5"
-          : "bg-white/80 dark:bg-[#0a0f0d]/70 backdrop-blur-md border-transparent dark:border-transparent"
-      }`}
-    >
-      {/* Subtle top glow line (dark only) */}
-      <div className="hidden dark:block absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-green-500/40 to-transparent" />
+    <header className="sticky top-0 z-50 border-b border-line bg-paper/90 backdrop-blur supports-[backdrop-filter]:bg-paper/80">
+      <nav
+        aria-label="Main"
+        className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:h-16 sm:px-6 lg:px-8"
+      >
+        {/* Logo */}
+        <Link
+          href="/"
+          onClick={closeMenu}
+          className="flex shrink-0 items-center gap-2.5"
+        >
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-leaf text-on-leaf">
+            <LeafIcon className="h-5 w-5" />
+          </span>
+          <span className="font-display text-lg font-bold tracking-tight text-ink sm:text-xl">
+            FreshyHarvest
+          </span>
+        </Link>
 
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-        {/* ================= TOP BAR ================= */}
-        <div className="flex justify-between items-center h-14 sm:h-16">
-          {/* Logo */}
-          <Link
-            href="/"
-            onClick={closeMenu}
-            className="group flex items-center gap-2 rounded-xl py-1 transition-transform hover:scale-[1.02] active:scale-95 shrink-0"
-          >
-            <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center shadow-md shadow-green-600/20 dark:shadow-green-500/30 dark:ring-1 dark:ring-green-400/20">
-              <span className="text-base sm:text-lg">🌿</span>
-            </div>
-            <span className="text-base sm:text-lg lg:text-xl font-bold tracking-tight text-gray-900 dark:text-white">
-              Freshy
-              <span className="text-green-600 dark:text-green-400">
-                Harvest
-              </span>
-            </span>
-          </Link>
-
-          {/* Desktop nav links */}
-          <div className="hidden md:flex items-center gap-1">
-            {links.map((link) => {
-              const active = isActive(link.href);
-              return (
+        {/* Desktop links */}
+        <ul className="hidden items-center gap-1 md:flex">
+          {links.map((link) => {
+            const active = isActive(link.href);
+            return (
+              <li key={link.href}>
                 <Link
-                  key={link.href}
                   href={link.href}
-                  className={`group relative px-3 lg:px-4 py-2 rounded-lg font-medium text-sm lg:text-[15px] transition-colors ${
-                    active
-                      ? "text-green-700 dark:text-green-400"
-                      : "text-gray-700 dark:text-gray-300 hover:text-green-700 dark:hover:text-green-400"
+                  aria-current={active ? "page" : undefined}
+                  className={`relative block px-3.5 py-2 text-[15px] font-medium transition-colors ${
+                    active ? "text-ink" : "text-muted hover:text-ink"
                   }`}
                 >
                   {link.label}
-                  <span
-                    className={`absolute left-2 right-2 lg:left-3 lg:right-3 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-green-500 to-emerald-500 dark:from-green-400 dark:to-emerald-400 transition-transform duration-300 origin-center ${
-                      active
-                        ? "scale-x-100"
-                        : "scale-x-0 group-hover:scale-x-100"
-                    }`}
-                  />
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-3.5 -bottom-[13px] h-0.5 bg-leaf"
+                    />
+                  )}
                 </Link>
-              );
-            })}
-          </div>
-
-          {/* Right-side controls — fixed-width cart slot keeps layout stable */}
-          <div className="flex items-center gap-1 sm:gap-2">
-            {/* Cart slot — reserved width even when hidden, so layout never shifts */}
-            <div className="hidden sm:flex items-center justify-center w-10 h-10">
-              {showCart ? (
-                <Link
-                  href="/cart"
-                  aria-label="View cart"
-                  className="relative w-10 h-10 flex items-center justify-center rounded-xl bg-gray-100 hover:bg-green-100 dark:bg-white/5 dark:hover:bg-green-500/15 dark:ring-1 dark:ring-green-500/20 dark:hover:ring-green-500/40 transition-all group animate-fade-in"
-                >
-                  <span className="text-lg group-hover:scale-110 transition-transform">
-                    🛒
-                  </span>
-                  <span className="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 bg-green-600 dark:bg-green-500 text-white text-[11px] font-bold rounded-full flex items-center justify-center ring-2 ring-white dark:ring-[#0a0f0d]">
-                    0
-                  </span>
-                </Link>
-              ) : null}
-            </div>
-
-            <ThemeToggle />
-
-            {/* Desktop auth buttons */}
-            <Link
-              href="/login"
-              className="hidden md:inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-green-700 dark:hover:text-green-400 rounded-lg hover:bg-gray-100 dark:hover:bg-white/5 transition-colors"
-            >
-              Login
-            </Link>
-            <Link
-              href="/register"
-              className="hidden md:inline-flex items-center px-4 py-2 text-sm font-semibold text-white rounded-lg bg-gradient-to-r from-green-600 to-emerald-600 dark:from-green-500 dark:to-emerald-500 hover:from-green-700 hover:to-emerald-700 dark:hover:from-green-400 dark:hover:to-emerald-400 shadow-sm shadow-green-600/20 dark:shadow-green-500/40 transition-all"
-            >
-              Sign Up
-            </Link>
-
-            {/* Hamburger — mobile only */}
-            <button
-              type="button"
-              onClick={() => setMenuOpen(!menuOpen)}
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={menuOpen}
-              className="md:hidden w-10 h-10 flex items-center justify-center rounded-xl bg-gray-100 hover:bg-gray-200 dark:bg-white/5 dark:hover:bg-white/10 dark:ring-1 dark:ring-green-500/20 active:scale-95 transition-all"
-            >
-              <div className="w-5 h-4 relative flex flex-col justify-between">
-                <span
-                  className={`block h-0.5 w-full bg-gray-800 dark:bg-gray-100 rounded-full transition-all duration-300 ${
-                    menuOpen ? "translate-y-[7px] rotate-45" : ""
-                  }`}
-                />
-                <span
-                  className={`block h-0.5 w-full bg-gray-800 dark:bg-gray-100 rounded-full transition-opacity duration-200 ${
-                    menuOpen ? "opacity-0" : "opacity-100"
-                  }`}
-                />
-                <span
-                  className={`block h-0.5 w-full bg-gray-800 dark:bg-gray-100 rounded-full transition-all duration-300 ${
-                    menuOpen ? "-translate-y-[7px] -rotate-45" : ""
-                  }`}
-                />
-              </div>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* ================= MOBILE MENU ================= */}
-
-      {/* Backdrop */}
-      <div
-        onClick={closeMenu}
-        className={`md:hidden fixed inset-0 top-14 bg-black/50 dark:bg-black/70 backdrop-blur-sm transition-opacity duration-300 ${
-          menuOpen ? "opacity-100 visible" : "opacity-0 invisible"
-        }`}
-        aria-hidden="true"
-      />
-
-      {/* Panel */}
-      <div
-        className={`md:hidden fixed top-14 left-0 right-0 mx-auto max-w-md bg-white dark:bg-[#0d1210] border-b border-gray-200 dark:border-green-500/15 rounded-b-2xl shadow-2xl dark:shadow-green-500/10 transition-all duration-300 ease-out ${
-          menuOpen
-            ? "translate-y-0 opacity-100"
-            : "-translate-y-4 opacity-0 pointer-events-none"
-        }`}
-      >
-        {/* Top glow line inside panel (dark) */}
-        <div className="hidden dark:block h-px bg-gradient-to-r from-transparent via-green-500/40 to-transparent" />
-
-        <div className="px-4 py-4 space-y-1">
-          <p className="px-2 pb-2 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-green-400/70">
-            Menu
-          </p>
-
-          {/* Nav links — clean, no icons */}
-          {links.map((link, i) => {
-            const active = isActive(link.href);
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={closeMenu}
-                style={{ transitionDelay: menuOpen ? `${80 + i * 50}ms` : "0ms" }}
-                className={`flex items-center justify-between px-4 py-3.5 rounded-xl font-medium text-[15px] transition-all duration-300 active:scale-[0.98] ${
-                  active
-                    ? "bg-green-50 dark:bg-green-500/10 text-green-700 dark:text-green-400 dark:ring-1 dark:ring-green-500/30"
-                    : "text-gray-800 dark:text-gray-100 hover:bg-gray-50 dark:hover:bg-white/5 active:bg-gray-100 dark:active:bg-white/10"
-                } ${
-                  menuOpen
-                    ? "opacity-100 translate-y-0"
-                    : "opacity-0 translate-y-2"
-                }`}
-              >
-                <span className="flex-1">{link.label}</span>
-                <span
-                  className={`text-lg transition-colors ${
-                    active
-                      ? "text-green-600 dark:text-green-400"
-                      : "text-gray-300 dark:text-gray-600"
-                  }`}
-                >
-                  ›
-                </span>
-              </Link>
+              </li>
             );
           })}
+        </ul>
 
-          {/* Cart quick link — mobile, only on marketplace */}
+        {/* Right side */}
+        <div className="flex items-center gap-1.5 sm:gap-2">
           {showCart && (
             <Link
               href="/cart"
-              onClick={closeMenu}
-              className="flex items-center justify-between px-4 py-3.5 rounded-xl font-medium text-[15px] text-gray-800 dark:text-gray-100 hover:bg-gray-50 dark:hover:bg-white/5 active:scale-[0.98] transition-all"
+              aria-label="View cart, 0 items"
+              className="relative hidden h-10 w-10 items-center justify-center rounded-lg text-ink transition-colors hover:bg-tint sm:flex"
             >
-              <span className="flex-1">Cart</span>
-              <span className="min-w-[22px] h-[22px] px-1.5 bg-green-600 dark:bg-green-500 text-white text-[11px] font-bold rounded-full flex items-center justify-center">
+              <CartIcon className="h-5 w-5" />
+              <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-leaf px-1 text-[11px] font-bold text-on-leaf">
                 0
               </span>
             </Link>
           )}
 
-          <div className="border-t border-gray-100 dark:border-green-500/10 my-3" />
+          <ThemeToggle />
 
-          {/* Auth buttons */}
-          <div className="space-y-2 pt-1">
-            <Link
-              href="/login"
-              onClick={closeMenu}
-              className="block w-full px-4 py-3.5 rounded-xl font-semibold text-center text-gray-800 dark:text-gray-100 border-2 border-gray-200 dark:border-green-500/20 hover:bg-gray-50 dark:hover:bg-white/5 active:scale-[0.98] transition-all"
-            >
-              Login
-            </Link>
-            <Link
-              href="/register"
-              onClick={closeMenu}
-              className="block w-full px-4 py-3.5 rounded-xl font-semibold text-center text-white bg-gradient-to-r from-green-600 to-emerald-600 dark:from-green-500 dark:to-emerald-500 hover:from-green-700 hover:to-emerald-700 dark:hover:from-green-400 dark:hover:to-emerald-400 shadow-md shadow-green-600/20 dark:shadow-green-500/40 active:scale-[0.98] transition-all"
-            >
-              Sign Up Free
-            </Link>
-          </div>
+          <Link
+            href="/login"
+            className="hidden rounded-lg px-4 py-2 text-[15px] font-medium text-ink transition-colors hover:bg-tint md:inline-flex"
+          >
+            Log in
+          </Link>
+          <Link
+            href="/register"
+            className="hidden rounded-lg bg-leaf px-4 py-2 text-[15px] font-semibold text-on-leaf transition-colors hover:bg-leaf-strong md:inline-flex"
+          >
+            Sign up
+          </Link>
+
+          {/* Menu button, mobile only */}
+          <button
+            type="button"
+            onClick={() => setMenuOpen((v) => !v)}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            className="flex h-10 w-10 items-center justify-center rounded-lg text-ink transition-colors hover:bg-tint md:hidden"
+          >
+            {menuOpen ? (
+              <CloseIcon className="h-6 w-6" />
+            ) : (
+              <MenuIcon className="h-6 w-6" />
+            )}
+          </button>
         </div>
-      </div>
-    </nav>
+      </nav>
+
+      {/* ================= MOBILE MENU ================= */}
+      {menuOpen && (
+        <>
+          <div
+            onClick={closeMenu}
+            aria-hidden="true"
+            className="fixed inset-x-0 bottom-0 top-14 bg-ink/40 md:hidden"
+          />
+          <div
+            id="mobile-menu"
+            className="fixed inset-x-0 top-14 max-h-[calc(100vh-3.5rem)] overflow-y-auto border-b border-line bg-paper md:hidden"
+          >
+            <ul className="px-4 py-2">
+              {links.map((link) => {
+                const active = isActive(link.href);
+                return (
+                  <li key={link.href} className="border-b border-line">
+                    <Link
+                      href={link.href}
+                      onClick={closeMenu}
+                      aria-current={active ? "page" : undefined}
+                      className={`flex items-center justify-between py-4 text-lg font-medium ${
+                        active ? "text-leaf" : "text-ink"
+                      }`}
+                    >
+                      {link.label}
+                      {active && (
+                        <span className="text-sm font-normal text-muted">
+                          You are here
+                        </span>
+                      )}
+                    </Link>
+                  </li>
+                );
+              })}
+              {showCart && (
+                <li className="border-b border-line">
+                  <Link
+                    href="/cart"
+                    onClick={closeMenu}
+                    className="flex items-center justify-between py-4 text-lg font-medium text-ink"
+                  >
+                    Cart
+                    <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-leaf px-1.5 text-xs font-bold text-on-leaf">
+                      0
+                    </span>
+                  </Link>
+                </li>
+              )}
+            </ul>
+
+            <div className="grid grid-cols-2 gap-3 px-4 pb-5 pt-3">
+              <Link
+                href="/login"
+                onClick={closeMenu}
+                className="rounded-lg border border-line bg-surface px-4 py-3 text-center font-semibold text-ink"
+              >
+                Log in
+              </Link>
+              <Link
+                href="/register"
+                onClick={closeMenu}
+                className="rounded-lg bg-leaf px-4 py-3 text-center font-semibold text-on-leaf"
+              >
+                Sign up
+              </Link>
+            </div>
+          </div>
+        </>
+      )}
+    </header>
   );
 }
