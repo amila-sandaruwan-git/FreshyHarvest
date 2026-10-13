@@ -1,28 +1,115 @@
 @import "tailwindcss";
 
-/* 👇 Enable class-based dark mode in Tailwind v4 */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ===== Design tokens =====
+   Flat, quiet surfaces. One green carries the brand, one turmeric yellow
+   is used only for ratings and small highlights. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #f6f8f1;      /* page background */
+  --surface: #ffffff;    /* cards, inputs */
+  --ink: #15251a;        /* main text */
+  --muted: #5a6b5e;      /* secondary text */
+  --line: #dce3d4;       /* borders */
+  --leaf: #1d6b39;       /* primary actions */
+  --leaf-strong: #145029;/* hover */
+  --on-leaf: #ffffff;    /* text on leaf */
+  --tint: #e6f0e1;       /* selected / soft green fill */
+  --turmeric: #d9960b;   /* ratings, small highlights */
 }
 
 .dark {
-  --background: #111827;   /* gray-900 — normal dark, not pitch black */
-  --foreground: #f3f4f6;   /* gray-100 */
+  --paper: #0b110d;
+  --surface: #121b15;
+  --ink: #e9f2ea;
+  --muted: #94a798;
+  --line: #223027;
+  --leaf: #4cc27a;
+  --leaf-strong: #7adba0;
+  --on-leaf: #07120b;
+  --tint: #162a1e;
+  --turmeric: #f0b53a;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-leaf: var(--leaf);
+  --color-leaf-strong: var(--leaf-strong);
+  --color-on-leaf: var(--on-leaf);
+  --color-tint: var(--tint);
+  --color-turmeric: var(--turmeric);
+
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-display: var(--font-display), system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--leaf);
+  outline-offset: 2px;
+}
+
+/* Hide scrollbar on the category chip row (still scrollable) */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Price slider */
+input[type="range"].range-leaf {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--line);
+  cursor: pointer;
+}
+input[type="range"].range-leaf::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--leaf);
+  border: 3px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--leaf);
+}
+input[type="range"].range-leaf::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--leaf);
+  border: 3px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--leaf);
+}
+
+/* One page-load reveal for the product grid */
+@keyframes grid-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-grid-in {
+  animation: grid-in 0.4s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-grid-in {
+    animation: none;
+  }
+  body {
+    transition: none;
+  }
 }
