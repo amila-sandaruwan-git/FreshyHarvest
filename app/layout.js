@@ -1,7 +1,6 @@
 // app/layout.js
 
 import "./globals.css";
-<<<<<<< HEAD
 import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -18,12 +17,6 @@ const body = Figtree({
   variable: "--font-body",
   display: "swap",
 });
-=======
-import Script from "next/script";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import ScrollToTop from "@/components/ScrollToTop";
->>>>>>> 92fccb9a21609521c713f293b46dbdc402e72411
 
 export const metadata = {
   title: "FreshyHarvest — Fresh Vegetables, Straight from the Farm",
@@ -47,7 +40,6 @@ const themeInit = `
 
 export default function RootLayout({ children }) {
   return (
-<<<<<<< HEAD
     <html
       lang="en"
       suppressHydrationWarning
@@ -59,25 +51,6 @@ export default function RootLayout({ children }) {
       </head>
 
       <body className="antialiased flex flex-col min-h-screen font-sans">
-=======
-    <html lang="en" suppressHydrationWarning>
-      <body className="antialiased flex flex-col min-h-screen">
-        <Script id="theme-init" strategy="beforeInteractive">
-          {`
-            (function() {
-              try {
-                var saved = localStorage.getItem('theme');
-                if (saved === 'dark') {
-                  document.documentElement.classList.add('dark');
-                } else {
-                  document.documentElement.classList.remove('dark');
-                }
-              } catch (e) {}
-            })();
-          `}
-        </Script>
-
->>>>>>> 92fccb9a21609521c713f293b46dbdc402e72411
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
