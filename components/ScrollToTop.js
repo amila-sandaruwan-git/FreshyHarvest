@@ -1,3 +1,5 @@
+// components/ScrollToTop.js
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -15,49 +17,36 @@ export default function ScrollToTop() {
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    // Jump instantly for people who prefer reduced motion
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
   };
-
-  const classes = [
-    "group fixed z-40 bottom-6 right-6 sm:bottom-8 sm:right-8",
-    "w-12 h-12 sm:w-14 sm:h-14 rounded-full",
-    "bg-gradient-to-br from-green-500 to-emerald-600",
-    "dark:from-green-500 dark:to-emerald-500 text-white",
-    "shadow-lg shadow-green-600/30 dark:shadow-green-500/40",
-    "hover:shadow-xl hover:shadow-green-600/40 dark:hover:shadow-green-500/50",
-    "hover:scale-110 active:scale-95",
-    "transition-all duration-300 ease-out",
-    "flex items-center justify-center",
-    "ring-1 ring-white/20 dark:ring-green-400/20",
-    visible
-      ? "opacity-100 translate-y-0 pointer-events-auto"
-      : "opacity-0 translate-y-4 pointer-events-none",
-  ].join(" ");
 
   return (
     <button
       type="button"
       onClick={scrollToTop}
-      aria-label="Scroll to top"
+      aria-label="Back to top"
       title="Back to top"
-      className={classes}
+      // Hidden state uses invisible so the button can't be tabbed to while off-screen
+      tabIndex={visible ? 0 : -1}
+      className={`fixed bottom-5 right-5 z-40 flex h-11 w-11 items-center justify-center rounded-lg bg-leaf text-on-leaf shadow-md transition-all duration-200 hover:bg-leaf-strong sm:bottom-8 sm:right-8 ${
+        visible
+          ? "visible translate-y-0 opacity-100"
+          : "invisible translate-y-2 opacity-0"
+      }`}
     >
-      <span className="absolute inset-0 rounded-full bg-green-400/40 dark:bg-green-400/30 animate-ping opacity-0 group-hover:opacity-100 transition-opacity" />
-
       <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="22"
-        height="22"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth="2.5"
+        strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="relative group-hover:-translate-y-0.5 transition-transform"
+        aria-hidden="true"
+        className="h-5 w-5"
       >
-        <line x1="12" y1="19" x2="12" y2="5" />
-        <polyline points="5 12 12 5 19 12" />
+        <path d="M12 19V5M5 12l7-7 7 7" />
       </svg>
     </button>
   );

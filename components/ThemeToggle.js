@@ -1,50 +1,29 @@
+// components/ThemeToggle.js
 "use client";
 
-import { useEffect, useState } from "react";
+import { SunIcon, MoonIcon } from "./Icons";
 
+// Works with the theme-init script in layout.js: the "dark" class on <html>
+// and the "theme" key in localStorage. Both icons are always rendered and CSS
+// shows the right one, so there is no flash or hydration mismatch.
 export default function ThemeToggle() {
-  const [isDark, setIsDark] = useState(false);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    // Read initial theme from DOM after mount
-    const currentlyDark = document.documentElement.classList.contains("dark");
-    // Use a microtask to avoid synchronous setState cascade
-    queueMicrotask(() => {
-      setIsDark(currentlyDark);
-      setMounted(true);
-    });
-  }, []);
-
-  const toggleTheme = () => {
+  const toggle = () => {
     const root = document.documentElement;
-    const next = !isDark;
-    root.classList.toggle("dark", next);
-    localStorage.setItem("theme", next ? "dark" : "light");
-    setIsDark(next);
+    const isDark = root.classList.toggle("dark");
+    try {
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+    } catch (e) {}
   };
-
-  if (!mounted) {
-    return (
-      <button
-        type="button"
-        aria-label="Toggle theme"
-        className="w-10 h-10 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-800"
-      >
-        <span className="text-lg opacity-0">·</span>
-      </button>
-    );
-  }
 
   return (
     <button
       type="button"
-      onClick={toggleTheme}
-      aria-label="Toggle theme"
-      title={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      className="w-10 h-10 flex items-center justify-center rounded-lg bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 transition text-lg"
+      onClick={toggle}
+      aria-label="Toggle dark mode"
+      className="flex h-10 w-10 items-center justify-center rounded-lg text-ink transition-colors hover:bg-tint"
     >
-      {isDark ? "☀️" : "🌙"}
+      <MoonIcon className="h-5 w-5 dark:hidden" />
+      <SunIcon className="hidden h-5 w-5 dark:block" />
     </button>
   );
 }
