@@ -5,6 +5,9 @@ import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
+import { AuthProvider } from "@/lib/auth-context";
+import { CartProvider } from "@/lib/cart-context";
+import { WishlistProvider } from "@/lib/wishlist-context";
 
 const display = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -20,8 +23,7 @@ const body = Figtree({
 
 export const metadata = {
   title: "FreshyHarvest — Fresh Vegetables, Straight from the Farm",
-  description:
-    "FreshyHarvest connects Sri Lankan farmers directly with consumers. Fresh produce, fair prices, no middlemen.",
+  description: "FreshyHarvest connects Sri Lankan farmers directly with consumers. Fresh produce, fair prices, no middlemen.",
 };
 
 // Runs before paint to apply the saved theme and avoid a light-mode flash.
@@ -50,11 +52,17 @@ export default function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
       </head>
 
-      <body className="antialiased flex flex-col min-h-screen font-sans">
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
-        <ScrollToTop />
+      <body className="antialiased flex flex-col min-h-screen font-sans bg-paper text-ink">
+        <AuthProvider>
+          <CartProvider>
+            <WishlistProvider>
+              <Navbar />
+              <main className="flex-1 pb-20 md:pb-0">{children}</main>
+              <Footer />
+              <ScrollToTop />
+            </WishlistProvider>
+          </CartProvider>
+        </AuthProvider>
       </body>
     </html>
   );
