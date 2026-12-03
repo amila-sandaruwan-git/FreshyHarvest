@@ -6,8 +6,7 @@ import VideoSection from "@/components/VideoSection";
 
 export const metadata = {
   title: "For Farmers — FreshyHarvest",
-  description:
-    "Sell your harvest directly to consumers. No middlemen, better prices, full control.",
+  description: "Sell your harvest directly to consumers. No middlemen, better prices, full control.",
 };
 
 const facts = [

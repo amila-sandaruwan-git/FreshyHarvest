@@ -5,16 +5,24 @@
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import ProductCard from "@/components/ProductCard";
-import { mockProducts, categories } from "@/lib/mockProducts";
+import { createClient } from "@/lib/supabase/client";
 import { SearchIcon, CloseIcon, SlidersIcon } from "@/components/Icons";
 
-const DEFAULT_MAX_PRICE = 500;
+const PRICE_SLIDER_MAX = 2000;
+const DEFAULT_MAX_PRICE = Infinity;
 const PRICE_PRESETS = [
-  { value: 100, label: "Under Rs. 100" },
-  { value: 200, label: "Under Rs. 200" },
-  { value: 300, label: "Under Rs. 300" },
+  { value: 200, label: "Under Rs. 200/kg eq." },
+  { value: 500, label: "Under Rs. 500/kg eq." },
+  { value: 1000, label: "Under Rs. 1000/kg eq." },
   { value: DEFAULT_MAX_PRICE, label: "Any price" },
 ];
+
+function comparablePricePerKg(product) {
+  const price = Number(product?.price) || 0;
+  if (product?.unit === "g") return price * 1000;
+  if (product?.unit === "kg") return price;
+  return price;
+}
 
 const SORT_OPTIONS = [
   { value: "popular", label: "Most popular" },
@@ -35,32 +43,94 @@ export default function MarketplacePage() {
 function Marketplace() {
   const params = useSearchParams();
   const urlCategory = params.get("category");
+  const supabase = createClient();
+
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
 
   const [search, setSearch] = useState("");
-  // Links such as /marketplace?category=Fruits open with that category selected
-  const [category, setCategory] = useState(
-    urlCategory && categories.includes(urlCategory) ? urlCategory : "All"
-  );
+  const [category, setCategory] = useState(urlCategory || "All");
   const [maxPrice, setMaxPrice] = useState(DEFAULT_MAX_PRICE);
-  const [organicOnly, setOrganicOnly] = useState(false);
+  const [organicOnly, setOrganicOnly] = useState(params.get("organic") === "true");
   const [sortBy, setSortBy] = useState("popular");
   const [sheetOpen, setSheetOpen] = useState(false); // mobile filters panel
 
+  useEffect(() => {
+    let mounted = true;
+
+    async function loadProducts() {
+      setLoading(true);
+      setLoadError("");
+
+      const { data, error } = await supabase
+        .from("products")
+        .select(
+          "*, profiles:farmer_id(full_name, farm_name)"
+        )
+        .eq("status", "active")
+        .order("created_at", { ascending: false });
+
+      if (!mounted) return;
+
+      if (error) {
+        setLoadError(error.message || "Failed to load products.");
+        setProducts([]);
+        setLoading(false);
+        return;
+      }
+
+      const mapped = (data || []).map((p) => ({
+        id: p.id,
+        name: p.name || "Unnamed product",
+        category: p.category || "Other",
+        price: Number(p.price) || 0,
+        rating: Number(p.rating) || 0,
+        reviews: Number(p.reviews) || 0,
+        organic: Boolean(p.organic ?? p.is_organic),
+        image: p.images?.[0] || null,
+        unit: p.unit || "",
+        stock: p.stock == null || p.stock === "" ? null : Number(p.stock),
+        farmer: p.profiles?.farm_name || p.profiles?.full_name || "Farmer",
+        payment_methods: p.payment_methods || [],
+      }));
+
+      setProducts(mapped);
+      setLoading(false);
+    }
+
+    loadProducts();
+    return () => {
+      mounted = false;
+    };
+  }, [supabase]);
+
+  const categoryOptions = useMemo(() => {
+    const cats = Array.from(
+      new Set(products.map((p) => p.category).filter(Boolean))
+    ).sort();
+    return ["All", ...cats];
+  }, [products]);
+
+  // If the URL category is not present in loaded data, fall back to All.
+  const activeCategory =
+    category === "All" || categoryOptions.includes(category) ? category : "All";
+
   const filtered = useMemo(() => {
-    let list = mockProducts.filter((p) => {
+    let list = products.filter((p) => {
       const matchesSearch = p.name.toLowerCase().includes(search.toLowerCase());
-      const matchesCategory = category === "All" || p.category === category;
-      const matchesPrice = p.price <= maxPrice;
+      const matchesCategory = activeCategory === "All" || p.category === activeCategory;
+      const matchesPrice = maxPrice === Infinity || comparablePricePerKg(p) <= maxPrice;
       const matchesOrganic = !organicOnly || p.organic;
       return matchesSearch && matchesCategory && matchesPrice && matchesOrganic;
     });
 
     switch (sortBy) {
       case "price-low":
-        list = [...list].sort((a, b) => a.price - b.price);
+        list = [...list].sort((a, b) => comparablePricePerKg(a) - comparablePricePerKg(b));
         break;
       case "price-high":
-        list = [...list].sort((a, b) => b.price - a.price);
+        list = [...list].sort((a, b) => comparablePricePerKg(b) - comparablePricePerKg(a));
         break;
       case "rating":
         list = [...list].sort((a, b) => b.rating - a.rating);
@@ -69,15 +139,15 @@ function Marketplace() {
         list = [...list].sort((a, b) => b.reviews - a.reviews);
     }
     return list;
-  }, [search, category, maxPrice, organicOnly, sortBy]);
+  }, [products, search, activeCategory, maxPrice, organicOnly, sortBy]);
 
   const counts = useMemo(() => {
-    const map = { All: mockProducts.length };
-    mockProducts.forEach((p) => {
+    const map = { All: products.length };
+    products.forEach((p) => {
       map[p.category] = (map[p.category] || 0) + 1;
     });
     return map;
-  }, []);
+  }, [products]);
 
   // Filters that live in the panel (not search or category)
   const panelFilterCount =
@@ -87,7 +157,7 @@ function Marketplace() {
 
   const hasActiveFilters =
     search !== "" ||
-    category !== "All" ||
+    activeCategory !== "All" ||
     maxPrice !== DEFAULT_MAX_PRICE ||
     organicOnly ||
     sortBy !== "popular";
@@ -188,8 +258,8 @@ function Marketplace() {
             aria-label="Product category"
             className="no-scrollbar -mx-4 flex gap-6 overflow-x-auto px-4 sm:mx-0 sm:px-0"
           >
-            {categories.map((cat) => {
-              const active = category === cat;
+            {categoryOptions.map((cat) => {
+              const active = activeCategory === cat;
               return (
                 <button
                   key={cat}
@@ -241,26 +311,32 @@ function Marketplace() {
           {/* Results */}
           <div className="min-w-0">
             <p className="text-sm text-muted" aria-live="polite">
-              Showing{" "}
-              <span className="font-semibold text-ink">{filtered.length}</span>{" "}
-              of {mockProducts.length}{" "}
-              {mockProducts.length === 1 ? "product" : "products"}
+              {loading ? (
+                "Loading products..."
+              ) : (
+                <>
+                  Showing{" "}
+                  <span className="font-semibold text-ink">{filtered.length}</span>{" "}
+                  of {products.length}{" "}
+                  {products.length === 1 ? "product" : "products"}
+                </>
+              )}
             </p>
 
             {/* What is currently applied, each removable with one tap */}
-            {hasActiveFilters && (
+            {!loading && hasActiveFilters && (
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 {search && (
                   <Chip onRemove={() => setSearch("")}>
                     Search: {search}
                   </Chip>
                 )}
-                {category !== "All" && (
-                  <Chip onRemove={() => setCategory("All")}>{category}</Chip>
+                {activeCategory !== "All" && (
+                  <Chip onRemove={() => setCategory("All")}>{activeCategory}</Chip>
                 )}
                 {maxPrice !== DEFAULT_MAX_PRICE && (
                   <Chip onRemove={() => setMaxPrice(DEFAULT_MAX_PRICE)}>
-                    Up to Rs. {maxPrice}
+                    Up to Rs. {maxPrice}/kg eq.
                   </Chip>
                 )}
                 {organicOnly && (
@@ -282,11 +358,40 @@ function Marketplace() {
             )}
 
             <div className="mt-6">
-              {filtered.length > 0 ? (
+              {loading ? (
+                <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+                  {Array.from({ length: 10 }).map((_, i) => (
+                    <div key={i} className="overflow-hidden rounded-xl border border-line bg-surface">
+                      <div className="aspect-square w-full animate-pulse bg-tint" />
+                      <div className="space-y-2 p-4">
+                        <div className="h-4 w-3/4 animate-pulse rounded bg-tint" />
+                        <div className="h-3 w-1/2 animate-pulse rounded bg-tint" />
+                        <div className="h-4 w-1/3 animate-pulse rounded bg-tint" />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : loadError ? (
+                <div className="mx-auto max-w-md rounded-2xl border border-dashed border-line px-6 py-16 text-center">
+                  <h2 className="font-display text-xl font-semibold text-ink">
+                    Could not load products
+                  </h2>
+                  <p className="mt-2 text-muted">{loadError}</p>
+                </div>
+              ) : filtered.length > 0 ? (
                 <div className="animate-grid-in grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
                   {filtered.map((product) => (
                     <ProductCard key={product.id} product={product} />
                   ))}
+                </div>
+              ) : products.length === 0 ? (
+                <div className="mx-auto max-w-md rounded-2xl border border-dashed border-line px-6 py-16 text-center">
+                  <h2 className="font-display text-xl font-semibold text-ink">
+                    No products available yet
+                  </h2>
+                  <p className="mt-2 text-muted">
+                    When farmers add products, they will appear here.
+                  </p>
                 </div>
               ) : (
                 <div className="mx-auto max-w-md rounded-2xl border border-dashed border-line px-6 py-16 text-center">
@@ -385,20 +490,23 @@ function FilterControls({
             htmlFor={`${idPrefix}-price`}
             className="text-sm font-semibold text-ink"
           >
-            Maximum price
+            Maximum price (kg equiv.)
           </label>
           <span className="text-sm font-semibold text-leaf">
-            Rs. {maxPrice}
+            {maxPrice === Infinity ? "Any price" : `Rs. ${maxPrice}`}
           </span>
         </div>
         <input
           id={`${idPrefix}-price`}
           type="range"
           min="50"
-          max={DEFAULT_MAX_PRICE}
+          max={PRICE_SLIDER_MAX}
           step="10"
-          value={maxPrice}
-          onChange={(e) => setMaxPrice(Number(e.target.value))}
+          value={maxPrice === Infinity ? PRICE_SLIDER_MAX : Math.min(maxPrice, PRICE_SLIDER_MAX)}
+          onChange={(e) => {
+            const v = Number(e.target.value);
+            setMaxPrice(v >= PRICE_SLIDER_MAX ? Infinity : v);
+          }}
           className="range-leaf w-full"
         />
         <div className="mt-3 flex flex-wrap gap-2">

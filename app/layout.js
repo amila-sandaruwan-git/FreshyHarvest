@@ -1,6 +1,7 @@
 // app/layout.js
 
 import "./globals.css";
+import Script from "next/script";
 import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -26,33 +27,14 @@ export const metadata = {
   description: "FreshyHarvest connects Sri Lankan farmers directly with consumers. Fresh produce, fair prices, no middlemen.",
 };
 
-// Runs before paint to apply the saved theme and avoid a light-mode flash.
-const themeInit = `
-  (function() {
-    try {
-      var saved = localStorage.getItem('theme');
-      if (saved === 'dark') {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
-    } catch (e) {}
-  })();
-`;
+// Theme init is loaded from /public/theme-init.js via next/script to avoid
+// React 19 inline-script warnings while still applying theme before paint.
 
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${display.variable} ${body.variable}`}
-    >
-      <head>
-        {/* Theme init — must run before paint to avoid a flash of light mode */}
-        <script dangerouslySetInnerHTML={{ __html: themeInit }} />
-      </head>
-
+    <html lang="en" suppressHydrationWarning className={`${display.variable} ${body.variable}`}>
       <body className="antialiased flex flex-col min-h-screen font-sans bg-paper text-ink">
+        <Script src="/theme-init.js" strategy="beforeInteractive" />
         <AuthProvider>
           <CartProvider>
             <WishlistProvider>
