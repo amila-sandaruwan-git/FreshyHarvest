@@ -17,6 +17,7 @@ const categories = [
   { name: "Root Vegetables", note: "Carrots, beetroot, potatoes" },
   { name: "Fruits", note: "Seasonal fruit from local orchards" },
   { name: "Herbs & Spices", note: "Fresh herbs and farm-dried spices" },
+  { name: "Organic Picks", note: "Farm-fresh, chemical-free produce", href: "/marketplace?organic=true" },
 ];
 
 const steps = [
@@ -139,7 +140,7 @@ export default function Home() {
             {categories.map((c, i) => (
               <Link
                 key={c.name}
-                href={`/marketplace?category=${encodeURIComponent(c.name)}`}
+                href={c.href || `/marketplace?category=${encodeURIComponent(c.name)}`}
                 className={`group flex items-center justify-between gap-6 border-b border-line py-7 transition-colors hover:bg-tint sm:px-6 ${
                   i % 2 === 0 ? "sm:border-r" : ""
                 }`}

@@ -3,7 +3,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * Full-width self-hosted background video section.
@@ -25,10 +25,10 @@ export default function VideoSection({
   const videoRef = useRef(null);
   const [playing, setPlaying] = useState(false);
 
-  // Pick the right file — computed during render, not in an effect.
-  const src = useMemo(() => {
-    if (typeof window === "undefined") return videoSrc;
+  // Pick the right file after mount to avoid SSR/client hydration mismatch.
+  const [src, setSrc] = useState(videoSrc);
 
+  useEffect(() => {
     const isSmallScreen = window.matchMedia("(max-width: 768px)").matches;
 
     const conn =
@@ -41,7 +41,7 @@ export default function VideoSection({
       (conn.saveData === true ||
         /(^|-)2g$|(^|-)3g$/.test(conn.effectiveType || ""));
 
-    return isSmallScreen || slowNetwork ? videoSrcMobile : videoSrc;
+    setSrc(isSmallScreen || slowNetwork ? videoSrcMobile : videoSrc);
   }, [videoSrc, videoSrcMobile]);
 
   // Start playback, fade in once playing, respect reduced motion.
