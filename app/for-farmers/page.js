@@ -3,96 +3,69 @@
 import Link from "next/link";
 import { CheckIcon, CrossIcon, PlusIcon } from "@/components/Icons";
 import VideoSection from "@/components/VideoSection";
+import { getLang, getT } from "@/lib/i18n/server";
 
 export const metadata = {
   title: "For Farmers — FreshyHarvest",
   description: "Sell your harvest directly to consumers. No middlemen, better prices, full control.",
 };
 
-const facts = [
-  { value: "0%", label: "commission on your sales" },
-  { value: "Direct", label: "from your farm to the buyer" },
-  { value: "You", label: "set every price" },
+const getFacts = (t) => [
+  { value: "0%", label: t("commissionOnYourSales") },
+  { value: t("direct"), label: t("fromYourFarmToTheBuyer") },
+  { value: t("you"), label: t("setEveryPrice") },
 ];
 
-const traditional = [
-  "Several middlemen take a cut",
-  "You get a fraction of the final price",
-  "No control over how your produce is sold",
-  "Limited reach, mostly local buyers",
-  "Payment delays and uncertainty",
+const getTraditional = (t) => [
+  t("severalMiddlemenTakeACut"),
+  t("youGetFractionOfFinalPrice"),
+  t("noControlOverHowProduceSold"),
+  t("limitedReachMostlyLocalBuyers"),
+  t("paymentDelaysAndUncertainty"),
 ];
 
-const freshyHarvest = [
-  "No middlemen, you sell direct to consumers",
-  "You keep 100% of the price you set",
-  "Full control over listings and pricing",
-  "Reach customers across Sri Lanka",
-  "Fast, secure payment on delivery",
+const getFreshyHarvest = (t) => [
+  t("noMiddlemenSellDirectToConsumers"),
+  t("youKeep100OfPriceYouSet"),
+  t("fullControlOverListingsAndPricing"),
+  t("reachCustomersAcrossSriLanka"),
+  t("fastSecurePaymentOnDelivery"),
 ];
 
-const benefits = [
-  {
-    title: "Easy listings",
-    desc: "Add produce with photos, prices and quantities in seconds.",
-  },
-  {
-    title: "Order dashboard",
-    desc: "See every incoming order in one place and update its status with a single tap.",
-  },
-  {
-    title: "Fair payments",
-    desc: "Get paid directly. No commissions and no hidden fees.",
-  },
-  {
-    title: "Customer reviews",
-    desc: "Build trust with ratings and reviews from your customers.",
-  },
-  {
-    title: "Sales analytics",
-    desc: "See your best-selling produce and plan what to grow next.",
-  },
-  {
-    title: "Verified badge",
-    desc: "Our team verifies your account, so buyers know they can trust you.",
-  },
+const getBenefits = (t) => [
+  { title: t("easyListings"), desc: t("easyListingsDesc") },
+  { title: t("orderDashboard"), desc: t("orderDashboardDesc") },
+  { title: t("fairPayments"), desc: t("fairPaymentsDesc") },
+  { title: t("customerReviews"), desc: t("customerReviewsDesc") },
+  { title: t("salesAnalytics"), desc: t("salesAnalyticsDesc") },
+  { title: t("verifiedBadge"), desc: t("verifiedBadgeDesc") },
 ];
 
-const steps = [
-  { title: "Register", desc: "Create your farmer account with basic details." },
-  { title: "Get verified", desc: "Our team checks and verifies your account." },
-  { title: "List your produce", desc: "Add vegetables with photos and prices." },
-  { title: "Receive orders", desc: "Get orders and be paid on delivery." },
+const getSteps = (t) => [
+  { title: t("register"), desc: t("registerDesc") },
+  { title: t("getVerified"), desc: t("getVerifiedDesc") },
+  { title: t("listYourProduce"), desc: t("listYourProduceDescFarmer") },
+  { title: t("receiveOrders"), desc: t("receiveOrdersDesc") },
 ];
 
-const faqs = [
-  {
-    q: "Is it free to register as a farmer?",
-    a: "Yes. Registration is free. There are no listing fees, no monthly charges and no commission on your sales.",
-  },
-  {
-    q: "How do I get paid?",
-    a: "Payments are handled securely through our platform. You are paid when your order is delivered, by bank transfer or COD settlement.",
-  },
-  {
-    q: "Do I need a smartphone?",
-    a: "A basic smartphone with internet access is enough. The site is designed for mobile first.",
-  },
-  {
-    q: "What can I sell?",
-    a: "Fresh vegetables, fruits, herbs and other farm produce. Each listing can include photos, a price and a quantity.",
-  },
-  {
-    q: "How long does verification take?",
-    a: "Usually 1 to 2 business days. Once you are verified, you can start listing straight away.",
-  },
-  {
-    q: "Is there a minimum quantity?",
-    a: "No. Whether you grow on 1 acre or 10, you can sell exactly what you have.",
-  },
+const getFaqs = (t) => [
+  { q: t("faqFreeToRegisterQ"), a: t("faqFreeToRegisterA") },
+  { q: t("faqHowGetPaidQ"), a: t("faqHowGetPaidA") },
+  { q: t("faqNeedSmartphoneQ"), a: t("faqNeedSmartphoneA") },
+  { q: t("faqWhatCanISellQ"), a: t("faqWhatCanISellA") },
+  { q: t("faqHowLongVerificationQ"), a: t("faqHowLongVerificationA") },
+  { q: t("faqMinimumQuantityQ"), a: t("faqMinimumQuantityA") },
 ];
 
-export default function ForFarmersPage() {
+export default async function ForFarmersPage() {
+  const lang = await getLang();
+  const t = getT(lang);
+  const facts = getFacts(t);
+  const traditional = getTraditional(t);
+  const freshyHarvest = getFreshyHarvest(t);
+  const benefits = getBenefits(t);
+  const steps = getSteps(t);
+  const faqs = getFaqs(t);
   return (
     <>
       {/* ================= HERO ================= */}
@@ -100,25 +73,24 @@ export default function ForFarmersPage() {
         <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-16 lg:px-8 lg:py-24">
           <div>
             <h1 className="font-display text-4xl font-bold leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-6xl">
-              Sell your harvest directly to the people who eat it
+              {t("sellYourHarvestDirect")}
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-              No middlemen and no unfair prices. Set your own prices and keep
-              more of what you earn.
+              {t("forFarmersHeroDesc")}
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
-                href="/register?role=farmer"
+                href="/register/farmer"
                 className="inline-flex items-center justify-center rounded-lg bg-leaf px-7 py-3.5 text-base font-semibold text-on-leaf transition-colors hover:bg-leaf-strong"
               >
-                Register as a farmer
+                {t("registerAsFarmer")}
               </Link>
               <Link
                 href="/how-it-works"
                 className="inline-flex items-center justify-center rounded-lg border border-line bg-surface px-7 py-3.5 text-base font-semibold text-ink transition-colors hover:border-leaf"
               >
-                See how it works
+                {t("seeHowItWorks")}
               </Link>
             </div>
 
@@ -134,7 +106,7 @@ export default function ForFarmersPage() {
             </dl>
           </div>
 
-          <PriceChain />
+          <PriceChain t={t} />
         </div>
       </section>
 
@@ -247,7 +219,7 @@ export default function ForFarmersPage() {
       <section className="border-b border-line bg-paper">
         <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-            Common questions
+            {t("commonQuestions")}
           </h2>
 
           <div className="mt-8 divide-y divide-line border-y border-line">
@@ -288,8 +260,8 @@ export default function ForFarmersPage() {
 
 /* Hero visual: how many hands your produce passes through, with and without
    FreshyHarvest. Illustrative only, so it carries no invented numbers. */
-function PriceChain() {
-  const old = ["Farmer", "Collector", "Wholesaler", "Retailer", "Buyer"];
+function PriceChain({ t }) {
+  const old = [t("farmer"), t("collector"), t("wholesaler"), t("retailer"), t("buyer")];
 
   return (
     <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
@@ -298,7 +270,7 @@ function PriceChain() {
       </p>
 
       <div className="mt-6">
-        <p className="text-sm text-muted">Through traders</p>
+        <p className="text-sm text-muted">{t("throughTraders")}</p>
         <div className="mt-3 flex flex-wrap items-center gap-y-2">
           {old.map((label, i) => (
             <span key={label} className="flex items-center">
@@ -314,7 +286,7 @@ function PriceChain() {
       </div>
 
       <div className="mt-8 border-t border-line pt-8">
-        <p className="text-sm font-medium text-ink">On FreshyHarvest</p>
+        <p className="text-sm font-medium text-ink">{t("onFreshyHarvest")}</p>
         <div className="mt-3 flex items-center">
           <span className="rounded-md bg-leaf px-3 py-2 text-sm font-semibold text-on-leaf">
             Farmer

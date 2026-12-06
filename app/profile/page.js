@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth-context";
 import { createClient } from "@/lib/supabase/client";
 import Link from "next/link";
+import { sriLankaDistricts } from "@/lib/sriLankaDistricts";
 
 export default function ProfilePage() {
   const { user, profile, refreshProfile, loading: authLoading } = useAuth();
@@ -16,6 +17,11 @@ export default function ProfilePage() {
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
+  const [addresses, setAddresses] = useState([]);
+  const [addrLoading, setAddrLoading] = useState(false);
+  const [addrEditing, setAddrEditing] = useState(null); // null | "new" | addressId
+  const [addrDraft, setAddrDraft] = useState({ label: "Home", line1: "", line2: "", city: "", district: "", postal_code: "", phone: "" });
+  const [addrSaving, setAddrSaving] = useState(false);
 
   const [form, setForm] = useState({
     full_name: "",
@@ -37,6 +43,25 @@ export default function ProfilePage() {
       router.push("/");
     }
   }, [user, authLoading, router]);
+
+  useEffect(() => {
+    if (!user) return;
+    let cancelled = false;
+    (async () => {
+      setAddrLoading(true);
+      const { data } = await supabase
+        .from("addresses")
+        .select("*")
+        .eq("user_id", user.id)
+        .order("is_default", { ascending: false })
+        .order("created_at", { ascending: false });
+      if (!cancelled) {
+        setAddresses(data || []);
+        setAddrLoading(false);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [user, supabase]);
 
   const handleStartEdit = () => {
     setForm({
@@ -126,6 +151,70 @@ export default function ProfilePage() {
     setError("");
   };
 
+  const openNewAddress = () => {
+    setAddrDraft({ label: "Home", line1: "", line2: "", city: "", district: "", postal_code: "", phone: displayData.phone || "" });
+    setAddrEditing("new");
+  };
+  const openEditAddress = (a) => {
+    setAddrDraft({
+      label: a.label || "Home",
+      line1: a.line1 || "",
+      line2: a.line2 || "",
+      city: a.city || "",
+      district: a.district || "",
+      postal_code: a.postal_code || a.postal || "",
+      phone: a.phone || "",
+    });
+    setAddrEditing(a.id);
+  };
+  const saveAddress = async () => {
+    if (!user) return;
+    if (!addrDraft.line1.trim() || !addrDraft.city.trim() || !addrDraft.district.trim() || !/^0\d{9}$/.test((addrDraft.phone || "").trim())) {
+      setError("Please fill address line 1, city, district and a valid 10-digit phone number.");
+      return;
+    }
+    setAddrSaving(true);
+    setError("");
+    const payload = {
+      user_id: user.id,
+      label: addrDraft.label?.trim() || "Home",
+      line1: addrDraft.line1.trim(),
+      line2: addrDraft.line2?.trim() || null,
+      city: addrDraft.city.trim(),
+      district: addrDraft.district.trim(),
+      postal_code: addrDraft.postal_code?.trim() || null,
+      phone: addrDraft.phone.trim(),
+      is_default: addresses.length === 0,
+    };
+    try {
+      if (addrEditing === "new") {
+        const { data, error } = await supabase.from("addresses").insert(payload).select().single();
+        if (error) throw error;
+        setAddresses((prev) => [data, ...prev]);
+      } else {
+        const { data, error } = await supabase.from("addresses").update(payload).eq("id", addrEditing).eq("user_id", user.id).select().single();
+        if (error) throw error;
+        setAddresses((prev) => prev.map((a) => (a.id === data.id ? data : a)));
+      }
+      setAddrEditing(null);
+    } catch (e) {
+      setError(e.message || "Failed to save address.");
+    } finally {
+      setAddrSaving(false);
+    }
+  };
+  const deleteAddress = async (id) => {
+    if (!confirm("Delete this address?")) return;
+    await supabase.from("addresses").delete().eq("id", id).eq("user_id", user.id);
+    setAddresses((prev) => prev.filter((a) => a.id !== id));
+  };
+  const setDefaultAddress = async (id) => {
+    if (!user) return;
+    await supabase.from("addresses").update({ is_default: false }).eq("user_id", user.id);
+    await supabase.from("addresses").update({ is_default: true }).eq("id", id).eq("user_id", user.id);
+    setAddresses((prev) => prev.map((a) => ({ ...a, is_default: a.id === id })));
+  };
+
   const displayData = isEditing ? form : {
     full_name: profile?.full_name || "",
     phone: profile?.phone || "",
@@ -141,14 +230,18 @@ export default function ProfilePage() {
   return (
     <div className="min-h-screen bg-paper pb-20">
       <div className="mx-auto max-w-4xl px-4 pt-10 sm:px-6 lg:px-8">
-        <div className="mb-6 flex items-center justify-between">
-          <h1 className="font-display text-3xl font-bold tracking-tight text-ink">
-            My Profile
-          </h1>
+        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-muted">Account</p>
+            <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+              My Profile
+            </h1>
+            <p className="mt-2 text-sm text-muted">Manage your personal details, contact info, and saved addresses.</p>
+          </div>
           {!isEditing ? (
             <button
               onClick={handleStartEdit}
-              className="rounded-lg bg-leaf px-5 py-2.5 text-sm font-semibold text-on-leaf transition-colors hover:bg-leaf-strong"
+              className="inline-flex items-center justify-center rounded-xl bg-[#163a24] px-5 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#0f2d1b]"
             >
               Edit Profile
             </button>
@@ -157,14 +250,14 @@ export default function ProfilePage() {
               <button
                 onClick={handleCancel}
                 disabled={saving}
-                className="rounded-lg border border-line px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-leaf disabled:opacity-50"
+                className="inline-flex items-center justify-center rounded-xl border border-line bg-surface px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-[#163a24] hover:bg-paper disabled:opacity-50"
               >
                 Cancel
               </button>
               <button
                 onClick={handleSave}
                 disabled={saving || uploading}
-                className="rounded-lg bg-leaf px-5 py-2.5 text-sm font-semibold text-on-leaf transition-colors hover:bg-leaf-strong disabled:opacity-50"
+                className="inline-flex items-center justify-center rounded-xl bg-[#163a24] px-5 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#0f2d1b] disabled:opacity-50"
               >
                 {saving ? "Saving..." : "Save Changes"}
               </button>
@@ -178,7 +271,7 @@ export default function ProfilePage() {
           </div>
         )}
 
-        <div className="overflow-hidden rounded-2xl border border-line bg-surface">
+        <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-sm">
           <div className="relative h-48 w-full bg-tint sm:h-64">
             {displayData.banner_url ? (
               <img src={displayData.banner_url} alt="Banner" className="h-full w-full object-cover" />
@@ -192,7 +285,7 @@ export default function ProfilePage() {
               <>
                 <button
                   onClick={() => bannerInputRef.current?.click()}
-                  className="absolute right-4 top-4 rounded-lg bg-ink/60 px-4 py-2 text-sm font-medium text-white backdrop-blur hover:bg-ink/80 transition"
+                  className="absolute right-4 top-4 rounded-xl bg-black/55 px-4 py-2.5 text-sm font-semibold text-white backdrop-blur hover:bg-black/70 transition"
                 >
                   {uploading ? "Uploading..." : "Change Banner"}
                 </button>
@@ -231,7 +324,7 @@ export default function ProfilePage() {
                     type="text"
                     value={form.full_name}
                     onChange={(e) => updateForm("full_name", e.target.value)}
-                    className="w-full max-w-md rounded-lg border border-line bg-paper px-4 py-2 text-2xl font-display font-bold text-ink focus:outline-none focus:border-leaf"
+                    className="w-full max-w-md rounded-xl border border-line bg-paper px-4 py-3 text-2xl font-display font-bold text-ink focus:outline-none focus:border-[#163a24] focus:ring-2 focus:ring-[#163a24]/10"
                     placeholder="Your Name"
                   />
                 ) : (
@@ -255,7 +348,7 @@ export default function ProfilePage() {
                       value={form.about}
                       onChange={(e) => updateForm("about", e.target.value)}
                       rows={4}
-                      className="w-full rounded-lg border border-line bg-paper px-4 py-3 text-sm text-ink focus:outline-none focus:border-leaf resize-none"
+                      className="w-full rounded-xl border border-line bg-paper px-4 py-3 text-sm text-ink focus:outline-none focus:border-[#163a24] focus:ring-2 focus:ring-[#163a24]/10 resize-none"
                       placeholder="Tell us a little about yourself..."
                     />
                   ) : (
@@ -273,7 +366,7 @@ export default function ProfilePage() {
                         type="tel"
                         value={form.phone}
                         onChange={(e) => updateForm("phone", e.target.value)}
-                        className="w-full rounded-lg border border-line bg-paper px-4 py-2 text-sm text-ink focus:outline-none focus:border-leaf"
+                        className="w-full rounded-xl border border-line bg-paper px-4 py-2.5 text-sm text-ink focus:outline-none focus:border-[#163a24] focus:ring-2 focus:ring-[#163a24]/10"
                         placeholder="0771234567"
                       />
                     ) : (
@@ -288,7 +381,7 @@ export default function ProfilePage() {
                         type="text"
                         value={form.address}
                         onChange={(e) => updateForm("address", e.target.value)}
-                        className="w-full rounded-lg border border-line bg-paper px-4 py-2 text-sm text-ink focus:outline-none focus:border-leaf"
+                        className="w-full rounded-xl border border-line bg-paper px-4 py-2.5 text-sm text-ink focus:outline-none focus:border-[#163a24] focus:ring-2 focus:ring-[#163a24]/10"
                         placeholder="City, District"
                       />
                     ) : (
@@ -310,7 +403,7 @@ export default function ProfilePage() {
                           type="url"
                           value={form.facebook}
                           onChange={(e) => updateForm("facebook", e.target.value)}
-                          className="flex-1 rounded-lg border border-line bg-paper px-4 py-2 text-sm text-ink focus:outline-none focus:border-leaf"
+                          className="flex-1 rounded-xl border border-line bg-paper px-4 py-2.5 text-sm text-ink focus:outline-none focus:border-[#163a24] focus:ring-2 focus:ring-[#163a24]/10"
                           placeholder="https://facebook.com/username"
                         />
                       ) : displayData.facebook ? (
@@ -329,7 +422,7 @@ export default function ProfilePage() {
                           type="url"
                           value={form.instagram}
                           onChange={(e) => updateForm("instagram", e.target.value)}
-                          className="flex-1 rounded-lg border border-line bg-paper px-4 py-2 text-sm text-ink focus:outline-none focus:border-leaf"
+                          className="flex-1 rounded-xl border border-line bg-paper px-4 py-2.5 text-sm text-ink focus:outline-none focus:border-[#163a24] focus:ring-2 focus:ring-[#163a24]/10"
                           placeholder="https://instagram.com/username"
                         />
                       ) : displayData.instagram ? (
@@ -348,7 +441,7 @@ export default function ProfilePage() {
                           type="text"
                           value={form.whatsapp}
                           onChange={(e) => updateForm("whatsapp", e.target.value)}
-                          className="flex-1 rounded-lg border border-line bg-paper px-4 py-2 text-sm text-ink focus:outline-none focus:border-leaf"
+                          className="flex-1 rounded-xl border border-line bg-paper px-4 py-2.5 text-sm text-ink focus:outline-none focus:border-[#163a24] focus:ring-2 focus:ring-[#163a24]/10"
                           placeholder="+94 77 123 4567"
                         />
                       ) : displayData.whatsapp ? (
@@ -374,6 +467,96 @@ export default function ProfilePage() {
 
             </div>
           </div>
+        </div>
+
+        <div className="mt-6 overflow-hidden rounded-2xl border border-line bg-surface p-6 sm:p-8">
+          <div className="flex items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 className="font-display text-xl font-bold text-ink">My Addresses</h2>
+              <p className="text-sm text-muted mt-1">Save delivery addresses for faster checkout.</p>
+            </div>
+            {!addrEditing && (
+              <button type="button" onClick={openNewAddress} className="rounded-lg bg-leaf px-4 py-2 text-sm font-semibold text-on-leaf hover:bg-leaf-strong">
+                + Add address
+              </button>
+            )}
+          </div>
+
+          {addrLoading ? (
+            <p className="text-sm text-muted">Loading addresses...</p>
+          ) : addresses.length === 0 && !addrEditing ? (
+            <p className="text-sm text-muted">No saved addresses yet. Add one for faster checkout.</p>
+          ) : (
+            <div className="space-y-3">
+              {addresses.map((a) => (
+                <div key={a.id} className="rounded-xl border border-line p-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <p className="font-semibold text-ink">{a.label || "Address"}</p>
+                        {a.is_default && <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-green-100 text-green-700">Default</span>}
+                      </div>
+                      <p className="text-sm text-muted mt-1">{a.line1}{a.line2 ? `, ${a.line2}` : ""}</p>
+                      <p className="text-sm text-muted">{a.city}, {a.district}{a.postal_code ? ` ${a.postal_code}` : ""}</p>
+                      <p className="text-sm text-muted">📞 {a.phone}</p>
+                    </div>
+                    <div className="flex flex-col items-end gap-2">
+                      <button type="button" onClick={() => openEditAddress(a)} className="text-sm font-medium text-leaf hover:underline">Edit</button>
+                      {!a.is_default && <button type="button" onClick={() => setDefaultAddress(a.id)} className="text-xs text-muted hover:text-ink">Set default</button>}
+                      <button type="button" onClick={() => deleteAddress(a.id)} className="text-xs text-red-600 hover:underline">Delete</button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {addrEditing && (
+            <div className="mt-4 rounded-xl border border-line bg-paper p-4 space-y-4">
+              <p className="font-semibold text-ink">{addrEditing === "new" ? "Add address" : "Edit address"}</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-ink mb-1">Label</label>
+                  <input value={addrDraft.label} onChange={(e) => setAddrDraft((p) => ({ ...p, label: e.target.value }))} className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm" placeholder="Home" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-ink mb-1">Phone *</label>
+                  <input value={addrDraft.phone} onChange={(e) => setAddrDraft((p) => ({ ...p, phone: e.target.value }))} className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm" placeholder="07XXXXXXXX" />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="block text-sm font-medium text-ink mb-1">Address line 1 *</label>
+                  <input value={addrDraft.line1} onChange={(e) => setAddrDraft((p) => ({ ...p, line1: e.target.value }))} className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm" placeholder="House no, street" />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="block text-sm font-medium text-ink mb-1">Address line 2</label>
+                  <input value={addrDraft.line2} onChange={(e) => setAddrDraft((p) => ({ ...p, line2: e.target.value }))} className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm" placeholder="Apartment, landmark (optional)" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-ink mb-1">City / Town *</label>
+                  <input value={addrDraft.city} onChange={(e) => setAddrDraft((p) => ({ ...p, city: e.target.value }))} className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-ink mb-1">District *</label>
+                  <select value={addrDraft.district} onChange={(e) => setAddrDraft((p) => ({ ...p, district: e.target.value }))} className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm">
+                    <option value="">Select district</option>
+                    {sriLankaDistricts.map((d) => <option key={d} value={d}>{d}</option>)}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-ink mb-1">Postal code</label>
+                  <input value={addrDraft.postal_code} onChange={(e) => setAddrDraft((p) => ({ ...p, postal_code: e.target.value }))} className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm" placeholder="10100" />
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <button type="button" onClick={saveAddress} disabled={addrSaving} className="rounded-lg bg-leaf px-4 py-2 text-sm font-semibold text-on-leaf hover:bg-leaf-strong disabled:opacity-60">
+                  {addrSaving ? "Saving..." : "Save address"}
+                </button>
+                <button type="button" onClick={() => setAddrEditing(null)} className="rounded-lg border border-line px-4 py-2 text-sm font-semibold text-ink hover:border-leaf">
+                  Cancel
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>

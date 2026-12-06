@@ -5,6 +5,17 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import {
+  CloseIcon,
+  EyeIcon,
+  EyeOffIcon,
+  AlertIcon,
+  CheckCircleIcon,
+  ArrowLeftIcon,
+} from "@/components/Icons";
+
+const inputClass =
+  "w-full rounded-lg border border-line bg-paper px-4 py-3 text-base text-ink placeholder:text-muted/70 transition focus:border-leaf focus:outline-none focus:ring-2 focus:ring-leaf/30";
 
 export default function AuthModal({ isOpen, onClose, initialMode = "login" }) {
   const [mode, setMode] = useState(initialMode);
@@ -161,124 +172,88 @@ export default function AuthModal({ isOpen, onClose, initialMode = "login" }) {
   };
 
   return (
-    <div
-      className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center
-        bg-black/70 dark:bg-black/85 backdrop-blur-md animate-fade-in
-        p-0 sm:p-4"
-    >
+    <div className="animate-overlay-in fixed inset-0 z-[100] flex items-end justify-center bg-ink/50 p-0 backdrop-blur-sm sm:items-center sm:p-4">
       <div
-        className="relative w-full sm:max-w-lg
-          bg-white dark:bg-[#0d1210]
-          rounded-t-3xl sm:rounded-3xl
-          shadow-2xl dark:shadow-green-500/10
-          border-t sm:border border-gray-100 dark:border-green-500/20
-          max-h-[95vh] sm:max-h-[90vh]
-          overflow-y-auto modal-scroll
-          animate-fade-up"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="auth-heading"
+        className="modal-scroll animate-modal-in relative max-h-[95vh] w-full overflow-y-auto rounded-t-2xl border-t border-line bg-surface sm:max-h-[90vh] sm:max-w-md sm:rounded-2xl sm:border"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="hidden dark:block absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-green-500/50 to-transparent" />
-
-        <div className="sm:hidden flex justify-center pt-3 pb-1">
-          <div className="w-12 h-1.5 rounded-full bg-gray-300 dark:bg-gray-700" />
+        {/* Mobile grab handle */}
+        <div className="flex justify-center pb-1 pt-3 sm:hidden">
+          <div className="h-1.5 w-12 rounded-full bg-line" />
         </div>
 
         <button
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="absolute top-4 right-4 w-10 h-10 flex items-center justify-center rounded-xl
-            bg-gray-100 hover:bg-gray-200
-            dark:bg-white/5 dark:hover:bg-white/10
-            text-gray-600 dark:text-gray-300
-            transition active:scale-95 z-10"
+          className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-lg text-muted transition-colors hover:bg-tint hover:text-ink"
         >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
+          <CloseIcon className="h-5 w-5" />
         </button>
 
         <div className="p-6 sm:p-8">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center shadow-lg shadow-green-600/30 dark:shadow-green-500/40 dark:ring-1 dark:ring-green-400/20">
-              <span className="text-2xl">🌿</span>
-            </div>
+          {/* Brand */}
+          <div className="mb-6 flex items-center gap-3">
+            <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-surface overflow-hidden">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/FreshyHarvest_LOGO.png" alt="FreshyHarvest logo" className="h-8 w-8 object-contain" />
+            </span>
             <div>
-              <p className="font-bold text-gray-900 dark:text-white text-base leading-tight">
-                Freshy
-                <span className="text-green-600 dark:text-green-400">
-                  Harvest
-                </span>
+              <p className="font-display text-lg font-bold leading-tight text-ink">
+                FreshyHarvest
               </p>
-              <p className="text-xs text-gray-500 dark:text-green-400/70 font-medium">
-                Farm-fresh marketplace
-              </p>
+              <p className="text-xs text-muted">Farm-fresh marketplace</p>
             </div>
           </div>
 
           {mode !== "forgot" ? (
-            <div className="mb-6">
-              <div className="relative flex p-1 bg-gray-100 dark:bg-white/5 rounded-2xl">
-                <span
-                  className={`absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-xl
-                    bg-gradient-to-r from-green-600 to-emerald-600
-                    dark:from-green-500 dark:to-emerald-500
-                    shadow-md shadow-green-600/30 dark:shadow-green-500/40
-                    transition-transform duration-300 ease-out
-                    ${mode === "register" ? "translate-x-full" : "translate-x-0"}`}
-                />
+            <div
+              role="tablist"
+              aria-label="Log in or sign up"
+              className="mb-6 flex rounded-lg border border-line bg-paper p-1"
+            >
+              {[
+                { id: "login", label: "Log in" },
+                { id: "register", label: "Sign up" },
+              ].map((tab) => (
                 <button
+                  key={tab.id}
                   type="button"
-                  onClick={() => switchMode("login")}
-                  className={`relative z-10 flex-1 py-3 rounded-xl text-sm font-bold transition-colors ${
-                    mode === "login"
-                      ? "text-white"
-                      : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
+                  role="tab"
+                  aria-selected={mode === tab.id}
+                  onClick={() => switchMode(tab.id)}
+                  className={`flex-1 rounded-md py-2.5 text-sm font-semibold transition-colors ${
+                    mode === tab.id
+                      ? "bg-leaf text-on-leaf"
+                      : "text-muted hover:text-ink"
                   }`}
                 >
-                  Log In
+                  {tab.label}
                 </button>
-                <button
-                  type="button"
-                  onClick={() => switchMode("register")}
-                  className={`relative z-10 flex-1 py-3 rounded-xl text-sm font-bold transition-colors ${
-                    mode === "register"
-                      ? "text-white"
-                      : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
-                  }`}
-                >
-                  Sign Up
-                </button>
-              </div>
+              ))}
             </div>
           ) : (
             <button
               type="button"
               onClick={() => switchMode("login")}
-              className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-green-600 dark:hover:text-green-400 transition"
+              className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-leaf"
             >
-              <span>←</span> Back to login
+              <ArrowLeftIcon className="h-4 w-4" />
+              Back to login
             </button>
           )}
 
           <div className="mb-6">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white mb-2 tracking-tight">
+            <h2
+              id="auth-heading"
+              className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl"
+            >
               {titles[mode].heading}
             </h2>
-            <p className="text-sm text-gray-600 dark:text-gray-400">
-              {titles[mode].sub}
-            </p>
+            <p className="mt-1.5 text-sm text-muted">{titles[mode].sub}</p>
           </div>
 
           {mode !== "forgot" && (
@@ -287,16 +262,9 @@ export default function AuthModal({ isOpen, onClose, initialMode = "login" }) {
                 type="button"
                 onClick={handleGoogleLogin}
                 disabled={loading}
-                className="w-full flex items-center justify-center gap-3
-                  px-4 py-3.5 rounded-2xl
-                  border-2 border-gray-200 dark:border-green-500/20
-                  bg-white dark:bg-white/5
-                  hover:bg-gray-50 dark:hover:bg-white/10
-                  hover:border-gray-300 dark:hover:border-green-500/40
-                  transition-all active:scale-[0.98]
-                  disabled:opacity-50"
+                className="flex w-full items-center justify-center gap-3 rounded-lg border border-line bg-surface px-4 py-3 text-sm font-semibold text-ink transition-colors hover:border-leaf disabled:opacity-50"
               >
-                <svg width="20" height="20" viewBox="0 0 48 48">
+                <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
                   <path
                     fill="#FFC107"
                     d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"
@@ -314,17 +282,13 @@ export default function AuthModal({ isOpen, onClose, initialMode = "login" }) {
                     d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"
                   />
                 </svg>
-                <span className="font-semibold text-gray-800 dark:text-gray-100 text-sm">
-                  Continue with Google
-                </span>
+                Continue with Google
               </button>
 
-              <div className="flex items-center gap-3 my-5">
-                <div className="flex-1 h-px bg-gray-200 dark:bg-green-500/10" />
-                <span className="text-[11px] font-bold text-gray-400 dark:text-green-400/70 uppercase tracking-widest">
-                  or
-                </span>
-                <div className="flex-1 h-px bg-gray-200 dark:bg-green-500/10" />
+              <div className="my-5 flex items-center gap-3">
+                <div className="h-px flex-1 bg-line" />
+                <span className="text-xs text-muted">or use your email</span>
+                <div className="h-px flex-1 bg-line" />
               </div>
             </>
           )}
@@ -332,61 +296,58 @@ export default function AuthModal({ isOpen, onClose, initialMode = "login" }) {
           <form onSubmit={handleSubmit} className="space-y-4">
             {mode === "register" && (
               <div>
-                <label className="block text-sm font-semibold text-gray-800 dark:text-gray-200 mb-2">
-                  Full Name
+                <label
+                  htmlFor="auth-name"
+                  className="mb-1.5 block text-sm font-semibold text-ink"
+                >
+                  Full name
                 </label>
                 <input
+                  id="auth-name"
                   type="text"
+                  autoComplete="name"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   required
                   placeholder="Enter your full name"
-                  className="w-full px-4 py-3.5 rounded-2xl
-                    border border-gray-200 dark:border-green-500/20
-                    bg-gray-50 dark:bg-white/5
-                    text-gray-900 dark:text-white
-                    placeholder-gray-400 dark:placeholder-gray-500
-                    text-base
-                    focus:outline-none focus:ring-2 focus:ring-green-500 dark:focus:ring-green-400
-                    focus:border-transparent
-                    transition"
+                  className={inputClass}
                 />
               </div>
             )}
 
             <div>
-              <label className="block text-sm font-semibold text-gray-800 dark:text-gray-200 mb-2">
-                Email Address
+              <label
+                htmlFor="auth-email"
+                className="mb-1.5 block text-sm font-semibold text-ink"
+              >
+                Email address
               </label>
               <input
+                id="auth-email"
                 type="email"
+                autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 placeholder="you@example.com"
-                className="w-full px-4 py-3.5 rounded-2xl
-                  border border-gray-200 dark:border-green-500/20
-                  bg-gray-50 dark:bg-white/5
-                  text-gray-900 dark:text-white
-                  placeholder-gray-400 dark:placeholder-gray-500
-                  text-base
-                  focus:outline-none focus:ring-2 focus:ring-green-500 dark:focus:ring-green-400
-                  focus:border-transparent
-                  transition"
+                className={inputClass}
               />
             </div>
 
             {mode !== "forgot" && (
               <div>
-                <div className="flex items-center justify-between mb-2">
-                  <label className="text-sm font-semibold text-gray-800 dark:text-gray-200">
+                <div className="mb-1.5 flex items-center justify-between">
+                  <label
+                    htmlFor="auth-password"
+                    className="text-sm font-semibold text-ink"
+                  >
                     Password
                   </label>
                   {mode === "login" && (
                     <button
                       type="button"
                       onClick={() => switchMode("forgot")}
-                      className="text-xs font-semibold text-green-600 dark:text-green-400 hover:underline"
+                      className="text-sm font-medium text-leaf hover:underline"
                     >
                       Forgot password?
                     </button>
@@ -394,21 +355,17 @@ export default function AuthModal({ isOpen, onClose, initialMode = "login" }) {
                 </div>
                 <div className="relative">
                   <input
+                    id="auth-password"
                     type={showPassword ? "text" : "password"}
+                    autoComplete={
+                      mode === "login" ? "current-password" : "new-password"
+                    }
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
                     minLength={6}
                     placeholder="At least 6 characters"
-                    className="w-full px-4 py-3.5 pr-12 rounded-2xl
-                      border border-gray-200 dark:border-green-500/20
-                      bg-gray-50 dark:bg-white/5
-                      text-gray-900 dark:text-white
-                      placeholder-gray-400 dark:placeholder-gray-500
-                      text-base
-                      focus:outline-none focus:ring-2 focus:ring-green-500 dark:focus:ring-green-400
-                      focus:border-transparent
-                      transition"
+                    className={`${inputClass} pr-12`}
                   />
                   <button
                     type="button"
@@ -416,64 +373,61 @@ export default function AuthModal({ isOpen, onClose, initialMode = "login" }) {
                     aria-label={
                       showPassword ? "Hide password" : "Show password"
                     }
-                    className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/10 transition"
+                    className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-md text-muted transition-colors hover:bg-tint hover:text-ink"
                   >
-                    {showPassword ? "🙈" : "👁️"}
+                    {showPassword ? (
+                      <EyeOffIcon className="h-5 w-5" />
+                    ) : (
+                      <EyeIcon className="h-5 w-5" />
+                    )}
                   </button>
                 </div>
               </div>
             )}
 
             {error && (
-              <div className="flex items-start gap-3 px-4 py-3 rounded-2xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/50">
-                <span className="text-lg flex-shrink-0">⚠️</span>
-                <p className="text-sm text-red-700 dark:text-red-300">
-                  {error}
-                </p>
+              <div
+                role="alert"
+                className="flex items-start gap-3 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-red-800 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-200"
+              >
+                <AlertIcon className="mt-0.5 h-5 w-5 shrink-0" />
+                <p className="text-sm">{error}</p>
               </div>
             )}
             {success && (
-              <div className="flex items-start gap-3 px-4 py-3 rounded-2xl bg-green-50 dark:bg-green-950/40 border border-green-200 dark:border-green-800/50">
-                <span className="text-lg flex-shrink-0">✅</span>
-                <p className="text-sm text-green-700 dark:text-green-300">
-                  {success}
-                </p>
+              <div
+                role="status"
+                className="flex items-start gap-3 rounded-lg border border-leaf/40 bg-tint px-4 py-3 text-ink"
+              >
+                <CheckCircleIcon className="mt-0.5 h-5 w-5 shrink-0 text-leaf" />
+                <p className="text-sm">{success}</p>
               </div>
             )}
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full px-4 py-4 rounded-2xl font-bold text-white
-                bg-gradient-to-r from-green-600 to-emerald-600
-                dark:from-green-500 dark:to-emerald-500
-                hover:from-green-700 hover:to-emerald-700
-                dark:hover:from-green-400 dark:hover:to-emerald-400
-                shadow-lg shadow-green-600/30 dark:shadow-green-500/40
-                hover:shadow-xl
-                transition-all active:scale-[0.98]
-                disabled:opacity-60 disabled:cursor-not-allowed
-                text-base"
+              className="w-full rounded-lg bg-leaf px-4 py-3.5 text-base font-semibold text-on-leaf transition-colors hover:bg-leaf-strong disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading
                 ? "Please wait..."
                 : mode === "login"
-                ? "Log In"
+                ? "Log in"
                 : mode === "register"
-                ? "Create Account"
-                : "Send Reset Link"}
+                ? "Create account"
+                : "Send reset link"}
             </button>
           </form>
 
           {mode !== "forgot" && (
-            <p className="mt-6 text-center text-sm text-gray-600 dark:text-gray-400">
+            <p className="mt-6 text-center text-sm text-muted">
               {mode === "login" ? (
                 <>
                   New to FreshyHarvest?{" "}
                   <button
                     type="button"
                     onClick={() => switchMode("register")}
-                    className="font-bold text-green-600 dark:text-green-400 hover:underline"
+                    className="font-semibold text-leaf hover:underline"
                   >
                     Create an account
                   </button>
@@ -484,7 +438,7 @@ export default function AuthModal({ isOpen, onClose, initialMode = "login" }) {
                   <button
                     type="button"
                     onClick={() => switchMode("login")}
-                    className="font-bold text-green-600 dark:text-green-400 hover:underline"
+                    className="font-semibold text-leaf hover:underline"
                   >
                     Log in
                   </button>
@@ -496,8 +450,7 @@ export default function AuthModal({ isOpen, onClose, initialMode = "login" }) {
           <button
             type="button"
             onClick={onClose}
-            className="mt-4 w-full px-4 py-3 rounded-2xl font-semibold text-gray-600 dark:text-gray-300
-              hover:bg-gray-100 dark:hover:bg-white/5 transition"
+            className="mt-3 w-full rounded-lg px-4 py-2.5 text-sm font-medium text-muted transition-colors hover:bg-tint hover:text-ink"
           >
             Cancel
           </button>

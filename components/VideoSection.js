@@ -41,6 +41,7 @@ export default function VideoSection({
       (conn.saveData === true ||
         /(^|-)2g$|(^|-)3g$/.test(conn.effectiveType || ""));
 
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- pick client-only media source after mount to avoid hydration mismatch
     setSrc(isSmallScreen || slowNetwork ? videoSrcMobile : videoSrc);
   }, [videoSrc, videoSrcMobile]);
 
@@ -154,20 +155,40 @@ export default function VideoSection({
           {(primaryCta || secondaryCta) && (
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
               {primaryCta && (
-                <Link
-                  href={primaryCta.href}
-                  className="inline-flex items-center justify-center rounded-lg bg-leaf px-7 py-3.5 text-base font-semibold text-on-leaf shadow-lg shadow-black/30 transition-colors hover:bg-leaf-strong"
-                >
-                  {primaryCta.label}
-                </Link>
+                primaryCta.onClick ? (
+                  <button
+                    type="button"
+                    onClick={primaryCta.onClick}
+                    className="inline-flex items-center justify-center rounded-lg bg-leaf px-7 py-3.5 text-base font-semibold text-on-leaf shadow-lg shadow-black/30 transition-colors hover:bg-leaf-strong"
+                  >
+                    {primaryCta.label}
+                  </button>
+                ) : (
+                  <Link
+                    href={primaryCta.href}
+                    className="inline-flex items-center justify-center rounded-lg bg-leaf px-7 py-3.5 text-base font-semibold text-on-leaf shadow-lg shadow-black/30 transition-colors hover:bg-leaf-strong"
+                  >
+                    {primaryCta.label}
+                  </Link>
+                )
               )}
               {secondaryCta && (
-                <Link
-                  href={secondaryCta.href}
-                  className="inline-flex items-center justify-center rounded-lg border border-white/50 bg-black/30 px-7 py-3.5 text-base font-semibold text-white backdrop-blur-md transition-colors hover:bg-black/45"
-                >
-                  {secondaryCta.label}
-                </Link>
+                secondaryCta.onClick ? (
+                  <button
+                    type="button"
+                    onClick={secondaryCta.onClick}
+                    className="inline-flex items-center justify-center rounded-lg border border-white/50 bg-black/30 px-7 py-3.5 text-base font-semibold text-white backdrop-blur-md transition-colors hover:bg-black/45"
+                  >
+                    {secondaryCta.label}
+                  </button>
+                ) : (
+                  <Link
+                    href={secondaryCta.href}
+                    className="inline-flex items-center justify-center rounded-lg border border-white/50 bg-black/30 px-7 py-3.5 text-base font-semibold text-white backdrop-blur-md transition-colors hover:bg-black/45"
+                  >
+                    {secondaryCta.label}
+                  </Link>
+                )
               )}
             </div>
           )}

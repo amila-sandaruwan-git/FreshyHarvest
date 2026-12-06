@@ -4,10 +4,12 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth-context";
 
 export default function NotificationsPage() {
   const { user, supabase } = useAuth();
+  const router = useRouter();
   const [notifications, setNotifications] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -44,10 +46,10 @@ export default function NotificationsPage() {
   }, [user?.id]);
 
   const markRead = async (id) => {
-    // CHANGED: 'read' to 'is_read'
-    await supabase.from("notifications").update({ is_read: true }).eq("id", id);
+    let { error } = await supabase.from("notifications").update({ read: true }).eq("id", id);
+    if (error) await supabase.from("notifications").update({ is_read: true }).eq("id", id);
     setNotifications((prev) =>
-      prev.map((n) => (n.id === id ? { ...n, is_read: true } : n))
+      prev.map((n) => (n.id === id ? { ...n, read: true, is_read: true } : n))
     );
   };
 
@@ -125,40 +127,50 @@ export default function NotificationsPage() {
             <div
               key={n.id}
               className={`group p-4 rounded-2xl border transition ${
-                !n.is_read // CHANGED: 'read' to 'is_read'
+                !(n.read ?? n.is_read)
                   ? "bg-green-50 dark:bg-green-500/5 border-green-200 dark:border-green-500/20"
                   : "bg-white dark:bg-white/5 border-gray-100 dark:border-green-500/10"
               }`}
             >
-              <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-green-100 dark:bg-green-500/15 flex items-center justify-center text-lg flex-shrink-0">
-                  {n.type === "success"
-                    ? "✅"
-                    : n.type === "order"
-                    ? "📦"
-                    : n.type === "warning"
-                    ? "⚠️"
-                    : "🔔"}
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-start justify-between gap-2">
-                    <p className="font-semibold text-gray-900 dark:text-white text-sm">
-                      {n.title}
-                    </p>
-                    {!n.is_read && ( // CHANGED: 'read' to 'is_read'
-                      <span className="w-2 h-2 rounded-full bg-green-500 mt-1.5 flex-shrink-0" />
-                    )}
+              <button
+                type="button"
+                onClick={async () => {
+                  if (!(n.read ?? n.is_read)) await markRead(n.id);
+                  const href = n.link || (n.order_id ? `/order/${n.order_id}` : null);
+                  if (href) router.push(href);
+                }}
+                className="w-full text-left"
+              >
+                <div className="flex items-start gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-green-100 dark:bg-green-500/15 flex items-center justify-center text-lg flex-shrink-0">
+                    {n.type === "success"
+                      ? "✅"
+                      : n.type === "order"
+                      ? "📦"
+                      : n.type === "warning"
+                      ? "⚠️"
+                      : "🔔"}
                   </div>
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-                    {n.message}
-                  </p>
-                  <p className="text-xs text-gray-400 dark:text-gray-500 mt-2">
-                    {timeAgo(n.created_at)}
-                  </p>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="font-semibold text-gray-900 dark:text-white text-sm">
+                        {n.title}
+                      </p>
+                      {!(n.read ?? n.is_read) && (
+                        <span className="w-2 h-2 rounded-full bg-green-500 mt-1.5 flex-shrink-0" />
+                      )}
+                    </div>
+                    <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+                      {n.message}
+                    </p>
+                    <p className="text-xs text-gray-400 dark:text-gray-500 mt-2">
+                      {timeAgo(n.created_at)}
+                    </p>
+                  </div>
                 </div>
-              </div>
+              </button>
               <div className="flex items-center gap-2 mt-3">
-                {!n.is_read && ( // CHANGED: 'read' to 'is_read'
+                {!(n.read ?? n.is_read) && (
                   <button
                     onClick={() => markRead(n.id)}
                     className="text-xs font-semibold text-green-600 dark:text-green-400 hover:underline"

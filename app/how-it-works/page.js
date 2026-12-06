@@ -3,6 +3,9 @@
 import Link from "next/link";
 import { CheckIcon } from "@/components/Icons";
 import VideoSection from "@/components/VideoSection";
+import FarmerRegisterVideoSection from "@/components/FarmerRegisterVideoSection";
+import HowItWorksTrackingCta from "@/components/HowItWorksTrackingCta";
+import { getLang, getT } from "@/lib/i18n/server";
 
 export const metadata = {
   title: "How It Works — FreshyHarvest",
@@ -10,90 +13,62 @@ export const metadata = {
     "Learn how FreshyHarvest connects farmers directly with consumers in three simple steps.",
 };
 
-const consumerSteps = [
+const getConsumerSteps = (t) => [
   {
-    title: "Browse and choose fresh produce",
-    desc: "Explore vegetables and fruit listed directly by local farmers. Filter by category or price to find exactly what you need.",
-    bullets: [
-      "Search by vegetable name or category",
-      "See real photos and prices from farmers",
-      "Check the farmer's location and reviews",
-    ],
+    title: t("browseAndChooseFreshProduce"),
+    desc: t("browseAndChooseFreshProduceDesc"),
+    bullets: [t("searchByVegetableNameOrCategory"), t("seeRealPhotosAndPrices"), t("checkFarmersLocationAndReviews")],
   },
   {
-    title: "Order and pay securely",
-    desc: "Add items to your cart and check out with the payment method you prefer: card or cash on delivery.",
-    bullets: [
-      "Pay by card securely through PayHere",
-      "Or pay cash when your order arrives",
-      "Get an order confirmation straight away",
-    ],
+    title: t("orderAndPaySecurely"),
+    desc: t("orderAndPaySecurelyDesc"),
+    bullets: [t("payByCardSecurelyThroughPayHere"), t("orPayCashWhenOrderArrives"), t("getOrderConfirmationStraightAway")],
   },
   {
-    title: "Track and receive",
-    desc: "Follow your order as it is confirmed, packed and delivered from the farm to your door.",
-    bullets: [
-      "Live status updates",
-      "Know when to expect delivery",
-      "Rate and review after delivery",
-    ],
+    title: t("trackAndReceive"),
+    desc: t("trackAndReceiveDesc"),
+    bullets: [t("liveStatusUpdates"), t("knowWhenToExpectDelivery"), t("rateAndReviewAfterDelivery")],
   },
 ];
 
-const farmerSteps = [
-  {
-    title: "Register and get verified",
-    desc: "Create your farmer account. Our team verifies it, and once approved you can start listing.",
-  },
-  {
-    title: "List your produce",
-    desc: "Add vegetables with photos, prices and available quantity. Update your listings any time.",
-  },
-  {
-    title: "Fulfil orders and get paid",
-    desc: "Receive orders, move each one from Confirmed to Packed to Delivered, and get paid securely.",
-  },
+const getFarmerSteps = (t) => [
+  { title: t("registerAndGetVerified"), desc: t("registerAndGetVerifiedDesc") },
+  { title: t("listYourProduce"), desc: t("listYourProduceDesc") },
+  { title: t("fulfilOrdersAndGetPaid"), desc: t("fulfilOrdersAndGetPaidDesc") },
 ];
 
-const stages = [
-  {
-    label: "Confirmed",
-    time: "Instantly",
-    desc: "We have your order and have told the farmer.",
-  },
-  {
-    label: "Packed",
-    time: "Within 2 hours",
-    desc: "Your produce is picked and packed with care.",
-  },
-  {
-    label: "Out for delivery",
-    time: "Same day",
-    desc: "Your order is on its way to your door.",
-  },
-  {
-    label: "Delivered",
-    time: "Within 24 hours",
-    desc: "Fresh from the farm and ready for your kitchen.",
-  },
+const getStages = (t) => [
+  { label: t("confirmed"), time: t("instantly"), desc: t("confirmedDesc") },
+  { label: t("packed"), time: t("within2Hours"), desc: t("packedDesc") },
+  { label: t("outForDelivery"), time: t("sameDay"), desc: t("outForDeliveryDesc") },
+  { label: t("delivered"), time: t("within24Hours"), desc: t("deliveredDesc") },
 ];
 
-const jumpLinks = [
-  { href: "#shoppers", label: "For shoppers" },
-  { href: "#farmers", label: "For farmers" },
-  { href: "#tracking", label: "Order tracking" },
-];
-
-export default function HowItWorksPage() {
+export default async function HowItWorksPage() {
+  const lang = await getLang();
+  const t = getT(lang);
+  const consumerSteps = getConsumerSteps(t);
+  const farmerSteps = getFarmerSteps(t);
+  const stages = getStages(t);
+  const jumpLinks = [
+    { href: "#shoppers", label: t("forShoppers") },
+    { href: "#farmers", label: t("forFarmers") },
+    { href: "#tracking", label: t("orderTracking") },
+  ];
   return (
     <>
       {/* ================= HERO ================= */}
-      <section className="border-b border-line bg-paper">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-          <h1 className="max-w-3xl font-display text-4xl font-bold leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-6xl">
-            How FreshyHarvest works
+      <section
+        className="relative border-b border-line overflow-hidden bg-cover bg-center bg-scroll md:bg-fixed"
+        style={{ backgroundImage: "url('/Pic/image.jfif')" }}
+      >
+        <div className="absolute inset-0 bg-black/45" />
+        <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-white/80">FreshyHarvest</p>
+          <h1 className="mt-3 max-w-3xl font-display text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl">
+            {t("howFreshyHarvestWorks")}
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/85">
             From the farm to your kitchen: three steps for shoppers and three
             for farmers. No middlemen and no markup.
           </p>
@@ -103,7 +78,7 @@ export default function HowItWorksPage() {
               <a
                 key={l.href}
                 href={l.href}
-                className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-leaf"
+                className="rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/20"
               >
                 {l.label}
               </a>
@@ -120,10 +95,10 @@ export default function HowItWorksPage() {
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[320px_1fr] lg:gap-16 lg:px-8 lg:py-20">
           <div className="lg:sticky lg:top-24 lg:self-start">
             <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-              For shoppers
+              {t("forShoppers")}
             </h2>
             <p className="mt-3 text-lg text-muted">
-              Fresh produce delivered to your door in three steps.
+              {t("freshProduceDeliveredInThreeSteps")}
             </p>
             <Link
               href="/marketplace"
@@ -169,21 +144,23 @@ export default function HowItWorksPage() {
       {/* ================= FOR FARMERS ================= */}
       <section
         id="farmers"
-        className="scroll-mt-20 border-b border-line bg-paper"
+        className="relative scroll-mt-20 border-b border-line overflow-hidden bg-cover bg-center bg-scroll md:bg-fixed"
+        style={{ backgroundImage: "url('/Pic/farmer.jpg')" }}
       >
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+        <div className="absolute inset-0 bg-black/50" />
+        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
-              <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                For farmers
+              <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                {t("forFarmers")}
               </h2>
-              <p className="mt-3 max-w-2xl text-lg text-muted">
+              <p className="mt-3 max-w-2xl text-lg text-white/85">
                 Sell directly to shoppers and keep more of what you earn.
               </p>
             </div>
             <Link
               href="/for-farmers"
-              className="inline-flex shrink-0 items-center justify-center rounded-lg border border-line bg-surface px-6 py-3 text-base font-semibold text-ink transition-colors hover:border-leaf"
+              className="inline-flex shrink-0 items-center justify-center rounded-lg border border-white/30 bg-white/10 px-6 py-3 text-base font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20"
             >
               Why sell with us
             </Link>
@@ -193,15 +170,15 @@ export default function HowItWorksPage() {
             {farmerSteps.map((s, i) => (
               <li
                 key={s.title}
-                className="rounded-xl border border-line bg-surface p-7"
+                className="rounded-xl border border-white/20 bg-white/10 p-7 backdrop-blur-sm"
               >
-                <span className="font-display text-4xl font-bold text-leaf">
+                <span className="font-display text-4xl font-bold text-[#d7f36a]">
                   {i + 1}
                 </span>
-                <h3 className="mt-4 font-display text-xl font-semibold text-ink">
+                <h3 className="mt-4 font-display text-xl font-semibold text-white">
                   {s.title}
                 </h3>
-                <p className="mt-2 leading-relaxed text-muted">{s.desc}</p>
+                <p className="mt-2 leading-relaxed text-white/85">{s.desc}</p>
               </li>
             ))}
           </ol>
@@ -215,7 +192,7 @@ export default function HowItWorksPage() {
       >
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-            Your order&apos;s journey
+            {t('yourOrdersJourney')}
           </h2>
           <p className="mt-3 max-w-2xl text-lg text-muted">
             Every order moves through four stages, so you always know where it
@@ -235,29 +212,13 @@ export default function HowItWorksPage() {
             ))}
           </ol>
 
-          <div className="mt-12 flex flex-col gap-4 rounded-xl border border-line bg-paper p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-            <div>
-              <p className="font-semibold text-ink">
-                Notifications at every stage
-              </p>
-              <p className="mt-1 text-muted">
-                You get an update when your order changes, so there is no need
-                to keep checking.
-              </p>
-            </div>
-            <Link
-              href="/register"
-              className="inline-flex shrink-0 items-center justify-center rounded-lg bg-leaf px-6 py-3 text-base font-semibold text-on-leaf transition-colors hover:bg-leaf-strong"
-            >
-              Create an account
-            </Link>
-          </div>
+          <HowItWorksTrackingCta />
         </div>
       </section>
 
       {/* ================= VIDEO / FINAL CTA ================= */}
-      <VideoSection
-        title="Ready to get started?"
+      <FarmerRegisterVideoSection
+        title={t("readyToGetStarted")}
         description="Whether you're shopping for fresh produce or selling your harvest, FreshyHarvest makes it simple. Join thousands of Sri Lankans buying and selling locally."
         stats={[
           { value: "0%", label: "commission" },
@@ -268,6 +229,7 @@ export default function HowItWorksPage() {
         secondaryCta={{
           href: "/register?role=farmer",
           label: "Register as a farmer",
+          farmerRegister: true,
         }}
         videoId="g-NnEhK6_F0"
       />

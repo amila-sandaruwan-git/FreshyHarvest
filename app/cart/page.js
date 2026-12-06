@@ -129,9 +129,9 @@ export default function CartPage() {
             <button onClick={clearCart} className="px-4 py-2 rounded-xl border border-line text-sm font-semibold hover:border-leaf">
               Clear
             </button>
-            <button className="px-5 py-2 rounded-xl bg-leaf text-on-leaf font-bold hover:bg-leaf-strong">
+            <Link href="/checkout" className="px-5 py-2 rounded-xl bg-leaf text-on-leaf font-bold hover:bg-leaf-strong inline-flex items-center justify-center">
               Checkout
-            </button>
+            </Link>
           </div>
         </div>
       </div>

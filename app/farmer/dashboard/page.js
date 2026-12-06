@@ -15,6 +15,7 @@ export default function FarmerDashboardPage() {
 
   const [products, setProducts] = useState([]);
   const [productsLoading, setProductsLoading] = useState(true);
+  const [ordersCount, setOrdersCount] = useState(0);
 
   useEffect(() => {
     if (!loading && !user) router.push("/");
@@ -34,14 +35,22 @@ export default function FarmerDashboardPage() {
       }
 
       setProductsLoading(true);
-      const { data, error } = await supabase
-        .from("products")
-        .select("id, name, price, unit, stock, status, images, created_at")
-        .eq("farmer_id", user.id)
-        .order("created_at", { ascending: false });
+      const [{ data, error }, { count: orderCount }] = await Promise.all([
+        supabase
+          .from("products")
+          .select("id, name, price, unit, stock, status, images, created_at")
+          .eq("farmer_id", user.id)
+          .order("created_at", { ascending: false }),
+        supabase
+          .from("orders")
+          .select("id", { count: "exact", head: true })
+          .eq("farmer_id", user.id)
+          .in("status", ["placed", "confirmed", "packed", "out_for_delivery"]),
+      ]);
 
       if (cancelled) return;
       if (!error) setProducts(data || []);
+      setOrdersCount(orderCount || 0);
       setProductsLoading(false);
     }
 
@@ -217,11 +226,14 @@ export default function FarmerDashboardPage() {
             {[
               { title: "Add New Listing", desc: "List a fresh produce item", href: "/farmer/listings/new" },
               { title: "My Listings", desc: "Manage your produce", href: "/farmer/listings" },
-              { title: "Incoming Orders", desc: "Fulfill customer orders", href: "/farmer/orders" },
+              { title: "Incoming Orders", desc: ordersCount > 0 ? `${ordersCount} active order${ordersCount === 1 ? "" : "s"} to fulfill` : "Fulfill customer orders", href: "/farmer/orders", badge: ordersCount },
               { title: "Analytics", desc: "View product performance", href: "/farmer/dashboard/analytics" },
             ].map((action) => (
               <Link key={action.href} href={action.href} className="group flex flex-col p-4 rounded-xl border border-line hover:border-leaf transition-all">
-                <p className="font-bold text-ink text-sm">{action.title}</p>
+                <div className="flex items-center justify-between gap-2">
+                  <p className="font-bold text-ink text-sm">{action.title}</p>
+                  {action.badge > 0 && <span className="min-w-[20px] h-5 px-1.5 rounded-full bg-amber-100 text-amber-700 text-[11px] font-bold flex items-center justify-center">{action.badge}</span>}
+                </div>
                 <p className="text-xs text-muted mt-1">{action.desc}</p>
               </Link>
             ))}

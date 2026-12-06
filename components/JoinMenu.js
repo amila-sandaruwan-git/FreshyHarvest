@@ -3,8 +3,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useI18n } from "@/lib/i18n";
 
 export default function JoinMenu() {
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
 
@@ -29,67 +31,70 @@ export default function JoinMenu() {
         onClick={() => setOpen(!open)}
         aria-label="Join FreshyHarvest"
         aria-expanded={open}
-        className="group relative inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-on-leaf rounded-lg bg-leaf hover:bg-leaf-strong shadow-sm transition-all"
+        className={`inline-flex items-center gap-2 px-5 py-2.5 text-sm font-extrabold rounded-full border transition-all duration-200 shadow-sm ${
+          open
+            ? "bg-leaf-strong text-white border-leaf-strong shadow-md"
+            : "bg-leaf text-white border-leaf hover:bg-leaf-strong hover:shadow-md"
+        }`}
       >
-        <span>Join</span>
-        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`}>
-          <polyline points="6 9 12 15 18 9" />
-        </svg>
+        <span>{t("join")}</span>
+        <span className={`flex items-center justify-center w-5 h-5 rounded-full bg-white/15 transition-transform duration-200 ${open ? "rotate-180" : ""}`}>
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </span>
       </button>
 
-      {/* Dropdown */}
-      <div className={`absolute right-0 mt-3 w-72 origin-top-right transition-all duration-200 ${open ? "opacity-100 scale-100 visible translate-y-0" : "opacity-0 scale-95 invisible -translate-y-1 pointer-events-none"}`}>
-        <div className="bg-surface rounded-xl shadow-lg border border-line overflow-hidden">
-          <div className="p-2">
-            <p className="px-3 pt-2 pb-2 text-[10px] font-bold uppercase tracking-widest text-muted">
-              Get Started
-            </p>
+      <div className={`absolute right-0 mt-3 w-[320px] origin-top-right transition-all duration-200 ${open ? "opacity-100 scale-100 visible translate-y-0" : "opacity-0 scale-95 invisible -translate-y-1 pointer-events-none"}`}>
+        <div className="bg-surface rounded-2xl shadow-xl border border-line overflow-hidden">
+          <div className="px-5 py-4 border-b border-line bg-paper/70">
+            <p className="text-sm font-bold text-ink">{t("joinFreshyHarvest")}</p>
+            <p className="text-xs text-muted mt-1">{t("chooseHowToGetStarted")}</p>
+          </div>
 
-            {/* Buyer */}
+          <div className="p-3 space-y-2">
             <button
               type="button"
               onClick={() => openAuth("register")}
-              className="group w-full flex items-start gap-3 px-3 py-3 rounded-lg hover:bg-paper transition text-left active:scale-[0.98]"
+              className="group w-full flex items-center gap-4 p-3.5 rounded-xl border border-line hover:border-leaf/50 hover:bg-paper transition text-left"
             >
-              <div className="w-10 h-10 rounded-lg bg-tint flex items-center justify-center text-lg flex-shrink-0 text-leaf">
+              <div className="w-11 h-11 rounded-xl bg-tint border border-line flex items-center justify-center text-xl flex-shrink-0">
                 🛒
               </div>
               <div className="flex-1 min-w-0">
-                <p className="font-bold text-ink text-sm">I am a Buyer</p>
-                <p className="text-xs text-muted mt-0.5">Shop fresh produce</p>
+                <p className="font-semibold text-ink text-sm">{t("iAmBuyer")}</p>
+                <p className="text-xs text-muted mt-0.5">{t("buyerDesc")}</p>
               </div>
-              <span className="text-muted group-hover:text-leaf transition mt-1">›</span>
+              <span className="text-muted group-hover:text-leaf transition text-lg leading-none">›</span>
             </button>
 
-            {/* Farmer */}
             <Link
               href="/register/farmer"
               onClick={() => setOpen(false)}
-              className="group w-full flex items-start gap-3 px-3 py-3 rounded-lg hover:bg-paper transition text-left active:scale-[0.98]"
+              className="group w-full flex items-center gap-4 p-3.5 rounded-xl border border-line hover:border-leaf/50 hover:bg-paper transition text-left"
             >
-              <div className="w-10 h-10 rounded-lg bg-leaf flex items-center justify-center text-lg flex-shrink-0 text-on-leaf">
+              <div className="w-11 h-11 rounded-xl bg-leaf flex items-center justify-center text-xl flex-shrink-0 text-white">
                 🌾
               </div>
               <div className="flex-1 min-w-0">
-                <p className="font-bold text-ink text-sm">I am a Farmer</p>
-                <p className="text-xs text-muted mt-0.5">Sell my harvest directly</p>
+                <p className="font-semibold text-ink text-sm">{t("iAmFarmer")}</p>
+                <p className="text-xs text-muted mt-0.5">{t("farmerDesc")}</p>
               </div>
-              <span className="text-muted group-hover:text-leaf transition mt-1">›</span>
+              <span className="text-muted group-hover:text-leaf transition text-lg leading-none">›</span>
             </Link>
+          </div>
 
-            <div className="border-t border-line my-2" />
-
-            {/* Log in */}
-            <button
-              type="button"
-              onClick={() => openAuth("login")}
-              className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-ink hover:bg-paper transition"
-            >
-              <span className="w-10 text-center text-base text-muted">→</span>
-              <span className="flex-1 text-left">
-                Already a member? <span className="font-bold text-leaf">Log in</span>
-              </span>
-            </button>
+          <div className="px-4 pb-4">
+            <div className="border-t border-line pt-3">
+              <button
+                type="button"
+                onClick={() => openAuth("login")}
+                className="w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-sm text-muted hover:bg-paper hover:text-ink transition"
+              >
+                <span>{t("alreadyHaveAccount")}</span>
+                <span className="font-semibold text-leaf">{t("login")}</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>

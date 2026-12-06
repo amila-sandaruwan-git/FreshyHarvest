@@ -39,6 +39,7 @@ export default function WishlistPage() {
           unit: p.unit,
           image: p.images?.[0] || null,
           farmer: p.profiles?.farm_name || p.profiles?.full_name || "Farmer",
+          farmer_id: p.farmer_id,
           location: p.profiles?.farm_location || "",
           stock: p.stock == null || p.stock === "" ? null : Number(p.stock),
           payment_methods: p.payment_methods || [],

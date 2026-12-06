@@ -3,7 +3,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth-context";
+import { createClient } from "@/lib/supabase/client";
 
 const items = [
   { href: "/farmer/dashboard", label: "Dashboard", icon: "🏠" },
@@ -15,7 +17,24 @@ const items = [
 
 export default function FarmerLayout({ children }) {
   const pathname = usePathname();
-  const { profile } = useAuth();
+  const { profile, user } = useAuth();
+  const supabase = createClient();
+  const [ordersCount, setOrdersCount] = useState(0);
+
+  useEffect(() => {
+    if (!user) return;
+    let cancelled = false;
+    async function load() {
+      const { count } = await supabase
+        .from("orders")
+        .select("id", { count: "exact", head: true })
+        .eq("farmer_id", user.id)
+        .in("status", ["placed", "confirmed", "packed", "out_for_delivery"]);
+      if (!cancelled) setOrdersCount(count || 0);
+    }
+    load();
+    return () => { cancelled = true; };
+  }, [user, supabase, pathname]);
 
   // Pending farmers see the full-screen pending page with no sidebar
   if (pathname === "/farmer/pending") {
@@ -39,6 +58,7 @@ export default function FarmerLayout({ children }) {
           <nav className="px-2 pb-6 space-y-1">
             {items.map((it) => {
               const active = isActive(it.href);
+              const count = it.href === "/farmer/orders" ? ordersCount : 0;
               return (
                 <Link
                   key={it.href}
@@ -50,7 +70,14 @@ export default function FarmerLayout({ children }) {
                   }`}
                 >
                   <span className="text-base">{it.icon}</span>
-                  <span>{it.label}</span>
+                  <span className="flex-1">{it.label}</span>
+                  {count > 0 && (
+                    <span className={`min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-bold flex items-center justify-center ${
+                      active ? "bg-white/20 text-on-leaf" : "bg-amber-100 text-amber-700"
+                    }`}>
+                      {count}
+                    </span>
+                  )}
                 </Link>
               );
             })}
@@ -66,15 +93,23 @@ export default function FarmerLayout({ children }) {
         <div className="grid grid-cols-5">
           {items.map((it) => {
             const active = isActive(it.href);
+            const count = it.href === "/farmer/orders" ? ordersCount : 0;
             return (
               <Link
                 key={it.href}
                 href={it.href}
-                className={`flex flex-col items-center justify-center py-2.5 text-[11px] font-semibold transition ${
+                className={`relative flex flex-col items-center justify-center py-2.5 text-[11px] font-semibold transition ${
                   active ? "text-leaf" : "text-muted"
                 }`}
               >
-                <span className="text-lg">{it.icon}</span>
+                <span className="relative text-lg">
+                  {it.icon}
+                  {count > 0 && (
+                    <span className="absolute -top-1.5 -right-2 min-w-[16px] h-4 px-1 rounded-full bg-red-500 text-white text-[9px] font-bold flex items-center justify-center leading-none">
+                      {count > 9 ? "9+" : count}
+                    </span>
+                  )}
+                </span>
                 <span>{it.label}</span>
               </Link>
             );

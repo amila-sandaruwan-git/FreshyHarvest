@@ -19,7 +19,7 @@ export default function NotificationBell() {
   const reactId = useId();
   const channelName = `notifications-${reactId.replace(/:/g, "")}`;
 
-  const unreadCount = notifications.filter((n) => !n.read).length;
+  const unreadCount = notifications.filter((n) => !(n.read ?? n.is_read)).length;
 
   useEffect(() => {
     if (!user) return;
@@ -75,13 +75,11 @@ export default function NotificationBell() {
   }, [open]);
 
   const markAllRead = async () => {
-    const unreadIds = notifications.filter((n) => !n.read).map((n) => n.id);
+    const unreadIds = notifications.filter((n) => !(n.read ?? n.is_read)).map((n) => n.id);
     if (unreadIds.length === 0) return;
-    await supabase
-      .from("notifications")
-      .update({ read: true })
-      .in("id", unreadIds);
-    setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
+    let { error } = await supabase.from("notifications").update({ read: true }).in("id", unreadIds);
+    if (error) await supabase.from("notifications").update({ is_read: true }).in("id", unreadIds);
+    setNotifications((prev) => prev.map((n) => ({ ...n, read: true, is_read: true })));
   };
 
   const removeNotification = async (id) => {
@@ -96,39 +94,34 @@ export default function NotificationBell() {
   };
 
   const handleNotificationClick = async (notification) => {
-    if (!notification.read) {
-      await supabase
-        .from("notifications")
-        .update({ read: true })
-        .eq("id", notification.id);
+    const isRead = notification.read ?? notification.is_read;
+    if (!isRead) {
+      let { error } = await supabase.from("notifications").update({ read: true }).eq("id", notification.id);
+      if (error) await supabase.from("notifications").update({ is_read: true }).eq("id", notification.id);
       setNotifications((prev) =>
-        prev.map((n) => (n.id === notification.id ? { ...n, read: true } : n))
+        prev.map((n) => (n.id === notification.id ? { ...n, read: true, is_read: true } : n))
       );
     }
     setOpen(false);
-    router.push("/notifications");
+    router.push(notification.link || (notification.order_id ? `/order/${notification.order_id}` : "/notifications"));
   };
 
   if (!user) return null;
 
   const typeColors = {
-    info: "bg-blue-500/10 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400",
-    success:
-      "bg-green-500/10 dark:bg-green-500/20 text-green-600 dark:text-green-400",
-    warning:
-      "bg-yellow-500/10 dark:bg-yellow-500/20 text-yellow-600 dark:text-yellow-400",
-    order:
-      "bg-purple-500/10 dark:bg-purple-500/20 text-purple-600 dark:text-purple-400",
-    system:
-      "bg-gray-500/10 dark:bg-gray-500/20 text-gray-600 dark:text-gray-400",
+    info: "bg-blue-100 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300",
+    success: "bg-green-100 text-green-700 dark:bg-green-950/40 dark:text-green-300",
+    warning: "bg-amber-100 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300",
+    order: "bg-tint text-leaf border border-line",
+    system: "bg-tint text-muted border border-line",
   };
 
   const typeIcons = {
-    info: "ℹ️",
-    success: "✅",
-    warning: "⚠️",
-    order: "📦",
-    system: "🔔",
+    info: "i",
+    success: "✓",
+    warning: "!",
+    order: "O",
+    system: "S",
   };
 
   const timeAgo = (date) => {
@@ -149,7 +142,7 @@ export default function NotificationBell() {
         type="button"
         onClick={() => setOpen(!open)}
         aria-label="Notifications"
-        className="relative w-10 h-10 flex items-center justify-center rounded-lg text-ink hover:bg-tint transition-colors group"
+        className="relative w-10 h-10 flex items-center justify-center rounded-lg text-[#111111] hover:bg-black/10 transition-colors group"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -168,7 +161,7 @@ export default function NotificationBell() {
         </svg>
 
         {unreadCount > 0 && (
-          <span className="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 bg-red-500 text-white text-[11px] font-bold rounded-full flex items-center justify-center ring-2 ring-white dark:ring-[#0a0f0d] animate-pulse">
+          <span className="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 bg-red-500 text-white text-[11px] font-bold rounded-full flex items-center justify-center ring-2 ring-[#b7d45a] dark:ring-[#1a2a16]">
             {unreadCount > 9 ? "9+" : unreadCount}
           </span>
         )}
@@ -180,11 +173,11 @@ export default function NotificationBell() {
 
           <div className="flex items-center justify-between p-4 border-b border-gray-100 dark:border-green-500/10">
             <div className="flex items-center gap-2">
-              <h3 className="font-bold text-gray-900 dark:text-white">
+              <h3 className="font-bold text-ink">
                 Notifications
               </h3>
               {unreadCount > 0 && (
-                <span className="px-2 py-0.5 bg-green-100 dark:bg-green-500/15 text-green-700 dark:text-green-400 text-xs font-bold rounded-full">
+                <span className="px-2 py-0.5 bg-green-100 dark:bg-leaf/15 text-green-700 dark:text-green-400 text-xs font-bold rounded-full">
                   {unreadCount} new
                 </span>
               )}
@@ -198,7 +191,7 @@ export default function NotificationBell() {
                 >
                   Mark all read
                 </button>
-                <span className="text-gray-300 dark:text-gray-700">|</span>
+                <span className="text-muted/40">|</span>
                 <button
                   type="button"
                   onClick={clearAll}
@@ -212,16 +205,16 @@ export default function NotificationBell() {
 
           <div className="max-h-[400px] overflow-y-auto modal-scroll">
             {loading ? (
-              <div className="p-6 text-center text-sm text-gray-500 dark:text-gray-400">
+              <div className="p-6 text-center text-sm text-muted">
                 Loading...
               </div>
             ) : notifications.length === 0 ? (
               <div className="p-8 text-center">
                 <div className="text-4xl mb-2">🔔</div>
-                <p className="text-sm font-medium text-gray-900 dark:text-white">
+                <p className="text-sm font-medium text-ink">
                   No notifications yet
                 </p>
-                <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                <p className="text-xs text-muted mt-1">
                   We&apos;ll let you know when something happens.
                 </p>
               </div>
@@ -230,7 +223,7 @@ export default function NotificationBell() {
                 <div
                   key={n.id}
                   className={`group relative border-b border-gray-100 dark:border-green-500/5 hover:bg-gray-50 dark:hover:bg-white/5 transition ${
-                    !n.read ? "bg-green-50/40 dark:bg-green-500/5" : ""
+                    !(n.read ?? n.is_read) ? "bg-green-50/40 dark:bg-leaf/5" : ""
                   }`}
                 >
                   <button
@@ -249,17 +242,17 @@ export default function NotificationBell() {
 
                       <div className="flex-1 min-w-0 pr-16">
                         <div className="flex items-start justify-between gap-2">
-                          <p className="font-semibold text-sm text-gray-900 dark:text-white">
+                          <p className="font-semibold text-sm text-ink">
                             {n.title}
                           </p>
-                          {!n.read && (
-                            <span className="flex-shrink-0 w-2 h-2 rounded-full bg-green-500 mt-1.5" />
+                          {!(n.read ?? n.is_read) && (
+                            <span className="flex-shrink-0 w-2 h-2 rounded-full bg-leaf mt-1.5" />
                           )}
                         </div>
-                        <p className="text-sm text-gray-600 dark:text-gray-400 mt-1 leading-snug">
+                        <p className="text-sm text-muted mt-1 leading-snug">
                           {n.message}
                         </p>
-                        <p className="text-xs text-gray-400 dark:text-gray-500 mt-2">
+                        <p className="text-xs text-muted mt-2">
                           {timeAgo(n.created_at)}
                         </p>
                       </div>
@@ -274,7 +267,7 @@ export default function NotificationBell() {
                     }}
                     aria-label="Delete"
                     title="Delete"
-                    className="absolute top-3 right-3 w-7 h-7 flex items-center justify-center rounded-lg bg-white dark:bg-gray-800 shadow-sm border border-gray-200 dark:border-gray-700 hover:bg-red-50 dark:hover:bg-red-950/30 text-red-600 dark:text-red-400 text-xs opacity-0 group-hover:opacity-100 transition-opacity"
+                    className="absolute top-3 right-3 w-7 h-7 flex items-center justify-center rounded-lg bg-surface shadow-sm border border-line hover:bg-red-50 dark:hover:bg-red-950/30 text-red-600 text-xs opacity-0 group-hover:opacity-100 transition-opacity"
                   >
                     ✕
                   </button>
@@ -287,7 +280,7 @@ export default function NotificationBell() {
             <Link
               href="/notifications"
               onClick={() => setOpen(false)}
-              className="block p-3 text-center text-sm font-semibold text-green-600 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-500/10 border-t border-gray-100 dark:border-green-500/10 transition"
+              className="block p-3 text-center text-sm font-semibold text-green-600 dark:text-green-400 hover:bg-green-50 dark:hover:bg-leaf/10 border-t border-gray-100 dark:border-green-500/10 transition"
             >
               View all notifications →
             </Link>

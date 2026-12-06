@@ -8,9 +8,10 @@ import { useAuth } from "@/lib/auth-context";
 import { useWishlist } from "@/lib/wishlist-context";
 
 export default function MobileUserMenu() {
-  const { user, profile, signOut } = useAuth();
+  const { user, profile, signOut, supabase } = useAuth();
   const { count: wishlistCount } = useWishlist();
   const [open, setOpen] = useState(false);
+  const [activeOrders, setActiveOrders] = useState(0);
 
   useEffect(() => {
     if (!open) return;
@@ -22,6 +23,23 @@ export default function MobileUserMenu() {
       document.body.style.overflow = "";
     };
   }, [open]);
+
+  useEffect(() => {
+    if (!user) return;
+    let cancelled = false;
+    async function loadActiveOrders() {
+      const isFarmerUser = profile?.role === "farmer";
+      let query = supabase
+        .from("orders")
+        .select("id", { count: "exact", head: true })
+        .in("status", ["placed", "confirmed", "packed", "out_for_delivery"]);
+      query = isFarmerUser ? query.eq("farmer_id", user.id) : query.eq("buyer_id", user.id);
+      const { count } = await query;
+      if (!cancelled) setActiveOrders(count || 0);
+    }
+    loadActiveOrders();
+    return () => { cancelled = true; };
+  }, [user, profile?.role, supabase, open]);
 
   if (!user) return null;
 
@@ -148,11 +166,16 @@ export default function MobileUserMenu() {
                 onClick={() => setOpen(false)}
               />
               <MobileMenuTile
-                href="/my-orders"
+                href={isFarmer ? "/farmer/orders" : "/my-orders"}
                 icon="📦"
-                label="My Orders"
-                desc="Track your purchases"
+                label={isFarmer ? "Orders" : "My Orders"}
+                desc={
+                  isFarmer
+                    ? (activeOrders > 0 ? `${activeOrders} active order${activeOrders === 1 ? "" : "s"} to manage` : "Manage customer orders")
+                    : (activeOrders > 0 ? `${activeOrders} active delivery${activeOrders === 1 ? "" : "ies"}` : "Track your purchases")
+                }
                 color="from-purple-500 to-pink-500"
+                badge={activeOrders > 0 ? String(activeOrders) : null}
                 onClick={() => setOpen(false)}
               />
               <MobileMenuTile

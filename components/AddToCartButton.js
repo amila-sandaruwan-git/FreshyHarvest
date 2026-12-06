@@ -43,7 +43,7 @@ function fromBaseQty(qty, baseUnit, toUnit) {
 
 export default function AddToCartButton({ product, className = "", disabled = false, onPricingChange }) {
   const { addToCart } = useCart();
-  const { user } = useAuth();
+  const { user, profile } = useAuth();
   const [added, setAdded] = useState(false);
 
   const baseUnit = product?.unit || "kg";
@@ -108,6 +108,8 @@ export default function AddToCartButton({ product, className = "", disabled = fa
     });
   }, [total, displayQty, buyUnit, baseUnit]);
 
+  if (profile?.role === "farmer") return null;
+
   return (
     <div className={`space-y-2 ${className}`}>
       <div className="flex items-center gap-2">
@@ -135,7 +137,7 @@ export default function AddToCartButton({ product, className = "", disabled = fa
             onChange={(e) => setQty(e.target.value)}
             onBlur={() => setQty((prev) => clampQty(prev))}
             disabled={outOfStock}
-            className="h-9 w-16 border-x border-line bg-transparent text-center text-sm text-ink outline-none disabled:opacity-40"
+            className="h-10 w-16 border-x border-line bg-transparent text-center text-base font-semibold text-ink outline-none disabled:opacity-40"
             aria-label={`Quantity in ${buyUnit}`}
           />
           <button
@@ -159,14 +161,14 @@ export default function AddToCartButton({ product, className = "", disabled = fa
             onClick={(e) => e.stopPropagation()}
             onChange={(e) => handleUnitChange(e.target.value)}
             disabled={outOfStock}
-            className="h-9 rounded-lg border border-line bg-paper px-2 text-xs text-ink disabled:opacity-40"
+            className="h-10 rounded-lg border border-line bg-paper px-3 text-base font-bold text-ink disabled:opacity-40"
             aria-label="Purchase unit"
           >
             <option value="kg">kg</option>
             <option value="g">g</option>
           </select>
         ) : (
-          <span className="text-xs text-muted">{baseUnit}</span>
+          <span className="text-base font-bold text-ink">{baseUnit}</span>
         )}
       </div>
 
@@ -174,15 +176,15 @@ export default function AddToCartButton({ product, className = "", disabled = fa
         type="button"
         onClick={handleAdd}
         disabled={outOfStock}
-        className={`inline-flex w-full items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${
+        className={`inline-flex w-full items-center justify-center gap-1.5 rounded-lg px-3 py-2.5 text-sm font-bold transition-colors ${
           outOfStock
-            ? "bg-line text-muted cursor-not-allowed"
+            ? "bg-gray-200 text-gray-500 cursor-not-allowed"
             : added
-            ? "bg-leaf-strong text-on-leaf"
-            : "bg-leaf text-on-leaf hover:bg-leaf-strong"
+            ? "bg-[#0f3d1f] text-white"
+            : "bg-[#163a24] text-white hover:bg-[#0f2d1b]"
         }`}
       >
-        {outOfStock ? "Out of stock" : added ? "✓ Added" : `Add ${formatQty(displayQty)} ${buyUnit}`}
+        {outOfStock ? "Out of stock" : added ? "Added" : `Add ${formatQty(displayQty)} ${buyUnit}`}
       </button>
     </div>
   );

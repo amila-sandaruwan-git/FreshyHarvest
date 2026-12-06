@@ -1,16 +1,29 @@
-// components/ProductCard.jsx
+// components/ProductCard.js
 "use client";
 
 import { useState } from "react";
 import Link from "next/link";
-import AddToCartButton from "./AddToCartButton";
-import WishlistButton from "./WishlistButton";
-import PaymentBadges from "./PaymentBadges";
+import { StarIcon } from "@/components/Icons";
+import AddToCartButton from "@/components/AddToCartButton";
+import WishlistButton from "@/components/WishlistButton";
 
+/**
+ * Expects the product shape used on the home page / marketplace:
+ * { id, name, price, unit, stock, image, rating, reviews, organic, farmer, payment_methods }
+ *
+ * The whole card is clickable through the stretched link on the product name.
+ * Interactive controls (wishlist/cart) use relative z-10 so they sit above the link.
+ */
 export default function ProductCard({ product }) {
   const href = product.href || `/product/${product.id}`;
-  const outOfStock = typeof product.stock === "number" && product.stock <= 0;
+  const stock = product.stock ?? product.quantity ?? null;
+  const image = product.image || product.imageUrl || null;
+  const soldOut = stock === 0;
+  const lowStock = stock !== null && stock > 0 && stock < 20;
+  const hasRating = Number(product.rating) > 0;
+  const reviews = Number(product.reviews) || 0;
   const isOrganic = Boolean(product.organic ?? product.is_organic);
+
   const baseUnit = product.unit || "kg";
   const defaultQty = baseUnit === "g" ? 100 : baseUnit === "kg" ? 0.5 : 1;
   const [pricing, setPricing] = useState({
@@ -20,77 +33,103 @@ export default function ProductCard({ product }) {
   });
 
   return (
-    <div className="group flex flex-col overflow-hidden rounded-xl border border-line bg-surface transition hover:border-leaf hover:shadow-md">
-      <Link href={href} className="block flex-1">
-        <div className="relative aspect-square w-full overflow-hidden bg-tint">
-          {product.image ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={product.image}
-              alt={product.name}
-              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-              loading="lazy"
-            />
-          ) : (
-            <div className="flex h-full w-full items-center justify-center text-sm text-muted">
-              No image
-            </div>
-          )}
-
-          {/* Heart icon overlay */}
-          <div className="absolute top-2 right-2 z-10">
-            <WishlistButton productId={product.id} />
+    <article
+      className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-colors hover:border-leaf focus-within:border-leaf ${
+        soldOut ? "opacity-75" : ""
+      }`}
+    >
+      {/* Photo */}
+      <div className="relative aspect-[4/3] overflow-hidden bg-[#eef3ea]">
+        {image ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={image}
+            alt={product.name}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+        ) : (
+          <div aria-hidden="true" className="flex h-full w-full items-center justify-center">
+            <span className="select-none font-display text-8xl font-bold text-leaf/30">
+              {(product.name || "P").charAt(0)}
+            </span>
           </div>
+        )}
 
-          {isOrganic && (
-            <span className={`absolute left-2 z-10 rounded-full bg-leaf px-2 py-0.5 text-[11px] font-bold text-on-leaf shadow ${outOfStock ? "top-9" : "top-2"}`}>
-              🌿 Organic
-            </span>
-          )}
+        {/* Top-left: quality tag */}
+        {isOrganic && (
+          <span className="absolute left-3 top-3 rounded-md bg-leaf px-2.5 py-1 text-xs font-semibold text-on-leaf">
+            Organic
+          </span>
+        )}
 
-          {outOfStock && (
-            <span className="absolute top-2 left-2 rounded-full bg-ink/70 px-2 py-0.5 text-[11px] font-bold text-white">
-              Out of stock
-            </span>
-          )}
+        {/* Wishlist (clickable above stretched link) */}
+        <div className="absolute right-3 top-3 z-10">
+          <WishlistButton productId={product.id} />
         </div>
 
-        <div className="p-4">
-          <h3 className="font-display text-lg font-semibold text-ink">{product.name}</h3>
-          {product.farmer && (
-            <p className="mt-0.5 text-xs text-muted truncate">{product.farmer}</p>
-          )}
-
-          <div className="mt-1 flex items-center gap-2 text-sm text-muted">
-            <span>⭐ {product.rating ?? 0}</span>
-            <span>·</span>
-            <span>{product.reviews ?? 0} reviews</span>
-          </div>
-
-          <div className="mt-3 flex items-baseline justify-between">
-            <p className="text-base font-semibold text-ink">
-              Rs. {Number(pricing.total || 0).toFixed(2)}
-              <span className="text-xs font-normal text-muted"> / {pricing.displayQty} {pricing.buyUnit}</span>
-            </p>
-            {isOrganic && (
-              <span className="rounded-full bg-leaf/10 px-2 py-0.5 text-xs font-medium text-leaf">Organic</span>
-            )}
-          </div>
-
-          {product.payment_methods?.length > 0 && (
-            <PaymentBadges methods={product.payment_methods} className="mt-2" />
-          )}
-        </div>
-      </Link>
-
-      <div className="px-4 pb-4">
-        <AddToCartButton
-          product={product}
-          disabled={outOfStock}
-          className="w-full"
-          onPricingChange={setPricing}
-        />
+        {/* Bottom-left: stock warning */}
+        {(soldOut || lowStock) && (
+          <span className="absolute bottom-3 left-3 rounded-md bg-surface px-2.5 py-1 text-xs font-semibold text-ink ring-1 ring-line">
+            {soldOut ? "Sold out" : `Only ${stock} left`}
+          </span>
+        )}
       </div>
-    </div>
+
+      {/* Details */}
+      <div className="flex flex-1 flex-col p-4">
+        <h3 className="line-clamp-1 font-display text-lg font-bold text-[#111111]">
+          <Link
+            href={href}
+            className="outline-none after:absolute after:inset-0 after:content-['']"
+          >
+            {product.name}
+          </Link>
+        </h3>
+
+        <div className="mt-1 flex items-center justify-between gap-3 text-sm">
+          <span className="truncate text-[#374151] font-medium">From {product.farmer || "Farmer"}</span>
+          <span
+            className="flex shrink-0 items-center gap-1 text-[#111111]"
+            aria-label={
+              hasRating
+                ? `Rated ${Number(product.rating).toFixed(1)} out of 5 from ${reviews} reviews`
+                : "No reviews yet"
+            }
+          >
+            {hasRating ? (
+              <>
+                <StarIcon className="h-3.5 w-3.5 text-turmeric" />
+                <span className="font-semibold">{Number(product.rating).toFixed(1)}</span>
+                <span className="text-[#4b5563]">({reviews})</span>
+              </>
+            ) : (
+              <span className="text-[#4b5563]">New</span>
+            )}
+          </span>
+        </div>
+
+        {/* Price */}
+        <div className="mt-auto flex items-end justify-between gap-3 border-t border-line pt-4">
+          <p className="font-display text-2xl font-bold leading-none text-[#111111]">
+            <span className="mr-1 text-sm font-semibold text-[#374151]">Rs.</span>
+            {Number(pricing.total || 0).toFixed(2)}
+            <span className="ml-1 font-sans text-sm font-semibold text-[#374151]">
+              / {pricing.displayQty} {pricing.buyUnit}
+            </span>
+          </p>
+        </div>
+
+        {/* Cart controls (kept functional; above stretched link) */}
+        <div className="relative z-10 mt-3">
+          <AddToCartButton
+            product={product}
+            disabled={soldOut}
+            className="w-full"
+            onPricingChange={setPricing}
+          />
+        </div>
+      </div>
+    </article>
   );
 }

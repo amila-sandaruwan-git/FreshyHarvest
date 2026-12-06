@@ -93,3 +93,35 @@ export async function getDocSignedUrl(path) {
   }
   return data.signedUrl
 }
+
+export async function sendBulkAdminMessage(senderId, receiverIds, content) {
+  const ids = [...new Set((receiverIds || []).filter(Boolean))];
+  if (!senderId || ids.length === 0 || !content?.trim()) {
+    throw new Error("Missing recipients or message.");
+  }
+
+  const rows = ids.map((receiverId) => ({
+    sender_id: senderId,
+    receiver_id: receiverId,
+    content,
+  }));
+
+  const { error: msgError } = await supabaseAdmin.from('messages').insert(rows);
+  if (msgError) {
+    console.error("Error sending bulk message:", msgError);
+    throw new Error("Failed to send messages");
+  }
+
+  const notifRows = ids.map((user_id) => ({
+    user_id,
+    title: "New Message from Admin",
+    message: content.length > 50 ? content.substring(0, 50) + "..." : content,
+    type: "info",
+  }));
+  const { error: notifError } = await supabaseAdmin.from('notifications').insert(notifRows);
+  if (notifError) {
+    console.error("Error inserting bulk notifications:", notifError);
+  }
+
+  revalidatePath('/admin');
+}

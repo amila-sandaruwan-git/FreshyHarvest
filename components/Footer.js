@@ -1,25 +1,33 @@
 // components/Footer.js
 
+"use client";
+
 import Link from "next/link";
-
-const links = [
-  { href: "/marketplace", label: "Marketplace" },
-  { href: "/how-it-works", label: "How it works" },
-  { href: "/for-farmers", label: "For farmers" },
-  { href: "/register", label: "Sign up" },
-];
-
-const contact = [
-  { label: "Address", value: "Imaduwa, Galle, Sri Lanka" },
-  {
-    label: "Email",
-    value: "support@freshyharvest.lk",
-    href: "mailto:support@freshyharvest.lk",
-  },
-  { label: "Phone", value: "+94 XX XXX XXXX" },
-];
+import { useI18n } from "@/lib/i18n";
 
 export default function Footer() {
+  const { t } = useI18n();
+
+  const links = [
+    { href: "/marketplace", label: t("marketplace") },
+    { href: "/how-it-works", label: t("howItWorks") },
+    { href: "/for-farmers", label: t("forFarmers") },
+  ];
+
+  const contact = [
+    { label: t("address"), value: "Nawala, Nugegoda 11222" },
+    {
+      label: t("email"),
+      value: "admin@freshyharvest.lk",
+      href: "mailto:admin@freshyharvest.lk",
+    },
+    { label: t("phone"), value: "0761231231", href: "tel:0761231231" },
+    {
+      label: "Location",
+      value: "View on map",
+      href: "https://www.google.com/maps?q=6.883248884120028,79.88667119983342",
+    },
+  ];
   return (
     <footer className="border-t border-line bg-surface">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
@@ -30,15 +38,14 @@ export default function Footer() {
               FreshyHarvest
             </p>
             <p className="mt-3 max-w-sm leading-relaxed text-muted">
-              Connecting Sri Lankan farmers directly with consumers. Fresh
-              produce, fair prices, no middlemen.
+              {t("footerDesc")}
             </p>
           </div>
 
           {/* Links */}
           <nav aria-label="Footer">
             <h2 className="font-display text-base font-semibold text-ink">
-              Explore
+              {t("explore")}
             </h2>
             <ul className="mt-4 space-y-3">
               {links.map((l) => (
@@ -57,7 +64,7 @@ export default function Footer() {
           {/* Contact */}
           <div>
             <h2 className="font-display text-base font-semibold text-ink">
-              Contact
+              {t("contact")}
             </h2>
             <dl className="mt-4 space-y-4">
               {contact.map((c) => (
@@ -83,9 +90,7 @@ export default function Footer() {
 
         <div className="mt-12 flex flex-col gap-2 border-t border-line pt-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; 2026 FreshyHarvest</p>
-          <p>
-            EEY4189 Software Design Project, The Open University of Sri Lanka
-          </p>
+          <p>{t("footerProject")}</p>
         </div>
       </div>
     </footer>
