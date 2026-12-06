@@ -7,12 +7,22 @@ import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth-context";
 import { createClient } from "@/lib/supabase/client";
 
+function NavIcon({ name, className = "h-5 w-5" }) {
+  const common = { xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", className, "aria-hidden": true };
+  if (name === "dashboard") return (<svg {...common}><path d="M3 3h8v8H3z"/><path d="M13 3h8v5h-8z"/><path d="M13 10h8v11h-8z"/><path d="M3 13h8v8H3z"/></svg>);
+  if (name === "listings") return (<svg {...common}><path d="M9 3H5a2 2 0 0 0-2 2v4h6z"/><path d="M9 3h6l4 4v4H9z"/><path d="M3 13h6v8H5a2 2 0 0 1-2-2z"/><path d="M9 13h10v6a2 2 0 0 1-2 2H9z"/></svg>);
+  if (name === "add") return (<svg {...common}><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>);
+  if (name === "orders") return (<svg {...common}><path d="M6 7V6a4 4 0 0 1 8 0v1"/><path d="M3 7h14l-1 14H4L3 7z"/><path d="M9 11a3 3 0 0 0 6 0"/></svg>);
+  if (name === "analytics") return (<svg {...common}><path d="M3 3v18h18"/><path d="M7 16l4-5 3 3 5-7"/></svg>);
+  return null;
+}
+
 const items = [
-  { href: "/farmer/dashboard", label: "Dashboard", icon: "🏠" },
-  { href: "/farmer/listings", label: "My Listings", icon: "🧺" },
-  { href: "/farmer/listings/new", label: "Add Product", icon: "➕" },
-  { href: "/farmer/orders", label: "Orders", icon: "📦" },
-  { href: "/farmer/dashboard/analytics", label: "Analytics", icon: "📊" },
+  { href: "/farmer/dashboard", label: "Dashboard", icon: "dashboard" },
+  { href: "/farmer/listings", label: "My Listings", icon: "listings" },
+  { href: "/farmer/listings/new", label: "Add Product", icon: "add" },
+  { href: "/farmer/orders", label: "Orders", icon: "orders" },
+  { href: "/farmer/dashboard/analytics", label: "Analytics", icon: "analytics" },
 ];
 
 export default function FarmerLayout({ children }) {
@@ -69,7 +79,7 @@ export default function FarmerLayout({ children }) {
                       : "text-ink hover:bg-paper"
                   }`}
                 >
-                  <span className="text-base">{it.icon}</span>
+                  <span className={`shrink-0 ${active ? "text-on-leaf" : "text-muted"}`}><NavIcon name={it.icon} className="h-5 w-5" /></span>
                   <span className="flex-1">{it.label}</span>
                   {count > 0 && (
                     <span className={`min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-bold flex items-center justify-center ${
