@@ -40,7 +40,7 @@ export default function MyListingsPage() {
       return;
     }
 
-    // If product is referenced by orders/cart/etc., fall back to soft delete.
+    // If product is referenced by orders/cart/etc., hard delete is blocked by DB.
     const msg = String(error.message || "").toLowerCase();
     const fkBlocked =
       msg.includes("foreign key") ||
@@ -49,16 +49,23 @@ export default function MyListingsPage() {
       msg.includes("constraint");
 
     if (fkBlocked) {
+      const makeDraft = confirm(
+        "This product cannot be fully deleted because it is linked to orders or other records.\n\nPress OK to hide it by changing status to Draft (removed from marketplace). Press Cancel to keep it."
+      );
+      if (!makeDraft) return;
+
       const { error: softErr } = await supabase
         .from("products")
-        .update({ status: "deleted" })
+        .update({ status: "draft", stock: 0 })
         .eq("id", id)
         .eq("farmer_id", user.id);
+
       if (!softErr) {
-        setProducts((prev) => prev.filter((p) => p.id !== id));
+        setProducts((prev) => prev.map((p) => (p.id === id ? { ...p, status: "draft", stock: 0 } : p)));
+        alert("Product was hidden (set to Draft) because it has related records.");
         return;
       }
-      alert(softErr.message || "Failed to delete product.");
+      alert(softErr.message || "Failed to hide product.");
       return;
     }
 
