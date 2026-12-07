@@ -10,6 +10,7 @@ import { useAuth } from "@/lib/auth-context";
 import { PAYMENT_METHODS } from "@/lib/payment-methods";
 
 const MAX_IMAGES = 10;
+const CATEGORIES = ["Leafy Greens", "Herbs & Spices", "Organic Picks", "Fruits", "Root Vegetables"];
 
 export default function NewListingPage() {
   const router = useRouter();
@@ -19,6 +20,7 @@ export default function NewListingPage() {
   const [form, setForm] = useState({
     name: "",
     description: "",
+    category: "",
     price: "",
     unit: "kg",
     stock: "",
@@ -88,6 +90,7 @@ export default function NewListingPage() {
       return;
     }
     if (!form.name.trim()) return setError("Product name is required.");
+    if (!form.category) return setError("Please select a category.");
     if (!form.price || Number(form.price) <= 0) return setError("Price must be greater than 0.");
     if (form.unit === "g" && Number(form.price) > 10) {
       return setError("Price per gram looks unusually high. Please confirm unit and price (Rs. 10/g = Rs. 10,000/kg).");
@@ -114,6 +117,7 @@ export default function NewListingPage() {
         farmer_id: user.id,
         name: form.name.trim(),
         description: form.description.trim(),
+        category: form.category,
         price: Number(form.price),
         unit: form.unit,
         stock: Number(form.stock) || 0,
@@ -151,6 +155,21 @@ export default function NewListingPage() {
             placeholder="e.g. Organic Tomatoes"
             className="w-full px-4 py-3 rounded-xl border border-line bg-paper text-ink focus:ring-2 focus:ring-leaf"
           />
+        </div>
+
+        <div>
+          <label className="block text-sm font-semibold text-ink mb-2">Category *</label>
+          <select
+            value={form.category}
+            onChange={(e) => update("category", e.target.value)}
+            className="w-full px-4 py-3 rounded-xl border border-line bg-paper text-ink focus:ring-2 focus:ring-leaf"
+            required
+          >
+            <option value="">Select a category</option>
+            {CATEGORIES.map((cat) => (
+              <option key={cat} value={cat}>{cat}</option>
+            ))}
+          </select>
         </div>
 
         <div>

@@ -7,7 +7,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { useAuth } from "@/lib/auth-context";
 import OrderStatusBadge from "@/components/OrderStatusBadge";
-import { NEXT_STATUS } from "@/lib/orders";
+import { NEXT_STATUS } from "@/backend/services/orders.service";
 
 function formatRs(n) {
   return `Rs. ${Number(n || 0).toFixed(2)}`;

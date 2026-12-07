@@ -1028,7 +1028,7 @@ function Chip({ children, onRemove }) {
       <button
         type="button"
         onClick={onRemove}
-        aria-label={t("removeThisFilter")}
+        aria-label="Remove filter"
         className="rounded-full p-1 text-muted transition-colors hover:bg-tint hover:text-ink"
       >
         <CloseIcon className="h-3.5 w-3.5" />

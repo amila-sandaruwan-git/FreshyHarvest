@@ -2,7 +2,7 @@
 // Purpose: Auth callback route.
 // app/auth/callback/route.js
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import { createClient } from "@/backend/db/supabase-server";
 
 export async function GET(request) {
   const { searchParams, origin } = new URL(request.url);

@@ -24,52 +24,27 @@ export default function MyListingsPage() {
         .select("*")
         .eq("farmer_id", user.id)
         .order("created_at", { ascending: false });
-      if (!error) setProducts((data || []).filter((p) => p.status !== "deleted"));
+      if (!error) setProducts(data || []);
       setFetching(false);
     }
     load();
   }, [user, profile, loading, supabase]);
 
   const handleDelete = async (id) => {
-    if (!confirm("Delete this product?")) return;
-
-    // Try hard delete first.
+    if (!confirm("Are you sure you want to delete this product? This cannot be undone.")) return;
     const { error } = await supabase.from("products").delete().eq("id", id);
-    if (!error) {
-      setProducts((prev) => prev.filter((p) => p.id !== id));
-      return;
-    }
-
-    // If product is referenced by orders/cart/etc., hard delete is blocked by DB.
-    const msg = String(error.message || "").toLowerCase();
-    const fkBlocked =
-      msg.includes("foreign key") ||
-      msg.includes("violates") ||
-      msg.includes("referenced") ||
-      msg.includes("constraint");
-
-    if (fkBlocked) {
-      const makeDraft = confirm(
-        "This product cannot be fully deleted because it is linked to orders or other records.\n\nPress OK to hide it by changing status to Draft (removed from marketplace). Press Cancel to keep it."
-      );
-      if (!makeDraft) return;
-
-      const { error: softErr } = await supabase
-        .from("products")
-        .update({ status: "draft", stock: 0 })
-        .eq("id", id)
-        .eq("farmer_id", user.id);
-
-      if (!softErr) {
-        setProducts((prev) => prev.map((p) => (p.id === id ? { ...p, status: "draft", stock: 0 } : p)));
-        alert("Product was hidden (set to Draft) because it has related records.");
-        return;
+    if (error) {
+      // If product is referenced by orders/order history, DB blocks delete.
+      if (error.code === "23503") {
+        alert("This product has already been ordered and cannot be deleted. It will be marked as Sold Out instead.");
+        const { error: updErr } = await supabase.from("products").update({ status: "sold_out" }).eq("id", id);
+        if (!updErr) setProducts((prev) => prev.map((p) => (p.id === id ? { ...p, status: "sold_out" } : p)));
+      } else {
+        alert(error.message || "Failed to delete product.");
       }
-      alert(softErr.message || "Failed to hide product.");
       return;
     }
-
-    alert(error.message || "Failed to delete product.");
+    setProducts((prev) => prev.filter((p) => p.id !== id));
   };
 
   const toggleStatus = async (p) => {

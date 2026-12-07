@@ -11,7 +11,7 @@ import {
   deleteUserCompletely,
   sendAdminMessage,
   sendBulkAdminMessage,
-} from "./actions";
+} from "@/backend/actions/admin.actions";
 import AdminDocLink from "@/components/AdminDocLink";
 
 export default function AdminDashboard() {

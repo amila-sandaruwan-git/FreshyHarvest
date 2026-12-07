@@ -3,7 +3,7 @@
 // Purpose: Admin server actions.
 // app/admin/actions.js
 
-import { supabaseAdmin } from "@/lib/supabase-admin"
+import { supabaseAdmin } from "@/backend/db/supabase-admin"
 import { revalidatePath } from "next/cache"
 
 export async function approveFarmer(farmerId, email) {

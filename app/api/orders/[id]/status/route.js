@@ -1,8 +1,8 @@
 // File: app/api/orders/[id]/status/route.js
 // Purpose: Order status update API.
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
-import { supabaseAdmin } from "@/lib/supabase-admin";
+import { createClient } from "@/backend/db/supabase-server";
+import { supabaseAdmin } from "@/backend/db/supabase-admin";
 
 const NEXT = {
   placed: "confirmed",

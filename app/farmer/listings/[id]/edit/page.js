@@ -10,6 +10,7 @@ import { useAuth } from "@/lib/auth-context";
 import { PAYMENT_METHODS } from "@/lib/payment-methods";
 
 const MAX_IMAGES = 10;
+const CATEGORIES = ["Leafy Greens", "Herbs & Spices", "Organic Picks", "Fruits", "Root Vegetables"];
 
 export default function EditListingPage() {
   const { id } = useParams();
@@ -44,6 +45,7 @@ export default function EditListingPage() {
       loadedIdRef.current = id;
       setForm({
         ...data,
+        category: data.category || "",
         payment_methods:
           data.payment_methods && data.payment_methods.length > 0
             ? data.payment_methods
@@ -126,6 +128,10 @@ export default function EditListingPage() {
     }
     if (existingImages.length + newFiles.length === 0) {
       setError("Please keep or add at least one image.");
+      return;
+    }
+    if (!form.category) {
+      setError("Please select a category.");
       return;
     }
     if (!form.payment_methods || form.payment_methods.length === 0) {

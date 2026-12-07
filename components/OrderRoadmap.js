@@ -2,7 +2,7 @@
 // File: components/OrderRoadmap.js
 // Purpose: UI component: OrderRoadmap.
 
-import { ORDER_STEPS } from "@/lib/orders";
+import { ORDER_STEPS } from "@/backend/services/orders.service";
 
 function fmtTime(value) {
   if (!value) return null;

@@ -10,7 +10,7 @@ import { useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { useAuth } from "@/lib/auth-context";
 import OrderStatusBadge from "@/components/OrderStatusBadge";
-import { isActiveOrder } from "@/lib/orders";
+import { isActiveOrder } from "@/backend/services/orders.service";
 import { BasketIcon, CheckCircleIcon, PinIcon } from "@/components/Icons";
 
 function formatRs(n) {

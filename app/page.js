@@ -6,7 +6,7 @@ import Link from "next/link";
 import DealsOfTheDay from "@/components/DealsOfTheDay";
 import FarmerRegisterVideoSection from "@/components/FarmerRegisterVideoSection";
 import CategoryShowcase from "@/components/CategoryShowcase";
-import { createClient } from "@/lib/supabase/server";
+import { createClient } from "@/backend/db/supabase-server";
 import { getLang, getT } from "@/lib/i18n/server";
 
 const getFacts = (t) => [

@@ -1,7 +1,7 @@
 // File: proxy.js
 // Purpose: Next.js proxy/middleware entry.
 // proxy.js (renamed from middleware.js)
-import { updateSession } from "@/lib/supabase/middleware";
+import { updateSession } from "@/backend/db/supabase-middleware";
 
 export async function proxy(request) {
   return await updateSession(request);

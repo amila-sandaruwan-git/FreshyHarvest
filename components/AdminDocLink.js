@@ -4,7 +4,7 @@
 // components/AdminDocLink.js
 
 import { useState } from "react";
-import { getDocSignedUrl } from "@/app/admin/actions";
+import { getDocSignedUrl } from "@/backend/actions/admin.actions";
 
 export default function AdminDocLink({ path, label }) {
   const [loading, setLoading] = useState(false);

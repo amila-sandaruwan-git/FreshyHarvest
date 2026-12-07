@@ -1,8 +1,8 @@
 // File: app/api/orders/[id]/payment/route.js
 // Purpose: Order payment update API.
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
-import { supabaseAdmin } from "@/lib/supabase-admin";
+import { createClient } from "@/backend/db/supabase-server";
+import { supabaseAdmin } from "@/backend/db/supabase-admin";
 
 function bad(message, status = 400) {
   return NextResponse.json({ error: message }, { status });
