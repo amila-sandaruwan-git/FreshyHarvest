@@ -1,4 +1,6 @@
 "use client";
+// File: app/order/[id]/page.js
+// Purpose: Order details page.
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";

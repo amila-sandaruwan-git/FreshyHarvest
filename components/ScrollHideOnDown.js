@@ -1,4 +1,6 @@
 "use client";
+// File: components/ScrollHideOnDown.js
+// Purpose: UI component: ScrollHideOnDown.
 
 import { useEffect, useRef, useState } from "react";
 

@@ -1,5 +1,7 @@
-// components/JoinSheet.js
 "use client";
+// File: components/JoinSheet.js
+// Purpose: UI component: JoinSheet.
+// components/JoinSheet.js
 
 import { useEffect } from "react";
 import Link from "next/link";

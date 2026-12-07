@@ -1,6 +1,8 @@
+"use client";
+// File: components/MobileBottomNav.js
+// Purpose: UI component: MobileBottomNav.
 // components/MobileBottomNav.js
 
-"use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";

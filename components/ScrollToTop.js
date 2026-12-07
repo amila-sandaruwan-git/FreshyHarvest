@@ -1,6 +1,8 @@
+"use client";
+// File: components/ScrollToTop.js
+// Purpose: UI component: ScrollToTop.
 // components/ScrollToTop.js
 
-"use client";
 
 import { useEffect, useState } from "react";
 

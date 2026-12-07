@@ -1,11 +1,20 @@
+"use client";
+// File: app/notifications/page.js
+// Purpose: Notifications page.
 // app/notifications/page.js
 
-"use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth-context";
+
+function cleanNotifText(str) {
+  return String(str || "")
+    .replace(/[🌾🎉🌿✅]/g, "")
+    .replace(/s{2,}/g, " ")
+    .trim();
+}
 
 export default function NotificationsPage() {
   const { user, supabase } = useAuth();
@@ -154,14 +163,14 @@ export default function NotificationsPage() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-2">
                       <p className="font-semibold text-gray-900 dark:text-white text-sm">
-                        {n.title}
+                        {cleanNotifText(n.title)}
                       </p>
                       {!(n.read ?? n.is_read) && (
                         <span className="w-2 h-2 rounded-full bg-green-500 mt-1.5 flex-shrink-0" />
                       )}
                     </div>
                     <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-                      {n.message}
+                      {cleanNotifText(n.message)}
                     </p>
                     <p className="text-xs text-gray-400 dark:text-gray-500 mt-2">
                       {timeAgo(n.created_at)}

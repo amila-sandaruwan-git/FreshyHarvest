@@ -1,5 +1,7 @@
-// components/UserMenu.js
 "use client";
+// File: components/UserMenu.js
+// Purpose: Desktop user/profile dropdown menu.
+// components/UserMenu.js
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";

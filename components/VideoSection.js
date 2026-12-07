@@ -1,6 +1,8 @@
+"use client";
+// File: components/VideoSection.js
+// Purpose: UI component: VideoSection.
 // components/VideoSection.js
 
-"use client";
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";

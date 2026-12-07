@@ -1,6 +1,8 @@
+"use client";
+// File: app/my-orders/page.js
+// Purpose: Buyer orders list page.
 // app/my-orders/page.js
 
-"use client";
 
 import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";

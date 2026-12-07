@@ -1,3 +1,5 @@
+// File: public/theme-init.js
+// Purpose: Project file: public/theme-init.js.
 (function () {
   try {
     var saved = localStorage.getItem('theme');

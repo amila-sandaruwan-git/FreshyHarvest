@@ -1,3 +1,5 @@
+// File: app/layout.js
+// Purpose: Root app layout (global providers, navbar/footer, metadata).
 // app/layout.js
 
 import "./globals.css";

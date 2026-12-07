@@ -1,6 +1,8 @@
+"use client";
+// File: app/reset-password/page.js
+// Purpose: Reset password page.
 // app/reset-password/page.js
 
-"use client";
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";

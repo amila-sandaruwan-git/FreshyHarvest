@@ -1,5 +1,7 @@
-// app/farmer/listings/[id]/edit/page.js
 "use client";
+// File: app/farmer/listings/[id]/edit/page.js
+// Purpose: Edit product listing page.
+// app/farmer/listings/[id]/edit/page.js
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";

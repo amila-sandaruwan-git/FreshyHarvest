@@ -1,4 +1,6 @@
 "use client";
+// File: components/HowItWorksTrackingCta.js
+// Purpose: UI component: HowItWorksTrackingCta.
 
 import { useAuth } from "@/lib/auth-context";
 

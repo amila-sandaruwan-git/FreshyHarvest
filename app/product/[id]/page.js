@@ -1,5 +1,7 @@
-// app/product/[id]/page.js
 "use client";
+// File: app/product/[id]/page.js
+// Purpose: Product details page.
+// app/product/[id]/page.js
 
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";

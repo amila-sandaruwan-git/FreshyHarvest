@@ -1,11 +1,20 @@
+"use client";
+// File: components/NotificationBell.js
+// Purpose: Notification bell dropdown.
 // components/NotificationBell.js
 
-"use client";
 
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth-context";
+
+function cleanNotifText(str) {
+  return String(str || "")
+    .replace(/[🌾🎉🌿✅]/g, "")
+    .replace(/s{2,}/g, " ")
+    .trim();
+}
 
 export default function NotificationBell() {
   const { user, supabase } = useAuth();
@@ -243,14 +252,14 @@ export default function NotificationBell() {
                       <div className="flex-1 min-w-0 pr-16">
                         <div className="flex items-start justify-between gap-2">
                           <p className="font-semibold text-sm text-ink">
-                            {n.title}
+                            {cleanNotifText(n.title)}
                           </p>
                           {!(n.read ?? n.is_read) && (
                             <span className="flex-shrink-0 w-2 h-2 rounded-full bg-leaf mt-1.5" />
                           )}
                         </div>
                         <p className="text-sm text-muted mt-1 leading-snug">
-                          {n.message}
+                          {cleanNotifText(n.message)}
                         </p>
                         <p className="text-xs text-muted mt-2">
                           {timeAgo(n.created_at)}

@@ -1,5 +1,7 @@
-// components/ProductReviews.js
 "use client";
+// File: components/ProductReviews.js
+// Purpose: UI component: ProductReviews.
+// components/ProductReviews.js
 
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";

@@ -1,3 +1,6 @@
+-- File: supabase/migrations/20261204_orders_system.sql
+-- Purpose: SQL migration: 20261204_orders_system.sql.
+
 ﻿-- Orders system: orders, order_items, order_status_history
 -- Adds order_id/link to notifications for order-related alerts.
 

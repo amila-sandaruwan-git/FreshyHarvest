@@ -1,5 +1,7 @@
-// components/Navbar.js
 "use client";
+// File: components/Navbar.js
+// Purpose: Main site navbar.
+// components/Navbar.js
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";

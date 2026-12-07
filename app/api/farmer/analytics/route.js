@@ -1,3 +1,5 @@
+// File: app/api/farmer/analytics/route.js
+// Purpose: Farmer analytics API.
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 

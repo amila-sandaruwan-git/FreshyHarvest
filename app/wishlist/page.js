@@ -1,5 +1,7 @@
-// app/wishlist/page.js
 "use client";
+// File: app/wishlist/page.js
+// Purpose: Wishlist page.
+// app/wishlist/page.js
 
 import { useEffect, useState } from "react";
 import Link from "next/link";

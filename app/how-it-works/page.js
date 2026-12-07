@@ -1,3 +1,5 @@
+// File: app/how-it-works/page.js
+// Purpose: How it works page.
 // app/how-it-works/page.js
 
 import Link from "next/link";

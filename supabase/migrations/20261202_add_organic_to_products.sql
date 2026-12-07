@@ -1,3 +1,6 @@
+-- File: supabase/migrations/20261202_add_organic_to_products.sql
+-- Purpose: SQL migration: 20261202_add_organic_to_products.sql.
+
 -- Add organic flag to products
 -- Run this in Supabase SQL editor / migration pipeline.
 

@@ -1,6 +1,8 @@
+"use client";
+// File: app/marketplace/page.js
+// Purpose: Marketplace page (search, filters, product listing).
 // app/marketplace/page.js
 
-"use client";
 
 import { Fragment, Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";

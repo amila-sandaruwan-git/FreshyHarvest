@@ -1,5 +1,7 @@
-// components/WishlistButton.js
 "use client";
+// File: components/WishlistButton.js
+// Purpose: UI component: WishlistButton.
+// components/WishlistButton.js
 
 import { useWishlist } from "@/lib/wishlist-context";
 import { useAuth } from "@/lib/auth-context";

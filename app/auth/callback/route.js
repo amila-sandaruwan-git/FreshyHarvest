@@ -1,3 +1,5 @@
+// File: app/auth/callback/route.js
+// Purpose: Auth callback route.
 // app/auth/callback/route.js
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";

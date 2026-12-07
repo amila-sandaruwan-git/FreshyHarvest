@@ -1,5 +1,7 @@
-// app/admin/actions.js
 "use server"
+// File: app/admin/actions.js
+// Purpose: Admin server actions.
+// app/admin/actions.js
 
 import { supabaseAdmin } from "@/lib/supabase-admin"
 import { revalidatePath } from "next/cache"
@@ -17,7 +19,7 @@ export async function approveFarmer(farmerId, email) {
 
   await supabaseAdmin.from('notifications').insert({
     user_id: farmerId,
-    title: "Account Approved! 🎉",
+    title: "Account Approved!",
     message: "Congratulations! Your farmer account has been approved. You can now log in and start listing your produce.",
     type: "success"
   })

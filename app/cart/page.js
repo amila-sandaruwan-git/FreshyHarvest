@@ -1,5 +1,7 @@
-// app/cart/page.js
 "use client";
+// File: app/cart/page.js
+// Purpose: Cart page.
+// app/cart/page.js
 
 import { useEffect, useState } from "react";
 import Link from "next/link";

@@ -1,4 +1,6 @@
 "use client";
+// File: app/farmer/orders/page.js
+// Purpose: Farmer orders management page.
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";

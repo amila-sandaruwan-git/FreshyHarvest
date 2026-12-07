@@ -1,5 +1,7 @@
-// components/ProductCard.js
 "use client";
+// File: components/ProductCard.js
+// Purpose: Product card component.
+// components/ProductCard.js
 
 import { useState } from "react";
 import Link from "next/link";

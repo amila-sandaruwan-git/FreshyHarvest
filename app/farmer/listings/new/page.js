@@ -1,5 +1,7 @@
-// app/farmer/listings/new/page.js
 "use client";
+// File: app/farmer/listings/new/page.js
+// Purpose: Create new product listing page.
+// app/farmer/listings/new/page.js
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -27,6 +29,7 @@ export default function NewListingPage() {
   const [imageFiles, setImageFiles] = useState([]); // File[]
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const [paymentNote, setPaymentNote] = useState("");
 
   const update = (k, v) => setForm((p) => ({ ...p, [k]: v }));
 
@@ -97,7 +100,7 @@ export default function NewListingPage() {
       const uploadedUrls = [];
       for (let i = 0; i < imageFiles.length; i++) {
         const f = imageFiles[i];
-        const safeName = f.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+        const safeName = f.name.replace(/[^a-z×Z0-9._-]/g, "_");
         const path = `${user.id}/${Date.now()}-${i}-${safeName}`;
         const { error: upErr } = await supabase.storage
           .from("product-images")
@@ -237,7 +240,7 @@ export default function NewListingPage() {
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-ink text-sm">
-                      {pm.icon} {pm.label}
+                      {pm.label}
                     </span>
                     <span
                       className={`w-5 h-5 rounded-md border flex items-center justify-center text-xs font-bold ${

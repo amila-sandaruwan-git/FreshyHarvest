@@ -1,4 +1,6 @@
 "use client";
+// File: app/settings/page.js
+// Purpose: Account settings page.
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";

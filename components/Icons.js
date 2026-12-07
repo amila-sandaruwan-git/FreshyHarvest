@@ -1,3 +1,5 @@
+// File: components/Icons.js
+// Purpose: UI component: Icons.
 // Inline SVG icons (no extra dependency). Use currentColor so they follow text color + dark mode.
 // Usage: <SearchIcon className="h-5 w-5" />
 

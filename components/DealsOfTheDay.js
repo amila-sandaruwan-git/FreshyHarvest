@@ -1,3 +1,6 @@
+"use client";
+// File: components/DealsOfTheDay.js
+// Purpose: UI component: DealsOfTheDay.
 // components/DealsOfTheDay.js
 //
 // Used on the home page as <DealsOfTheDay products={popular} />.
@@ -5,7 +8,6 @@
 // add-to-cart live. No prices are invented, everything shown comes from the
 // product data (price, unit, stock, rating, reviews, farmer, image).
 
-"use client";
 
 import Link from "next/link";
 import { StarIcon } from "@/components/Icons";

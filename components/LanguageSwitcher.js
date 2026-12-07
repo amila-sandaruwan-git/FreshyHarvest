@@ -1,4 +1,6 @@
 "use client";
+// File: components/LanguageSwitcher.js
+// Purpose: Language switcher component.
 
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/lib/i18n";

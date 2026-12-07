@@ -1,5 +1,7 @@
-// components/JoinMenu.js
 "use client";
+// File: components/JoinMenu.js
+// Purpose: UI component: JoinMenu.
+// components/JoinMenu.js
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";

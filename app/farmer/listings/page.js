@@ -1,5 +1,7 @@
-// app/farmer/listings/page.js
 "use client";
+// File: app/farmer/listings/page.js
+// Purpose: Farmer listings page.
+// app/farmer/listings/page.js
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
@@ -22,7 +24,7 @@ export default function MyListingsPage() {
         .select("*")
         .eq("farmer_id", user.id)
         .order("created_at", { ascending: false });
-      if (!error) setProducts(data || []);
+      if (!error) setProducts((data || []).filter((p) => p.status !== "deleted"));
       setFetching(false);
     }
     load();
@@ -30,8 +32,37 @@ export default function MyListingsPage() {
 
   const handleDelete = async (id) => {
     if (!confirm("Delete this product?")) return;
+
+    // Try hard delete first.
     const { error } = await supabase.from("products").delete().eq("id", id);
-    if (!error) setProducts((prev) => prev.filter((p) => p.id !== id));
+    if (!error) {
+      setProducts((prev) => prev.filter((p) => p.id !== id));
+      return;
+    }
+
+    // If product is referenced by orders/cart/etc., fall back to soft delete.
+    const msg = String(error.message || "").toLowerCase();
+    const fkBlocked =
+      msg.includes("foreign key") ||
+      msg.includes("violates") ||
+      msg.includes("referenced") ||
+      msg.includes("constraint");
+
+    if (fkBlocked) {
+      const { error: softErr } = await supabase
+        .from("products")
+        .update({ status: "deleted" })
+        .eq("id", id)
+        .eq("farmer_id", user.id);
+      if (!softErr) {
+        setProducts((prev) => prev.filter((p) => p.id !== id));
+        return;
+      }
+      alert(softErr.message || "Failed to delete product.");
+      return;
+    }
+
+    alert(error.message || "Failed to delete product.");
   };
 
   const toggleStatus = async (p) => {

@@ -1,6 +1,8 @@
+"use client";
+// File: components/AuthModal.js
+// Purpose: Authentication modal (login/signup).
 // components/AuthModal.js
 
-"use client";
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";

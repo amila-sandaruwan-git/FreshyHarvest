@@ -1,5 +1,7 @@
-// components/ThemeToggle.js
 "use client";
+// File: components/ThemeToggle.js
+// Purpose: Theme toggle button.
+// components/ThemeToggle.js
 
 import { useRef } from "react";
 import { SunIcon, MoonIcon } from "./Icons";

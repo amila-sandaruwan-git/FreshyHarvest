@@ -1,4 +1,6 @@
 "use client";
+// File: app/farmer/dashboard/analytics/page.js
+// Purpose: Farmer analytics page.
 
 import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth-context";

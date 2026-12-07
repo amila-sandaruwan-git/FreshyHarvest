@@ -1,5 +1,7 @@
-// app/profile/page.js
 "use client";
+// File: app/profile/page.js
+// Purpose: User profile page.
+// app/profile/page.js
 
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";

@@ -1,6 +1,8 @@
+"use client";
+// File: components/MobileUserMenu.js
+// Purpose: Mobile user menu.
 // components/MobileUserMenu.js
 
-"use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";

@@ -1,6 +1,8 @@
+"use client";
+// File: app/register/farmer/page.js
+// Purpose: Farmer registration page.
 // app/register/farmer/page.js
 
-"use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";

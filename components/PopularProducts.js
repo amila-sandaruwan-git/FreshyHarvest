@@ -1,4 +1,6 @@
 "use client";
+// File: components/PopularProducts.js
+// Purpose: UI component: PopularProducts.
 //
 // Home page showcase. Browsing only: no quantity or cart controls here, those
 // live on the marketplace and product pages. One featured product on the left,

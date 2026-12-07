@@ -1,6 +1,8 @@
+"use client";
+// File: app/farmer/dashboard/page.js
+// Purpose: Farmer dashboard home.
 // app/farmer/dashboard/page.js
 
-"use client";
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
@@ -85,17 +87,17 @@ export default function FarmerDashboardPage() {
         <div className="max-w-4xl mx-auto">
           <div className="mb-8">
             <span className="inline-block px-3 py-1 bg-amber-100 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 text-xs font-bold rounded-full mb-3">
-              ⏳ Pending Approval
+              Pending Approval
             </span>
             <h1 className="text-3xl sm:text-4xl font-display font-bold text-ink">
-              Welcome, {profile.full_name?.split(" ")[0] || "Farmer"} 🌾
+              Welcome, {profile.full_name?.split(" ")[0] || "Farmer"} 
             </h1>
           </div>
 
           <div className="bg-surface rounded-2xl border border-line p-6 sm:p-8 mb-6">
             <div className="flex flex-col sm:flex-row items-start gap-4">
               <div className="w-16 h-16 rounded-2xl bg-amber-100 flex items-center justify-center text-3xl flex-shrink-0">
-                ⏳
+              
               </div>
               <div className="flex-1">
                 <h2 className="text-xl font-display font-bold text-ink mb-2">Your account is under review</h2>
@@ -164,7 +166,7 @@ export default function FarmerDashboardPage() {
               <p className="text-muted">Loading products...</p>
             ) : topProducts.length === 0 ? (
               <div className="text-center py-10 border border-dashed border-line rounded-xl">
-                <p className="text-2xl mb-2">🌱</p>
+                <p className="text-2xl mb-2"></p>
                 <p className="font-semibold text-ink">No products yet</p>
                 <p className="text-sm text-muted mt-1">Add your first product to start selling.</p>
                 <Link href="/farmer/listings/new" className="inline-block mt-4 px-4 py-2 rounded-xl bg-leaf text-on-leaf font-semibold hover:bg-leaf-strong">

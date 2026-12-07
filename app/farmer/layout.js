@@ -1,5 +1,7 @@
-// app/farmer/layout.js
 "use client";
+// File: app/farmer/layout.js
+// Purpose: Farmer dashboard layout/sidebar.
+// app/farmer/layout.js
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";

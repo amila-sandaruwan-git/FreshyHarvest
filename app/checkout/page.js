@@ -1,4 +1,6 @@
 "use client";
+// File: app/checkout/page.js
+// Purpose: Checkout page.
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";

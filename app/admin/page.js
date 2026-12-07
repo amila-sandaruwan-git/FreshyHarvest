@@ -1,5 +1,7 @@
-// app/admin/page.js
 "use client";
+// File: app/admin/page.js
+// Purpose: Admin dashboard page.
+// app/admin/page.js
 
 import { useEffect, useState, useRef } from "react";
 import { createClient } from "@/lib/supabase/client";

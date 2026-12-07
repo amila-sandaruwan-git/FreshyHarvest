@@ -1,5 +1,7 @@
-// components/FarmerNavLink.js
 "use client";
+// File: components/FarmerNavLink.js
+// Purpose: UI component: FarmerNavLink.
+// components/FarmerNavLink.js
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/lib/auth-context";

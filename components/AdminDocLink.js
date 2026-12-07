@@ -1,6 +1,8 @@
+"use client";
+// File: components/AdminDocLink.js
+// Purpose: UI component: AdminDocLink.
 // components/AdminDocLink.js
 
-"use client";
 import { useState } from "react";
 import { getDocSignedUrl } from "@/app/admin/actions";
 

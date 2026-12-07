@@ -1,4 +1,6 @@
 "use client";
+// File: components/CategoryShowcase.js
+// Purpose: UI component: CategoryShowcase.
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";

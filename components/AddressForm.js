@@ -1,4 +1,6 @@
-﻿"use client";
+"use client";
+// File: components/AddressForm.js
+// Purpose: UI component: AddressForm.
 
 import { useEffect, useMemo, useState } from "react";
 import { sriLankaDistricts } from "@/lib/sriLankaDistricts";

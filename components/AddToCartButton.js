@@ -1,5 +1,7 @@
-// components/AddToCartButton.js
 "use client";
+// File: components/AddToCartButton.js
+// Purpose: Add-to-cart button/quantity selector.
+// components/AddToCartButton.js
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useCart } from "@/lib/cart-context";

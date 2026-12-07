@@ -1,3 +1,5 @@
+// File: components/PaymentBadges.js
+// Purpose: UI component: PaymentBadges.
 // components/PaymentBadges.js
 import { formatPaymentMethods } from "@/lib/payment-methods";
 

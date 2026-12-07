@@ -1,3 +1,5 @@
+// File: app/for-farmers/page.js
+// Purpose: For farmers landing page.
 // app/for-farmers/page.js
 
 import Link from "next/link";

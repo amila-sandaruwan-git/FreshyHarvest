@@ -1,4 +1,6 @@
 "use client";
+// File: components/FarmerRegisterVideoSection.js
+// Purpose: UI component: FarmerRegisterVideoSection.
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";

@@ -1,3 +1,5 @@
+// File: app/page.js
+// Purpose: Home page.
 // app/page.js
 
 import Link from "next/link";
