@@ -183,8 +183,8 @@ export default function AddToCartButton({ product, className = "", disabled = fa
           outOfStock
             ? "bg-gray-200 text-gray-500 cursor-not-allowed"
             : added
-            ? "bg-[#0f3d1f] text-white"
-            : "bg-[#163a24] text-white hover:bg-[#0f2d1b]"
+            ? "bg-leaf-strong text-on-leaf"
+            : "bg-leaf text-on-leaf hover:bg-leaf-strong"
         }`}
       >
         {outOfStock ? "Out of stock" : added ? "Added" : `Add ${formatQty(displayQty)} ${buyUnit}`}

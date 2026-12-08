@@ -42,7 +42,7 @@ export default function ProductCard({ product }) {
       }`}
     >
       {/* Photo */}
-      <div className="relative aspect-[4/3] overflow-hidden bg-[#eef3ea]">
+      <div className="relative aspect-[4/3] overflow-hidden bg-tint">
         {image ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -81,7 +81,7 @@ export default function ProductCard({ product }) {
 
       {/* Details */}
       <div className="flex flex-1 flex-col p-4">
-        <h3 className="line-clamp-1 font-display text-lg font-bold text-[#111111]">
+        <h3 className="line-clamp-1 font-display text-lg font-bold text-ink">
           <Link
             href={href}
             className="outline-none after:absolute after:inset-0 after:content-['']"
@@ -91,9 +91,9 @@ export default function ProductCard({ product }) {
         </h3>
 
         <div className="mt-1 flex items-center justify-between gap-3 text-sm">
-          <span className="truncate text-[#374151] font-medium">From {product.farmer || "Farmer"}</span>
+          <span className="truncate text-muted font-medium">From {product.farmer || "Farmer"}</span>
           <span
-            className="flex shrink-0 items-center gap-1 text-[#111111]"
+            className="flex shrink-0 items-center gap-1 text-ink"
             aria-label={
               hasRating
                 ? `Rated ${Number(product.rating).toFixed(1)} out of 5 from ${reviews} reviews`
@@ -104,20 +104,20 @@ export default function ProductCard({ product }) {
               <>
                 <StarIcon className="h-3.5 w-3.5 text-turmeric" />
                 <span className="font-semibold">{Number(product.rating).toFixed(1)}</span>
-                <span className="text-[#4b5563]">({reviews})</span>
+                <span className="text-muted">({reviews})</span>
               </>
             ) : (
-              <span className="text-[#4b5563]">New</span>
+              <span className="text-muted">New</span>
             )}
           </span>
         </div>
 
         {/* Price */}
         <div className="mt-auto flex items-end justify-between gap-3 border-t border-line pt-4">
-          <p className="font-display text-2xl font-bold leading-none text-[#111111]">
-            <span className="mr-1 text-sm font-semibold text-[#374151]">Rs.</span>
+          <p className="font-display text-2xl font-bold leading-none text-ink">
+            <span className="mr-1 text-sm font-semibold text-muted">Rs.</span>
             {Number(pricing.total || 0).toFixed(2)}
-            <span className="ml-1 font-sans text-sm font-semibold text-[#374151]">
+            <span className="ml-1 font-sans text-sm font-semibold text-muted">
               / {pricing.displayQty} {pricing.buyUnit}
             </span>
           </p>
