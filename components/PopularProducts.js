@@ -1,6 +1,7 @@
 "use client";
 // File: components/PopularProducts.js
 // Purpose: UI component: PopularProducts.
+// What this code does: Reusable UI component used by pages/layouts for PopularProducts functionality.
 //
 // Home page showcase. Browsing only: no quantity or cart controls here, those
 // live on the marketplace and product pages. One featured product on the left,

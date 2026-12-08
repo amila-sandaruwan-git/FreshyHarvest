@@ -1,6 +1,7 @@
 "use client";
 // File: components/AdminDocLink.js
 // Purpose: UI component: AdminDocLink.
+// What this code does: Reusable UI component used by pages/layouts for AdminDocLink functionality.
 // components/AdminDocLink.js
 
 import { useState } from "react";

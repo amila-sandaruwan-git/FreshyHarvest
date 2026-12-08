@@ -1,5 +1,9 @@
 // File: app/api/farmer/analytics/route.js
 // Purpose: Farmer analytics API.
+// What this code does: Handles a backend API request for this route (reads input, talks to Supabase/DB, returns JSON response).
+
+// Returns farmer analytics data (earnings, orders, views, reviews, top products).
+
 import { NextResponse } from "next/server";
 import { createClient } from "@/backend/db/supabase-server";
 

@@ -1,6 +1,10 @@
 "use client";
 // File: app/admin/page.js
 // Purpose: Admin dashboard page.
+// What this code does: Renders the admin page UI and handles its data/loading/interaction logic.
+
+// Admin dashboard: approve/reject farmers, manage users, and send messages (single/bulk).
+
 // app/admin/page.js
 
 import { useEffect, useState, useRef } from "react";
@@ -15,37 +19,44 @@ import {
 import AdminDocLink from "@/components/AdminDocLink";
 
 export default function AdminDashboard() {
+  // Initialize Supabase client for the browser
   const supabase = createClient();
 
-  const [farmers, setFarmers] = useState([]);
-  const [users, setUsers] = useState([]);
-  const [activeTab, setActiveTab] = useState("pending");
-  const [loading, setLoading] = useState(true);
-  const [refreshKey, setRefreshKey] = useState(0);
+  // --- Core Data States ---
+  const [farmers, setFarmers] = useState([]); // List of farmers with status 'pending'
+  const [users, setUsers] = useState([]); // List of all users (farmers, consumers, admins)
+  const [activeTab, setActiveTab] = useState("pending"); // Controls which tab is currently visible
+  const [loading, setLoading] = useState(true); // Prevents rendering until data is ready
+  const [refreshKey, setRefreshKey] = useState(0); // Used to force a re-fetch of data (e.g., after approving a farmer)
 
-  const [actionLoading, setActionLoading] = useState(null);
+  // --- Action States ---
+  const [actionLoading, setActionLoading] = useState(null); // Tracks which user ID is currently being processed (approve/reject)
 
-  const [selectedUser, setSelectedUser] = useState(null);
-  const [messages, setMessages] = useState([]);
-  const [newMessage, setNewMessage] = useState("");
-  const messagesEndRef = useRef(null);
+  // --- Single Chat States ---
+  const [selectedUser, setSelectedUser] = useState(null); // The user currently open in the chat window
+  const [messages, setMessages] = useState([]); // Messages between the admin and the selected user
+  const [newMessage, setNewMessage] = useState(""); // Input field for the chat
+  const messagesEndRef = useRef(null); // Used to auto-scroll to the latest message
 
-  // Bulk messaging
-  const [messageMode, setMessageMode] = useState("single"); // single | selected | buyers | sellers | all
-  const [selectedIds, setSelectedIds] = useState([]);
-  const [bulkMessage, setBulkMessage] = useState("");
-  const [bulkSending, setBulkSending] = useState(false);
-  const [bulkStatus, setBulkStatus] = useState("");
+  // --- Bulk Messaging States ---
+  const [messageMode, setMessageMode] = useState("single"); // Options: single | selected | buyers | sellers | all
+  const [selectedIds, setSelectedIds] = useState([]); // Array of user IDs checked for bulk messaging
+  const [bulkMessage, setBulkMessage] = useState(""); // The text for the bulk message
+  const [bulkSending, setBulkSending] = useState(false); // Loading state for sending bulk messages
+  const [bulkStatus, setBulkStatus] = useState(""); // Success or error message displayed after bulk send
 
+  // Helper function to smoothly scroll to the bottom of the chat window
   const scrollToBottom = () => {
     setTimeout(() => {
       messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
     }, 100);
   };
 
+  // --- Effect 1: Load Admin Data & Auth Protection ---
   useEffect(() => {
     let isMounted = true;
 
+    // Listen for sign-out events and redirect if the session drops
     const { data: authListener } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === "SIGNED_OUT" || !session) {
         window.location.href = "/";
@@ -53,9 +64,11 @@ export default function AdminDashboard() {
     });
 
     async function loadData() {
+      // 1. Verify user is logged in
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) { window.location.href = "/"; return; }
 
+      // 2. Verify user has 'admin' role
       const { data: profile } = await supabase
         .from("profiles")
         .select("role")
@@ -68,14 +81,17 @@ export default function AdminDashboard() {
         return;
       }
 
+      // 3. Fetch farmers with 'pending' status (along with their farm details)
       const { data: pending } = await supabase
         .from("profiles")
         .select("*, farm_details(*)")
         .eq("role", "farmer")
         .eq("status", "pending");
 
+      // 4. Fetch all users for the "All Users" tab
       const { data: allUsers } = await supabase.from("profiles").select("*");
 
+      // 5. Update state only if component hasn't unmounted
       if (isMounted) {
         setFarmers(pending || []);
         setUsers(allUsers || []);
@@ -85,16 +101,20 @@ export default function AdminDashboard() {
 
     loadData();
 
+    // Cleanup listener on unmount
     return () => {
       isMounted = false;
       authListener.subscription.unsubscribe();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [refreshKey]);
+  }, [refreshKey]); // Re-runs whenever refreshKey changes (e.g., after approval)
 
+  // --- Effect 2: Load Chat Messages & Subscribe to Realtime ---
   useEffect(() => {
+    // Only run if a user is selected and we're in single-chat mode
     if (!selectedUser || messageMode !== "single") return;
 
+    // Fetch initial messages between admin and the selected user
     const fetchMessages = async () => {
       const { data: { user } } = await supabase.auth.getUser();
       const { data } = await supabase
@@ -109,6 +129,7 @@ export default function AdminDashboard() {
 
     fetchMessages();
 
+    // Subscribe to realtime inserts for messages
     const channel = supabase
       .channel(`chat_${selectedUser.id}`)
       .on(
@@ -116,6 +137,7 @@ export default function AdminDashboard() {
         { event: "INSERT", schema: "public", table: "messages" },
         (payload) => {
           const newMsg = payload.new;
+          // If the new message involves the currently open chat, add it to state
           if (
             newMsg.receiver_id === selectedUser.id ||
             newMsg.sender_id === selectedUser.id
@@ -127,25 +149,31 @@ export default function AdminDashboard() {
       )
       .subscribe();
 
+    // Cleanup channel on unmount or when switching users
     return () => supabase.removeChannel(channel);
   }, [selectedUser, supabase, messageMode]);
 
+  // --- Action Handlers ---
+
+  // Send a message in the single chat
   const handleSendMessage = async (e) => {
     e.preventDefault();
     if (!newMessage.trim() || !selectedUser) return;
 
     const msgContent = newMessage;
-    setNewMessage("");
+    setNewMessage(""); // Clear input immediately
 
     const { data: { user } } = await supabase.auth.getUser();
     await sendAdminMessage(user.id, selectedUser.id, msgContent);
     scrollToBottom();
   };
 
+  // Toggle a user checkbox for bulk messaging
   const toggleSelect = (id) => {
     setSelectedIds((prev) => prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]);
   };
 
+  // Helper to get the actual list of recipients based on the current message mode
   const getRecipients = () => {
     const nonAdmins = users.filter((u) => u.role !== "admin");
     if (messageMode === "buyers") return nonAdmins.filter((u) => ["user","buyer","consumer"].includes(u.role));
@@ -155,6 +183,7 @@ export default function AdminDashboard() {
     return selectedUser ? [selectedUser] : [];
   };
 
+  // Send a bulk message to the selected group
   const handleBulkSend = async (e) => {
     e.preventDefault();
     const text = bulkMessage.trim();
@@ -179,39 +208,47 @@ export default function AdminDashboard() {
     }
   };
 
+  // Approve a pending farmer
   const handleApprove = async (id, email) => {
     setActionLoading(id);
     await approveFarmer(id, email);
-    setRefreshKey((p) => p + 1);
+    setRefreshKey((p) => p + 1); // Refresh data
     setActionLoading(null);
   };
 
+  // Reject a pending farmer
   const handleReject = async (id, email) => {
     setActionLoading(id);
     await rejectFarmer(id, email);
-    setRefreshKey((p) => p + 1);
+    setRefreshKey((p) => p + 1); // Refresh data
     setActionLoading(null);
   };
 
+  // Delete a user completely
   const handleDelete = async (id) => {
     if (confirm("Delete this user completely?")) {
       await deleteUserCompletely(id);
-      setRefreshKey((p) => p + 1);
+      setRefreshKey((p) => p + 1); // Refresh data
     }
   };
 
+  // --- Derived Data for Rendering ---
   const nonAdminUsers = users.filter((u) => u.role !== "admin");
   const buyerCount = nonAdminUsers.filter((u) => ["user","buyer","consumer"].includes(u.role)).length;
   const sellerCount = nonAdminUsers.filter((u) => u.role === "farmer").length;
-  const recipients = getRecipients();
+  const recipients = getRecipients(); // Current bulk message targets
 
+  // Show loading screen while initial data is fetching
   if (loading) {
     return <div className="min-h-screen bg-paper flex items-center justify-center text-muted">Loading Dashboard...</div>;
   }
 
+  // --- Render UI ---
   return (
     <div className="min-h-screen bg-paper pb-16">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        
+        {/* Header & Summary Cards */}
         <div className="rounded-2xl border border-line bg-surface p-6 shadow-sm">
           <p className="text-sm font-semibold uppercase tracking-[0.16em] text-muted">Admin</p>
           <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-ink">Admin Dashboard</h1>
@@ -233,6 +270,7 @@ export default function AdminDashboard() {
           </div>
         </div>
 
+        {/* Tab Navigation */}
         <div className="mt-6 flex flex-wrap gap-2 border-b border-line pb-3">
           {[
             { id: "pending", label: `Pending Farmers (${farmers.length})` },
@@ -251,6 +289,7 @@ export default function AdminDashboard() {
           ))}
         </div>
 
+        {/* TAB 1: Pending Farmers */}
         {activeTab === "pending" && (
           <div className="mt-6 space-y-4">
             {farmers.length === 0 && (
@@ -301,6 +340,7 @@ export default function AdminDashboard() {
           </div>
         )}
 
+        {/* TAB 2: All Users */}
         {activeTab === "users" && (
           <div className="mt-6 overflow-x-auto rounded-2xl border border-line bg-surface shadow-sm">
             <table className="w-full text-left border-collapse min-w-[720px]">
@@ -348,8 +388,11 @@ export default function AdminDashboard() {
           </div>
         )}
 
+        {/* TAB 3: Messages */}
         {activeTab === "messages" && (
           <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
+            
+            {/* LEFT: Recipients List & Mode Selector */}
             <div className="rounded-2xl border border-line bg-surface shadow-sm overflow-hidden">
               <div className="p-4 border-b border-line bg-paper/70">
                 <p className="font-semibold text-ink">Recipients</p>
@@ -410,10 +453,12 @@ export default function AdminDashboard() {
               </div>
             </div>
 
+            {/* RIGHT: Chat Window or Bulk Message Form */}
             <div className="lg:col-span-2 rounded-2xl border border-line bg-surface shadow-sm flex flex-col min-h-[560px] overflow-hidden">
               {messageMode === "single" ? (
                 selectedUser ? (
                   <>
+                    {/* Chat Header */}
                     <div className="p-4 border-b border-line bg-paper/70 flex items-center justify-between gap-3">
                       <div>
                         <h3 className="font-bold text-ink">{selectedUser.full_name || "User"}</h3>
@@ -425,6 +470,7 @@ export default function AdminDashboard() {
                       </span>
                     </div>
 
+                    {/* Chat Messages */}
                     <div className="flex-1 p-4 overflow-y-auto space-y-3 bg-paper/30">
                       {messages.length === 0 && <p className="text-center text-muted text-sm mt-10">No messages yet. Say hello!</p>}
                       {messages.map((msg) => {
@@ -440,6 +486,7 @@ export default function AdminDashboard() {
                       <div ref={messagesEndRef} />
                     </div>
 
+                    {/* Chat Input */}
                     <form onSubmit={handleSendMessage} className="p-4 border-t border-line flex gap-2 bg-surface">
                       <input
                         type="text"
@@ -460,6 +507,7 @@ export default function AdminDashboard() {
                   </div>
                 )
               ) : (
+                /* Bulk Message Form */
                 <div className="p-6 flex flex-col h-full">
                   <div className="border-b border-line pb-4">
                     <h3 className="font-display text-xl font-bold text-ink">Bulk message</h3>

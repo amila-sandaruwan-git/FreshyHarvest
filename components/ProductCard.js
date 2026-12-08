@@ -1,6 +1,7 @@
 "use client";
 // File: components/ProductCard.js
 // Purpose: Product card component.
+// What this code does: Reusable UI component used by pages/layouts for ProductCard functionality.
 // components/ProductCard.js
 
 import { useState } from "react";

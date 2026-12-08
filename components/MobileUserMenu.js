@@ -1,6 +1,7 @@
 "use client";
 // File: components/MobileUserMenu.js
 // Purpose: Mobile user menu.
+// What this code does: Reusable UI component used by pages/layouts for MobileUserMenu functionality.
 // components/MobileUserMenu.js
 
 

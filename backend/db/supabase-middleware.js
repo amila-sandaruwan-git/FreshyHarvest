@@ -1,5 +1,6 @@
 // File: lib/supabase/middleware.js
 // Purpose: Supabase middleware helper.
+// What this code does: Database/Supabase helper for server-side access.
 // lib/supabase/middleware.js
 
 import { createServerClient } from "@supabase/ssr";

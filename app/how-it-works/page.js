@@ -1,5 +1,6 @@
 // File: app/how-it-works/page.js
 // Purpose: How it works page.
+// What this code does: Renders the how-it-works page UI and handles its data/loading/interaction logic.
 // app/how-it-works/page.js
 
 import Link from "next/link";

@@ -1,6 +1,7 @@
 "use client";
 // File: app/farmer/dashboard/analytics/page.js
 // Purpose: Farmer analytics page.
+// What this code does: Renders the analytics page UI and handles its data/loading/interaction logic.
 
 import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth-context";

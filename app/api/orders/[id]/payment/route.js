@@ -1,5 +1,9 @@
 // File: app/api/orders/[id]/payment/route.js
 // Purpose: Order payment update API.
+// What this code does: Handles a backend API request for this route (reads input, talks to Supabase/DB, returns JSON response).
+
+// Handles payment-related updates for an order (e.g. mark paid / payment method flow).
+
 import { NextResponse } from "next/server";
 import { createClient } from "@/backend/db/supabase-server";
 import { supabaseAdmin } from "@/backend/db/supabase-admin";

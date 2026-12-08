@@ -1,6 +1,7 @@
 "use client";
 // File: components/JoinSheet.js
 // Purpose: UI component: JoinSheet.
+// What this code does: Reusable UI component used by pages/layouts for JoinSheet functionality.
 // components/JoinSheet.js
 
 import { useEffect } from "react";

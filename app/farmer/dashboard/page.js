@@ -1,6 +1,7 @@
 "use client";
 // File: app/farmer/dashboard/page.js
 // Purpose: Farmer dashboard home.
+// What this code does: Renders the dashboard page UI and handles its data/loading/interaction logic.
 // app/farmer/dashboard/page.js
 
 

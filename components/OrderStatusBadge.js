@@ -1,6 +1,7 @@
 "use client";
 // File: components/OrderStatusBadge.js
 // Purpose: UI component: OrderStatusBadge.
+// What this code does: Reusable UI component used by pages/layouts for OrderStatusBadge functionality.
 
 const STATUS_STYLES = {
   placed: "bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300",

@@ -1,6 +1,7 @@
 "use client";
 // File: components/WishlistButton.js
 // Purpose: UI component: WishlistButton.
+// What this code does: Reusable UI component used by pages/layouts for WishlistButton functionality.
 // components/WishlistButton.js
 
 import { useWishlist } from "@/lib/wishlist-context";

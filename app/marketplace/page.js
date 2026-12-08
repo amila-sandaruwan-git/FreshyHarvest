@@ -1,6 +1,10 @@
 "use client";
 // File: app/marketplace/page.js
 // Purpose: Marketplace page (search, filters, product listing).
+// What this code does: Renders the marketplace page UI and handles its data/loading/interaction logic.
+
+// Main marketplace page: loads products and applies search/category/filters/sort.
+
 // app/marketplace/page.js
 
 

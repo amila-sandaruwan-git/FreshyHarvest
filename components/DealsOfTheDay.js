@@ -1,6 +1,7 @@
 "use client";
 // File: components/DealsOfTheDay.js
 // Purpose: UI component: DealsOfTheDay.
+// What this code does: Reusable UI component used by pages/layouts for DealsOfTheDay functionality.
 // components/DealsOfTheDay.js
 //
 // Used on the home page as <DealsOfTheDay products={popular} />.

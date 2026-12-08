@@ -1,6 +1,7 @@
 "use client";
 // File: components/FarmerRegisterVideoSection.js
 // Purpose: UI component: FarmerRegisterVideoSection.
+// What this code does: Reusable UI component used by pages/layouts for FarmerRegisterVideoSection functionality.
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";

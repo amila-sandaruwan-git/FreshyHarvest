@@ -1,6 +1,7 @@
 "use client";
 // File: components/VideoSection.js
 // Purpose: UI component: VideoSection.
+// What this code does: Reusable UI component used by pages/layouts for VideoSection functionality.
 // components/VideoSection.js
 
 

@@ -1,6 +1,10 @@
 "use client";
 // File: app/farmer/orders/page.js
 // Purpose: Farmer orders management page.
+// What this code does: Renders the orders page UI and handles its data/loading/interaction logic.
+
+// Farmer orders page: view incoming orders and update status/payment/delivery.
+
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";

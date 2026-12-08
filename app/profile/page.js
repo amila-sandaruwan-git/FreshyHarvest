@@ -1,6 +1,7 @@
 "use client";
 // File: app/profile/page.js
 // Purpose: User profile page.
+// What this code does: Renders the profile page UI and handles its data/loading/interaction logic.
 // app/profile/page.js
 
 import { useState, useEffect, useRef } from "react";

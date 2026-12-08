@@ -1,6 +1,10 @@
 "use client";
 // File: components/Navbar.js
 // Purpose: Main site navbar.
+// What this code does: Reusable UI component used by pages/layouts for Navbar functionality.
+
+// Main navbar: navigation, language/theme, cart preview, auth/user menu.
+
 // components/Navbar.js
 
 import { useEffect, useRef, useState } from "react";

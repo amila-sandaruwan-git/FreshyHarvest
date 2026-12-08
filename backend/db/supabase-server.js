@@ -1,5 +1,6 @@
 // File: lib/supabase/server.js
 // Purpose: Supabase server client.
+// What this code does: Database/Supabase helper for server-side access.
 // lib/supabase/server.js
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";

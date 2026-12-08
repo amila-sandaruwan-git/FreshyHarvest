@@ -1,6 +1,7 @@
 "use client";
 // File: components/ScrollHideOnDown.js
 // Purpose: UI component: ScrollHideOnDown.
+// What this code does: Reusable UI component used by pages/layouts for ScrollHideOnDown functionality.
 
 import { useEffect, useRef, useState } from "react";
 

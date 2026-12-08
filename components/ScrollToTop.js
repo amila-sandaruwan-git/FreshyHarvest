@@ -1,6 +1,7 @@
 "use client";
 // File: components/ScrollToTop.js
 // Purpose: UI component: ScrollToTop.
+// What this code does: Reusable UI component used by pages/layouts for ScrollToTop functionality.
 // components/ScrollToTop.js
 
 

@@ -1,6 +1,7 @@
 "use client";
 // File: components/MobileBottomNav.js
 // Purpose: UI component: MobileBottomNav.
+// What this code does: Reusable UI component used by pages/layouts for MobileBottomNav functionality.
 // components/MobileBottomNav.js
 
 

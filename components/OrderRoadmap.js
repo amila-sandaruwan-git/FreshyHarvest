@@ -1,6 +1,7 @@
 "use client";
 // File: components/OrderRoadmap.js
 // Purpose: UI component: OrderRoadmap.
+// What this code does: Reusable UI component used by pages/layouts for OrderRoadmap functionality.
 
 import { ORDER_STEPS } from "@/backend/services/orders.service";
 

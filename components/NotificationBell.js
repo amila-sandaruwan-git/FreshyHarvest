@@ -1,6 +1,7 @@
 "use client";
 // File: components/NotificationBell.js
 // Purpose: Notification bell dropdown.
+// What this code does: Reusable UI component used by pages/layouts for NotificationBell functionality.
 // components/NotificationBell.js
 
 

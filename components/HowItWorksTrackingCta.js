@@ -1,6 +1,7 @@
 "use client";
 // File: components/HowItWorksTrackingCta.js
 // Purpose: UI component: HowItWorksTrackingCta.
+// What this code does: Reusable UI component used by pages/layouts for HowItWorksTrackingCta functionality.
 
 import { useAuth } from "@/lib/auth-context";
 

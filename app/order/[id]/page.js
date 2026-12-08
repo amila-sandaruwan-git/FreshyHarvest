@@ -1,6 +1,10 @@
 "use client";
 // File: app/order/[id]/page.js
 // Purpose: Order details page.
+// What this code does: Renders the [id] page UI and handles its data/loading/interaction logic.
+
+// Order details page: shows order summary, items, status roadmap, and payment state.
+
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";

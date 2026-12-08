@@ -1,6 +1,7 @@
 "use client";
 // File: app/cart/page.js
 // Purpose: Cart page.
+// What this code does: Renders the cart page UI and handles its data/loading/interaction logic.
 // app/cart/page.js
 
 import { useEffect, useState } from "react";

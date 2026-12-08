@@ -1,6 +1,7 @@
 "use client";
 // File: components/AddToCartButton.js
 // Purpose: Add-to-cart button/quantity selector.
+// What this code does: Reusable UI component used by pages/layouts for AddToCartButton functionality.
 // components/AddToCartButton.js
 
 import { useEffect, useMemo, useRef, useState } from "react";

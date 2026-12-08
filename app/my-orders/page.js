@@ -1,6 +1,10 @@
 "use client";
 // File: app/my-orders/page.js
 // Purpose: Buyer orders list page.
+// What this code does: Renders the my-orders page UI and handles its data/loading/interaction logic.
+
+// Buyer orders page: lists buyer orders and their statuses.
+
 // app/my-orders/page.js
 
 

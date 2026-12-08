@@ -1,6 +1,7 @@
 "use client";
 // File: app/notifications/page.js
 // Purpose: Notifications page.
+// What this code does: Renders the notifications page UI and handles its data/loading/interaction logic.
 // app/notifications/page.js
 
 

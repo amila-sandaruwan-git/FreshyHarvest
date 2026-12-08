@@ -1,5 +1,6 @@
 // File: app/page.js
 // Purpose: Home page.
+// What this code does: Renders the app page UI and handles its data/loading/interaction logic.
 // app/page.js
 
 import Link from "next/link";

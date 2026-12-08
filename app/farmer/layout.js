@@ -1,6 +1,7 @@
 "use client";
 // File: app/farmer/layout.js
 // Purpose: Farmer dashboard layout/sidebar.
+// What this code does: Defines the layout/wrapper UI for the farmer section.
 // app/farmer/layout.js
 
 import Link from "next/link";

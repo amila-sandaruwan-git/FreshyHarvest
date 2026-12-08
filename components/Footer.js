@@ -1,6 +1,7 @@
 "use client";
 // File: components/Footer.js
 // Purpose: Site footer.
+// What this code does: Reusable UI component used by pages/layouts for Footer functionality.
 // components/Footer.js
 
 

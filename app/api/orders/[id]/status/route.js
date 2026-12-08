@@ -1,5 +1,10 @@
 // File: app/api/orders/[id]/status/route.js
 // Purpose: Order status update API.
+// What this code does: Handles a backend API request for this route (reads input, talks to Supabase/DB, returns JSON response).
+
+// Updates order status (farmer action) and records status history/notification.
+// Also validates allowed status transitions.
+
 import { NextResponse } from "next/server";
 import { createClient } from "@/backend/db/supabase-server";
 import { supabaseAdmin } from "@/backend/db/supabase-admin";

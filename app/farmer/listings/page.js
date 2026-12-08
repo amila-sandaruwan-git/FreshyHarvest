@@ -1,6 +1,7 @@
 "use client";
 // File: app/farmer/listings/page.js
 // Purpose: Farmer listings page.
+// What this code does: Renders the listings page UI and handles its data/loading/interaction logic.
 // app/farmer/listings/page.js
 import { useEffect, useState } from "react";
 import Link from "next/link";

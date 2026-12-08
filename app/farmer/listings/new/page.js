@@ -1,6 +1,7 @@
 "use client";
 // File: app/farmer/listings/new/page.js
 // Purpose: Create new product listing page.
+// What this code does: Renders the new page UI and handles its data/loading/interaction logic.
 // app/farmer/listings/new/page.js
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";

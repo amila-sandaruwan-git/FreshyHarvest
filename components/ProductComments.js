@@ -1,6 +1,7 @@
 "use client";
 // File: components/ProductComments.js
 // Purpose: UI component: ProductComments.
+// What this code does: Reusable UI component used by pages/layouts for ProductComments functionality.
 // components/ProductComments.js
 import { useState, useEffect, useCallback } from "react";
 import { createClient } from "@/lib/supabase/client";

@@ -1,6 +1,7 @@
 "use client";
 // File: components/FarmerNavLink.js
 // Purpose: UI component: FarmerNavLink.
+// What this code does: Reusable UI component used by pages/layouts for FarmerNavLink functionality.
 // components/FarmerNavLink.js
 import Link from "next/link";
 import { usePathname } from "next/navigation";

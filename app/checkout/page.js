@@ -1,6 +1,10 @@
 "use client";
 // File: app/checkout/page.js
 // Purpose: Checkout page.
+// What this code does: Renders the checkout page UI and handles its data/loading/interaction logic.
+
+// Checkout page: collects delivery/payment details and places order(s).
+
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";

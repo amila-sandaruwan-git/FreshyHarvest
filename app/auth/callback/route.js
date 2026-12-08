@@ -1,5 +1,9 @@
 // File: app/auth/callback/route.js
 // Purpose: Auth callback route.
+// What this code does: Handles Supabase auth callback, exchanges code/session, then redirects the user.
+
+// Handles Supabase auth callback and redirects user after login/oauth.
+
 // app/auth/callback/route.js
 import { NextResponse } from "next/server";
 import { createClient } from "@/backend/db/supabase-server";

@@ -1,5 +1,6 @@
 // File: app/for-farmers/page.js
 // Purpose: For farmers landing page.
+// What this code does: Renders the for-farmers page UI and handles its data/loading/interaction logic.
 // app/for-farmers/page.js
 
 import Link from "next/link";

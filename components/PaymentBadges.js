@@ -1,5 +1,6 @@
 // File: components/PaymentBadges.js
 // Purpose: UI component: PaymentBadges.
+// What this code does: Reusable UI component used by pages/layouts for PaymentBadges functionality.
 // components/PaymentBadges.js
 import { formatPaymentMethods } from "@/lib/payment-methods";
 

@@ -1,6 +1,7 @@
 "use client";
 // File: app/farmer/pending/page.js
 // Purpose: Farmer pending approval page.
+// What this code does: Renders the pending page UI and handles its data/loading/interaction logic.
 // app/farmer/pending/page.js
 
 

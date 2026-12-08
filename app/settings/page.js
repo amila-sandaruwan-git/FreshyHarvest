@@ -1,6 +1,7 @@
 "use client";
 // File: app/settings/page.js
 // Purpose: Account settings page.
+// What this code does: Renders the settings page UI and handles its data/loading/interaction logic.
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";

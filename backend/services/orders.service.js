@@ -1,5 +1,11 @@
+// Allowed status transitions for order workflow (prevents invalid jumps).
+
+
+// Order lifecycle status labels and allowed values used by buyer/farmer order UIs.
+
 // File: lib/orders.js
 // Purpose: Order helpers/constants.
+// What this code does: Service/helper module containing backend business logic and reusable rules.
 ﻿export const ORDER_STEPS = [
   { key: "placed", label: "Order placed", icon: "📝", description: "We received your order." },
   { key: "confirmed", label: "Confirmed", icon: "✅", description: "Farmer confirmed your order." },

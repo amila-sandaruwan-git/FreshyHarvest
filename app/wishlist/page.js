@@ -1,6 +1,7 @@
 "use client";
 // File: app/wishlist/page.js
 // Purpose: Wishlist page.
+// What this code does: Renders the wishlist page UI and handles its data/loading/interaction logic.
 // app/wishlist/page.js
 
 import { useEffect, useState } from "react";

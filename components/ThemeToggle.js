@@ -1,6 +1,7 @@
 "use client";
 // File: components/ThemeToggle.js
 // Purpose: Theme toggle button.
+// What this code does: Reusable UI component used by pages/layouts for ThemeToggle functionality.
 // components/ThemeToggle.js
 
 import { useRef } from "react";

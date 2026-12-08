@@ -1,6 +1,10 @@
 "use client";
 // File: app/product/[id]/page.js
 // Purpose: Product details page.
+// What this code does: Renders the [id] page UI and handles its data/loading/interaction logic.
+
+// Product details page: gallery, price/qty selection, cart, and product info.
+
 // app/product/[id]/page.js
 
 import { useEffect, useState } from "react";

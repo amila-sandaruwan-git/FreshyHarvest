@@ -1,6 +1,7 @@
 "use client";
 // File: app/farmer/listings/[id]/edit/page.js
 // Purpose: Edit product listing page.
+// What this code does: Renders the edit page UI and handles its data/loading/interaction logic.
 // app/farmer/listings/[id]/edit/page.js
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";

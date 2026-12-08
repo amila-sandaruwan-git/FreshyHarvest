@@ -1,6 +1,7 @@
 "use client";
 // File: components/AddressForm.js
 // Purpose: UI component: AddressForm.
+// What this code does: Reusable UI component used by pages/layouts for AddressForm functionality.
 
 import { useEffect, useMemo, useState } from "react";
 import { sriLankaDistricts } from "@/lib/sriLankaDistricts";

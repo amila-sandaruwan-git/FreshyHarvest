@@ -1,5 +1,6 @@
 // File: public/theme-init.js
 // Purpose: Project file: public/theme-init.js.
+// What this code does: Project source file containing app logic.
 (function () {
   try {
     var saved = localStorage.getItem('theme');

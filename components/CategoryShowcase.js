@@ -1,6 +1,7 @@
 "use client";
 // File: components/CategoryShowcase.js
 // Purpose: UI component: CategoryShowcase.
+// What this code does: Reusable UI component used by pages/layouts for CategoryShowcase functionality.
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";

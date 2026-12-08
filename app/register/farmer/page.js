@@ -1,6 +1,7 @@
 "use client";
 // File: app/register/farmer/page.js
 // Purpose: Farmer registration page.
+// What this code does: Renders the farmer page UI and handles its data/loading/interaction logic.
 // app/register/farmer/page.js
 
 

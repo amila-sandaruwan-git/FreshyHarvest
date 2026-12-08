@@ -1,6 +1,7 @@
 "use client";
 // File: components/UserMenu.js
 // Purpose: Desktop user/profile dropdown menu.
+// What this code does: Reusable UI component used by pages/layouts for UserMenu functionality.
 // components/UserMenu.js
 
 import { useEffect, useRef, useState } from "react";

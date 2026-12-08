@@ -1,5 +1,9 @@
 // File: app/api/account/delete/route.js
 // Purpose: Account delete API.
+// What this code does: Handles a backend API request for this route (reads input, talks to Supabase/DB, returns JSON response).
+
+// Deletes the currently authenticated user account (and related cleanup).
+
 import { NextResponse } from "next/server";
 import { createClient } from "@/backend/db/supabase-server";
 import { supabaseAdmin } from "@/backend/db/supabase-admin";

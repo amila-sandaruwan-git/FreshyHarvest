@@ -1,6 +1,7 @@
 "use client";
 // File: app/reset-password/page.js
 // Purpose: Reset password page.
+// What this code does: Renders the reset-password page UI and handles its data/loading/interaction logic.
 // app/reset-password/page.js
 
 

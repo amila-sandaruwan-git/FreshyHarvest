@@ -1,6 +1,7 @@
 "use client";
 // File: components/AuthModal.js
 // Purpose: Authentication modal (login/signup).
+// What this code does: Reusable UI component used by pages/layouts for AuthModal functionality.
 // components/AuthModal.js
 
 

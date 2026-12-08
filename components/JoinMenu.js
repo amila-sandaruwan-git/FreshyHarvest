@@ -1,6 +1,7 @@
 "use client";
 // File: components/JoinMenu.js
 // Purpose: UI component: JoinMenu.
+// What this code does: Reusable UI component used by pages/layouts for JoinMenu functionality.
 // components/JoinMenu.js
 
 import { useEffect, useRef, useState } from "react";

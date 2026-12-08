@@ -1,5 +1,11 @@
 // File: app/api/orders/route.js
 // Purpose: Orders API (create/list orders).
+// What this code does: Handles a backend API request for this route (reads input, talks to Supabase/DB, returns JSON response).
+
+// Handles order creation (checkout) and order listing for buyer/farmer.
+// POST: validates cart/items, creates order + order_items, saves address snapshot, notifies farmer.
+// GET: returns orders filtered by role (buyer or farmer).
+
 ﻿import { NextResponse } from "next/server";
 import { createClient } from "@/backend/db/supabase-server";
 import { supabaseAdmin } from "@/backend/db/supabase-admin";

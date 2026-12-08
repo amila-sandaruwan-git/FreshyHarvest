@@ -1,6 +1,7 @@
 "use client";
 // File: components/ProductReviews.js
 // Purpose: UI component: ProductReviews.
+// What this code does: Reusable UI component used by pages/layouts for ProductReviews functionality.
 // components/ProductReviews.js
 
 import { useEffect, useState } from "react";

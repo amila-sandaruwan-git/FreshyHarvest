@@ -1,5 +1,6 @@
 // File: app/layout.js
 // Purpose: Root app layout (global providers, navbar/footer, metadata).
+// What this code does: Defines the layout/wrapper UI for the app section.
 // app/layout.js
 
 import "./globals.css";
@@ -25,7 +26,7 @@ const body = Figtree({
 });
 
 export const metadata = {
-  title: "FreshyHarvest — Fresh Vegetables, Straight from the Farm",
+  title: "FreshyHarvest | Fresh Vegetables, Straight from the Farm",
   description: "FreshyHarvest connects Sri Lankan farmers directly with consumers. Fresh produce, fair prices, no middlemen.",
   icons: {
     icon: "/FreshyHarvest_LOGO.ico",

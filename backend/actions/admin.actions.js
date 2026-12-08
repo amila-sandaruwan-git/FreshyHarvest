@@ -1,6 +1,7 @@
 "use server"
 // File: app/admin/actions.js
 // Purpose: Admin server actions.
+// What this code does: Server action(s): backend business logic callable from app UI/server components.
 // app/admin/actions.js
 
 import { supabaseAdmin } from "@/backend/db/supabase-admin"
@@ -83,7 +84,7 @@ export async function sendAdminMessage(senderId, receiverId, content) {
   revalidatePath('/admin')
 }
 
-// ✅ NEW: Generate a signed URL for a private farmer document
+// NEW: Generate a signed URL for a private farmer document
 export async function getDocSignedUrl(path) {
   if (!path) return null
   const { data, error } = await supabaseAdmin.storage
